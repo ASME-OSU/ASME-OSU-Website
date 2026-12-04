@@ -2,8 +2,21 @@
   "version": 4,
   "account": "asmeohiostate",
   "source": "instagram-public-profile",
-  "updatedAt": "2026-11-12T19:54:27.291Z",
+  "updatedAt": "2026-12-04T07:56:09.731Z",
   "items": [
+    {
+      "id": "Dgf5fUBlKvT",
+      "permalink": "https://www.instagram.com/p/Dgf5fUBlKvT/",
+      "mediaType": "IMAGE",
+      "imageUrl": "https://asme-osu.github.io/ASME-OSU-Website/assets/gallery/instagram-auto/Dgf5fUBlKvT-640x800.jpg",
+      "imageWidth": 640,
+      "imageHeight": 800,
+      "timestamp": "2026-12-03T19:38:14.000Z",
+      "title": "ASME Study Tables Study tables for upcoming finals!",
+      "summary": "See flyer for more details. Thursday, December 10, 2026 at 5:30 PM Scott Laboratory E141",
+      "caption": "ASME Study Tables Study tables for upcoming finals! See flyer for more details. Thursday, December 10, 2026 at 5:30 PM Scott Laboratory E141",
+      "alt": "ASME Study Tables Study tables for upcoming finals!"
+    },
     {
       "id": "DfptQ-slLgK",
       "permalink": "https://www.instagram.com/p/DfptQ-slLgK/",
@@ -68,19 +81,6 @@
       "summary": "Come hang out, catch up with friends, and kick off the weekend with us! 📍 Horseshoe Bar, Columbus 🗓️ Friday, October 23 🕡 6:30–8:30 PM Drinks are on ASME while the tab lasts! 18+ to enter | 21+ to drink See you there! Friday, October…",
       "caption": "ASME Bar Social Join ASME this Friday, October 23, for our Bar Social at Horseshoe Bar! Come hang out, catch up with friends, and kick off the weekend with us! 📍 Horseshoe Bar, Columbus 🗓️ Friday, October 23 🕡 6:30–8:30 PM Drinks are on ASME while the tab lasts! 18+ to enter | 21+ to drink See you there! Friday, October 23, 2026 at 6:30 PM The Horseshoe Country Bar & More, 2159 N High St, Columbus, OH 43201, USA Food provided! Drinks on ASME while the tab lasts",
       "alt": "ASME Bar Social Join ASME this Friday, October 23, for our Bar Social at…"
-    },
-    {
-      "id": "DeK7UCZFs7i",
-      "permalink": "https://www.instagram.com/p/DeK7UCZFs7i/",
-      "mediaType": "IMAGE",
-      "imageUrl": "https://asme-osu.github.io/ASME-OSU-Website/assets/gallery/instagram-auto/DeK7UCZFs7i-640x640.jpg",
-      "imageWidth": 640,
-      "imageHeight": 640,
-      "timestamp": "2026-10-06T23:07:13.000Z",
-      "title": "ASME Pickleball Night is this Thursday from 5:30–6:30 PM at the RPAC…",
-      "summary": "Come out for an hour of pickleball with ASME. All skill levels are welcome. Scan the QR code to sign up. See you there.",
-      "caption": "ASME Pickleball Night is this Thursday from 5:30–6:30 PM at the RPAC Outdoor Courts. Come out for an hour of pickleball with ASME. All skill levels are welcome. Scan the QR code to sign up. See you there.",
-      "alt": "ASME Pickleball Night is this Thursday from 5:30–6:30 PM at the RPAC…"
     }
   ]
 }
