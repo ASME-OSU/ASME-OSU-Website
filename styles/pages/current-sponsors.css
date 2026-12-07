@@ -2718,8 +2718,22 @@ html body #page .entry-content .asme-sponsors-page .sponsors-tier-cards--brutus 
   pointer-events: none;
 }
 
+/* WordPress adds empty paragraphs between blocks of page HTML; inside the
+   belts they would become extra grid cells, so hide them and pin each part
+   to its own column. */
+body #page .asme-sponsors-page .partners-belts > p,
+body #page .asme-sponsors-page .partners-belts__lanes > p,
+body #page .asme-sponsors-page .partners-belts br {
+  display: none;
+}
+
+.asme-sponsors-page .partners-drive--left { grid-column: 1; grid-row: 1; }
+.asme-sponsors-page .partners-drive--right { grid-column: 3; grid-row: 1; }
+
 .asme-sponsors-page .partners-belts__lanes {
   position: relative;
+  grid-column: 2;
+  grid-row: 1;
   display: grid;
   gap: 16px;
   min-width: 0;
@@ -2962,6 +2976,7 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   }
 
   .asme-sponsors-page .partners-belts__lanes {
+    grid-column: 1;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
   }
 
@@ -3025,6 +3040,10 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
 
   .asme-sponsors-page .partners-drive {
     display: none;
+  }
+
+  .asme-sponsors-page .partners-belts__lanes {
+    grid-column: 1;
   }
 
   body #page .asme-sponsors-page .partner-plate__logo {
