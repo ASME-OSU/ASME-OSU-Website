@@ -2100,3 +2100,63 @@ html body #page .entry-content .asme-home .ah-featured-event [hidden] {
     animation: ah-hero-zoom 8s ease-in-out infinite alternate !important;
   }
 }
+
+/* Hand-written: line icons for the Get Involved cards (replacing emoji), in
+   the site's accent color. */
+html body #page .entry-content .asme-home .ah-card-icon {
+  color: var(--asme-c-accent-text);
+}
+
+html body #page .entry-content .asme-home .ah-card-icon>svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hand-written: "What's Next" event cards, rendered by Calendar Integration
+   from the same feed as the Calendar page (replaces the Google agenda). */
+html body #page .entry-content .asme-home .ah-upcoming-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  padding: 8px 28px 0 !important;
+}
+
+/* The section clipped the old iframe's corners; it must not clip the
+   "Add to calendar" menu on the last card. */
+html body #page .entry-content .asme-home .ah-calendar-section:has(#asmeHomeUpcoming) {
+  overflow: visible !important;
+}
+
+html body #page .entry-content .asme-home .ah-upcoming-grid>:is(br, p:empty) {
+  display: none !important;
+}
+
+html body #page .entry-content .asme-home .ah-upcoming-more {
+  display: inline-flex !important;
+  margin: 16px 28px 26px !important;
+  color: var(--asme-c-link) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html body #page .entry-content .asme-home .ah-upcoming-more:hover {
+  text-decoration: underline !important;
+}
+
+@media (max-width: 900px) {
+  html body #page .entry-content .asme-home .ah-upcoming-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 8px 20px 0 !important;
+  }
+
+  html body #page .entry-content .asme-home .ah-upcoming-more {
+    margin: 14px 20px 22px !important;
+  }
+}

@@ -236,7 +236,70 @@
     if (awardLabel) awardLabel.remove();
   }
 
+  // Page not found: send common guessed addresses (/gallery/, /events/ …) to
+  // the real page, and otherwise replace the theme's bare "Oops!" message
+  // with a branded panel of the main destinations.
+  var NOT_FOUND_REDIRECTS = {
+    gallery: 'pictures', photos: 'pictures', photo: 'pictures', pics: 'pictures', instagram: 'pictures',
+    events: 'calendar', event: 'calendar', schedule: 'calendar',
+    about: 'aboutus', 'about-us': 'aboutus',
+    sponsors: 'current-sponsors', partners: 'current-sponsors',
+    sponsor: 'sponsor-asme', sponsorship: 'sponsor-asme', corporate: 'sponsor-asme',
+    officers: 'leadership', board: 'leadership', team: 'leadership', exec: 'leadership',
+    points: 'member-points-page', 'member-points': 'member-points-page', leaderboard: 'member-points-page',
+    resources: 'member-resources', members: 'member-resources',
+    signup: 'join', 'sign-up': 'join', newsletter: 'join', membership: 'join',
+    privacy: 'privacy-policy'
+  };
+
+  function notFoundRedirect() {
+    var path = window.location.pathname.toLowerCase().replace(/^\/asme\/?/, '').replace(/\/+$/, '');
+    var target = NOT_FOUND_REDIRECTS[path];
+    if (!target) return false;
+    window.location.replace(home + target + '/' + window.location.search + window.location.hash);
+    return true;
+  }
+
+  function improveNotFoundPage() {
+    if (!document.body || !document.body.classList.contains('error404')) return;
+    if (notFoundRedirect()) return;
+    var article = document.querySelector('#main .inside-article');
+    var content = article && article.querySelector('.entry-content');
+    if (!article || !content || article.classList.contains('asme-not-found')) return;
+    article.classList.add('asme-not-found');
+    var heading = article.querySelector('.entry-title');
+    if (heading) heading.textContent = 'We couldn’t find that page.';
+    var eyebrow = document.createElement('span');
+    eyebrow.className = 'asme-not-found-eyebrow';
+    eyebrow.textContent = 'Error 404 · Page not found';
+    if (heading && heading.parentNode) heading.parentNode.insertBefore(eyebrow, heading);
+    var intro = content.querySelector(':scope > p');
+    if (intro) intro.textContent = 'The link may be old or mistyped. Try one of these pages, or search the site below.';
+    var links = [
+      ['Home', '', 'Start at the chapter homepage', '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>'],
+      ['Events', 'calendar/', 'See what is coming up next', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>'],
+      ['Join ASME', 'join/', 'Newsletter, GroupMe, and membership', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>'],
+      ['Gallery', 'pictures/', 'Photos from chapter events', '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>'],
+      ['Leadership', 'leadership/', 'Meet the executive board', '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>'],
+      ['Sponsors', 'current-sponsors/', 'Our corporate partners', '<path d="M4 21V5a2 2 0 0 1 2-2h8l6 6v12z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>']
+    ];
+    var nav = document.createElement('nav');
+    nav.className = 'asme-not-found-links';
+    nav.setAttribute('aria-label', 'Popular pages');
+    links.forEach(function (item) {
+      var link = document.createElement('a');
+      link.href = home + item[1];
+      link.innerHTML = svg(item[3]) + '<span><strong></strong><small></small></span>';
+      link.querySelector('strong').textContent = item[0];
+      link.querySelector('small').textContent = item[2];
+      nav.appendChild(link);
+    });
+    if (intro) intro.insertAdjacentElement('afterend', nav);
+    else content.insertBefore(nav, content.firstChild);
+  }
+
   function ready() {
+    improveNotFoundPage();
     start();
     refineHomeHero();
     setupSkipLink();

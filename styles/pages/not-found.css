@@ -1,0 +1,140 @@
+/* Hand-written: "Page not found" (body.error404). Footer Integration adds
+   .asme-not-found to the theme's article, an eyebrow, and popular links. */
+html body.error404 #page #main .inside-article.asme-not-found {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--asme-c-border);
+  border-radius: 22px;
+  background: var(--asme-c-surface) !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+html body.error404 #page .asme-not-found .entry-header,
+html body.error404 #page .asme-not-found .entry-content {
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--asme-c-accent-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html body.error404 #page .asme-not-found .entry-title {
+  margin: 0 0 12px !important;
+  color: var(--asme-c-heading);
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(32px, 4.5vw, 48px) !important;
+  font-weight: 400;
+  line-height: 1.1 !important;
+}
+
+html body.error404 #page .asme-not-found .entry-content>p {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  color: var(--asme-c-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links>a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--asme-c-border);
+  border-radius: 14px;
+  background: var(--asme-c-surface-alt);
+  color: var(--asme-c-heading);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links>a:hover {
+  border-color: var(--asme-c-accent);
+  transform: translateY(-1px);
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links>a:focus-visible {
+  outline: 2px solid var(--asme-c-focus);
+  outline-offset: 2px;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links svg {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 11px;
+  background: var(--asme-c-chip);
+  color: var(--asme-c-accent-text);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  box-sizing: border-box;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links small {
+  color: var(--asme-c-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@media (max-width: 860px) {
+  html body.error404 #page .asme-not-found .asme-not-found-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  html body.error404 #page #main .inside-article.asme-not-found {
+    width: calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
+    margin: 12px 16px;
+    box-sizing: border-box;
+  }
+
+  html body.error404 #page .asme-not-found .asme-not-found-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.error404 #page .asme-not-found .asme-not-found-links>a {
+    transition: none;
+  }
+
+  html body.error404 #page .asme-not-found .asme-not-found-links>a:hover {
+    transform: none;
+  }
+}

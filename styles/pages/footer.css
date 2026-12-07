@@ -1134,3 +1134,24 @@
   }
 
 }
+
+/* Hand-written: on phones the address block is centered, so center the email
+   row beneath it too (it previously sat flush left). */
+@media (max-width: 720px) {
+  .asme-footer-inner .asme-footer-contact {
+    justify-items: center;
+  }
+
+  .asme-footer-inner .asme-footer-contact>p:not(.asme-footer-address) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .asme-footer-inner .asme-footer-contact>p:not(.asme-footer-address)>svg {
+    margin-top: 0;
+  }
+}
