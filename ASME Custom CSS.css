@@ -9449,7 +9449,9 @@ html body #page .entry-content .asme-home :is(.ah-hero-dot.active, .ah-spotlight
 }
 
 @media (prefers-color-scheme: dark) {
-  :root { --asme-shadow-card: 0 6px 24px rgb(0 0 0 / 20%); --asme-focus: #79c5ff; }
+  /* Any black shadow reads as a darker blue halo on the navy page, so dark
+     mode drops it; the card borders carry the separation. */
+  :root { --asme-shadow-card: none; --asme-focus: #79c5ff; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
