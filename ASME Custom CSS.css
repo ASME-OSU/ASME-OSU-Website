@@ -15576,11 +15576,20 @@ body #page .asme-sponsors-page .partners-belts br {
   display: flex;
   width: 100%;
   overflow: hidden;
-  padding: 6px 0;
-  /* A short, partial fade: plates slide under the frame edge rather than
-     dissolving into a dark smear. */
-  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 25%), #000 40px, #000 calc(100% - 40px), rgb(0 0 0 / 25%));
-  mask-image: linear-gradient(90deg, rgb(0 0 0 / 25%), #000 40px, #000 calc(100% - 40px), rgb(0 0 0 / 25%));
+  padding: 8px 0;
+  /* A rounded window instead of a fade: fading white plates over the stage
+     reads as a grey smear, so plates leave through rounded corners and slip
+     under a soft rim shadow (::after). */
+  clip-path: inset(0 round 22px);
+}
+
+.asme-sponsors-page .partners-belt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(4 12 28 / 50%), rgb(4 12 28 / 16%) 10px, transparent 26px, transparent calc(100% - 26px), rgb(4 12 28 / 16%) calc(100% - 10px), rgb(4 12 28 / 50%));
 }
 
 /* Belt rail: a dashed track line behind each row. */
@@ -15805,6 +15814,8 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
 
   .asme-sponsors-page .partners-drive,
   .asme-sponsors-page .partners-belts__toggle,
+  .asme-sponsors-page .partners-belt::before,
+  .asme-sponsors-page .partners-belt::after,
   body #page .asme-sponsors-page ul.partners-belt__track[aria-hidden="true"] {
     display: none;
   }
