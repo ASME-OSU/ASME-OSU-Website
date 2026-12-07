@@ -1806,10 +1806,7 @@ html body #page .entry-content .asme-home .ah-featured-button {
     color: var(--asme-c-text);
   }
 
-  .asme-home .ah-calendar-heading {
-    background: var(--asme-card-soft);
-    border-color: var(--asme-c-border);
-  }
+  /* No separate band behind the title: it read as a shadow (light mode has none). */
 
   .asme-home .ah-calendar-mini>iframe {
     filter: invert(1) hue-rotate(180deg) saturate(0.85) contrast(0.92) brightness(0.95);
