@@ -19401,6 +19401,15 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
   }
 }
 
+/* WordPress wraps each card's button in its own <p>. That paragraph kept the
+   description's 22px bottom margin and flex growth, leaving extra space under
+   the button. Keep the button's paragraph tight to the card's bottom padding. */
+.asme-home .ah-card>p:has(>.ah-card-button:only-child) {
+  flex: 0 0 auto;
+  margin: auto 0 0;
+  display: flex;
+}
+
 /* /asme/join/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
