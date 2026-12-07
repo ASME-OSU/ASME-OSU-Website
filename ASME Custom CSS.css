@@ -18452,6 +18452,12 @@ html body #page .entry-content .asme-home .ah-btn-o {
   color: #0f3460!important;
 }
 
+/* The link turns scarlet on hover; keep its text white there instead of the
+   resting navy, which was hard to read on red. */
+#page .asme-home .ah-career-guide-link:is(:hover, :focus-visible) {
+  color: #fff!important;
+}
+
 #page .asme-home .ah-eyebrow-dark.ah-featured-eyebrow {
   font-size: clamp(11px,1.15vw,15px)!important;
   font-weight: 600!important;
@@ -19802,6 +19808,15 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
   flex: 0 0 auto;
   margin: auto 0 0;
   display: flex;
+}
+
+/* WordPress adds empty paragraphs (and a <br> in the dots row) around the hero
+   markup. Footer Integration removes them, but only after first paint, so the
+   hero used to render about 120px taller and then shrink. Hide them from the
+   start. */
+.asme-home .ah-hero p:empty,
+.asme-home .ah-spotlight-dots>br {
+  display: none;
 }
 
 /* /asme/join/ page styles, compiled from the legacy and shared layers by
