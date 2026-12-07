@@ -2753,7 +2753,9 @@ body #page .asme-sponsors-page .partners-belts br {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(4 12 28 / 50%), rgb(4 12 28 / 16%) 10px, transparent 26px, transparent calc(100% - 26px), rgb(4 12 28 / 16%) calc(100% - 10px), rgb(4 12 28 / 50%));
+  /* Light mode: a soft off-white haze (the stage colour) so plates melt
+     into the edge; a dark rim here showed as a grey band on white plates. */
+  background: linear-gradient(90deg, rgb(248 250 252 / 95%), rgb(248 250 252 / 55%) 12px, rgb(248 250 252 / 0%) 30px, rgb(248 250 252 / 0%) calc(100% - 30px), rgb(248 250 252 / 55%) calc(100% - 12px), rgb(248 250 252 / 95%));
 }
 
 /* Belt rail: a dashed track line behind each row. */
@@ -3023,6 +3025,11 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
 }
 
 @media (prefers-color-scheme: dark) {
+  /* Dark mode: plates slip under a dark rim. */
+  .asme-sponsors-page .partners-belt::after {
+    background: linear-gradient(90deg, rgb(4 12 28 / 50%), rgb(4 12 28 / 16%) 10px, transparent 26px, transparent calc(100% - 26px), rgb(4 12 28 / 16%) calc(100% - 10px), rgb(4 12 28 / 50%));
+  }
+
   .asme-sponsors-page .partners-belts {
     background:
       linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px) 0 0 / 28px 28px,
