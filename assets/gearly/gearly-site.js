@@ -85,8 +85,9 @@
   }
   function parseSponsors(documentOrHtml, overrides, options) {
     var doc = documentFor(documentOrHtml, options);
-    var companies = Array.from(doc.querySelectorAll('article.sponsor-card, .partner-card')).map(function (card) {
-      var name = clean(card.querySelector('h3')?.textContent);
+    // Partner belts repeat each row in an aria-hidden copy for the scrolling loop; read only the real list.
+    var companies = Array.from(doc.querySelectorAll('article.sponsor-card, .partner-card, .partners-belt__track:not([aria-hidden]) > .partner-plate')).map(function (card) {
+      var name = clean((card.querySelector('h3') || card.querySelector('.partner-plate__name'))?.textContent);
       if (!name) return null;
       var ribbon = card.querySelector('.sponsor-ribbon');
       var tier = clean(ribbon?.getAttribute('aria-label')).replace(/\s+Sponsor tier$/i, '');
