@@ -1734,3 +1734,15 @@ html body #page .entry-content .asme-about-page .about-stat-item>p {
   }
 
 }
+
+/* WordPress adds an empty <p> after each section heading's title wrapper,
+   which left extra space under the heading. */
+.asme-about-page .about-section-heading>div>p:empty {
+  display: none;
+}
+
+/* The closing panel's last paragraph kept its bottom margin, so the panel had
+   more space below its content than above it. */
+.asme-about-page .about-cta-section>:last-child {
+  margin-bottom: 0;
+}

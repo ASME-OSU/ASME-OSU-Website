@@ -11802,6 +11802,18 @@ html body #page .entry-content .asme-about-page .about-stat-item>p {
 
 }
 
+/* WordPress adds an empty <p> after each section heading's title wrapper,
+   which left extra space under the heading. */
+.asme-about-page .about-section-heading>div>p:empty {
+  display: none;
+}
+
+/* The closing panel's last paragraph kept its bottom margin, so the panel had
+   more space below its content than above it. */
+.asme-about-page .about-cta-section>:last-child {
+  margin-bottom: 0;
+}
+
 /* /asme/calendar/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -12834,6 +12846,18 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
   html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more {
     transition: none !important;
   }
+}
+
+/* WordPress adds empty <p>s after the page title and the "Next ASME events"
+   heading, and wraps the Google Calendar embed in a <p> whose bottom margin
+   left a strip under the calendar. */
+.asme-cal-page .acp-header-left>p:empty,
+.asme-cal-page .acp-upcoming-heading>div>p:empty {
+  display: none;
+}
+
+.asme-cal-page .acp-cal-card>p:has(>iframe) {
+  margin: 0;
 }
 
 /* /asme/current-sponsors/ page styles, compiled from the legacy and shared layers by
@@ -15913,6 +15937,11 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   }
 }
 
+/* WordPress adds an empty <p> at the end of the sponsorship call-to-action copy. */
+.asme-sponsors-page .sponsors-cta>div>p:empty {
+  display: none;
+}
+
 /* /asme/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -17624,6 +17653,11 @@ html body .asme-lightbox[hidden] {
     display: none!important;
   }
 
+}
+
+/* WordPress adds an empty <p> after the "More from the chapter" heading. */
+.asme-gallery-page .gallery-instagram-recent-header>div>p:empty {
+  display: none;
 }
 
 /* /asme/ page styles, compiled from the legacy and shared layers by
@@ -19817,6 +19851,16 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
 .asme-home .ah-hero p:empty,
 .asme-home .ah-spotlight-dots>br {
   display: none;
+}
+
+/* WordPress adds an empty <p> under the "What's Next" heading and wraps the
+   "See the full calendar" link in a <p>; both added space at the bottom. */
+.asme-home .ah-calendar-heading>p:empty {
+  display: none;
+}
+
+.asme-home .ah-calendar-section>p:has(>.ah-upcoming-more) {
+  margin: 0;
 }
 
 /* /asme/join/ page styles, compiled from the legacy and shared layers by

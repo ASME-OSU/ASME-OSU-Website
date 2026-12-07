@@ -1031,3 +1031,15 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
     transition: none !important;
   }
 }
+
+/* WordPress adds empty <p>s after the page title and the "Next ASME events"
+   heading, and wraps the Google Calendar embed in a <p> whose bottom margin
+   left a strip under the calendar. */
+.asme-cal-page .acp-header-left>p:empty,
+.asme-cal-page .acp-upcoming-heading>div>p:empty {
+  display: none;
+}
+
+.asme-cal-page .acp-cal-card>p:has(>iframe) {
+  margin: 0;
+}

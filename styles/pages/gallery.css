@@ -552,3 +552,8 @@ html body .asme-lightbox[hidden] {
   }
 
 }
+
+/* WordPress adds an empty <p> after the "More from the chapter" heading. */
+.asme-gallery-page .gallery-instagram-recent-header>div>p:empty {
+  display: none;
+}
