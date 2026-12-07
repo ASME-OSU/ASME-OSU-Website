@@ -1976,43 +1976,11 @@
         ]
       },
       {
-        "id": "u-s-navy",
-        "name": "U.S. Navy",
-        "aliases": [
-          "U.S. Navy",
-          "u s navy"
-        ]
-      },
-      {
-        "id": "general-motors",
-        "name": "General Motors",
-        "aliases": [
-          "General Motors",
-          "general motors"
-        ]
-      },
-      {
         "id": "ford",
         "name": "Ford",
         "aliases": [
           "Ford",
           "ford"
-        ]
-      },
-      {
-        "id": "honda",
-        "name": "Honda",
-        "aliases": [
-          "Honda",
-          "honda"
-        ]
-      },
-      {
-        "id": "spacex",
-        "name": "SpaceX",
-        "aliases": [
-          "SpaceX",
-          "spacex"
         ]
       },
       {
@@ -2024,43 +1992,11 @@
         ]
       },
       {
-        "id": "ge-aerospace",
-        "name": "GE Aerospace",
-        "aliases": [
-          "GE Aerospace",
-          "ge aerospace"
-        ]
-      },
-      {
-        "id": "ge-vernova",
-        "name": "GE Vernova",
-        "aliases": [
-          "GE Vernova",
-          "ge vernova"
-        ]
-      },
-      {
         "id": "timken",
         "name": "Timken",
         "aliases": [
           "Timken",
           "timken"
-        ]
-      },
-      {
-        "id": "mathworks",
-        "name": "MathWorks",
-        "aliases": [
-          "MathWorks",
-          "mathworks"
-        ]
-      },
-      {
-        "id": "lincoln-electric",
-        "name": "Lincoln Electric",
-        "aliases": [
-          "Lincoln Electric",
-          "lincoln electric"
         ]
       },
       {
@@ -2072,22 +2008,6 @@
         ]
       },
       {
-        "id": "m-c-dean",
-        "name": "M.C. Dean",
-        "aliases": [
-          "M.C. Dean",
-          "m c dean"
-        ]
-      },
-      {
-        "id": "young-pipeline-professionals-usa",
-        "name": "Young Pipeline Professionals USA",
-        "aliases": [
-          "Young Pipeline Professionals USA",
-          "young pipeline professionals usa"
-        ]
-      },
-      {
         "id": "energy-infrastructure-council",
         "name": "Energy Infrastructure Council",
         "aliases": [
@@ -2096,11 +2016,91 @@
         ]
       },
       {
+        "id": "u-s-navy",
+        "name": "U.S. Navy",
+        "aliases": [
+          "U.S. Navy",
+          "u s navy"
+        ]
+      },
+      {
+        "id": "honda",
+        "name": "Honda",
+        "aliases": [
+          "Honda",
+          "honda"
+        ]
+      },
+      {
+        "id": "ge-aerospace",
+        "name": "GE Aerospace",
+        "aliases": [
+          "GE Aerospace",
+          "ge aerospace"
+        ]
+      },
+      {
+        "id": "mathworks",
+        "name": "MathWorks",
+        "aliases": [
+          "MathWorks",
+          "mathworks"
+        ]
+      },
+      {
+        "id": "m-c-dean",
+        "name": "M.C. Dean",
+        "aliases": [
+          "M.C. Dean",
+          "m c dean"
+        ]
+      },
+      {
         "id": "priority-designs",
         "name": "Priority Designs",
         "aliases": [
           "Priority Designs",
           "priority designs"
+        ]
+      },
+      {
+        "id": "general-motors",
+        "name": "General Motors",
+        "aliases": [
+          "General Motors",
+          "general motors"
+        ]
+      },
+      {
+        "id": "spacex",
+        "name": "SpaceX",
+        "aliases": [
+          "SpaceX",
+          "spacex"
+        ]
+      },
+      {
+        "id": "ge-vernova",
+        "name": "GE Vernova",
+        "aliases": [
+          "GE Vernova",
+          "ge vernova"
+        ]
+      },
+      {
+        "id": "lincoln-electric",
+        "name": "Lincoln Electric",
+        "aliases": [
+          "Lincoln Electric",
+          "lincoln electric"
+        ]
+      },
+      {
+        "id": "young-pipeline-professionals-usa",
+        "name": "Young Pipeline Professionals USA",
+        "aliases": [
+          "Young Pipeline Professionals USA",
+          "young pipeline professionals usa"
         ]
       },
       {
