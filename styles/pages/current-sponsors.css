@@ -3074,3 +3074,8 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
     letter-spacing: .08em;
   }
 }
+
+/* WordPress adds an empty <p> at the end of the sponsorship call-to-action copy. */
+.asme-sponsors-page .sponsors-cta>div>p:empty {
+  display: none;
+}

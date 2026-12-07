@@ -2190,3 +2190,13 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
 .asme-home .ah-spotlight-dots>br {
   display: none;
 }
+
+/* WordPress adds an empty <p> under the "What's Next" heading and wraps the
+   "See the full calendar" link in a <p>; both added space at the bottom. */
+.asme-home .ah-calendar-heading>p:empty {
+  display: none;
+}
+
+.asme-home .ah-calendar-section>p:has(>.ah-upcoming-more) {
+  margin: 0;
+}
