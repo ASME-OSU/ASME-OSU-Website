@@ -19367,6 +19367,12 @@ html body #page .entry-content .asme-home .ah-calendar-section:has(#asmeHomeUpco
   overflow: visible !important;
 }
 
+/* Without the clipping, the heading's own background would show square
+   corners past the section's 20px rounded border (inner radius 19px). */
+.asme-home .ah-calendar-section:has(#asmeHomeUpcoming)>.ah-calendar-heading {
+  border-radius: 19px 19px 0 0;
+}
+
 html body #page .entry-content .asme-home .ah-upcoming-grid>:is(br, p:empty) {
   display: none !important;
 }
