@@ -90,8 +90,11 @@ test('production CSS preserves the full ordered stylesheet while reducing bytes'
   assert.equal(generate(parse(source)), generate(parse(production)));
   assert.ok(Buffer.byteLength(production) < Buffer.byteLength(source) * 0.85);
 });
-test('below-fold homepage calendar uses native lazy loading', () => {
+test('homepage What\'s Next uses event cards instead of a third-party calendar iframe', () => {
   const dom = new JSDOM(fs.readFileSync('Home Page.html', 'utf8'));
-  assert.equal(dom.window.document.querySelector('.ah-calendar-mini iframe').getAttribute('loading'), 'lazy');
+  const document = dom.window.document;
+  assert.equal(document.querySelectorAll('iframe').length, 0);
+  assert.ok(document.querySelector('.ah-calendar-section #asmeHomeUpcoming'));
+  assert.equal(document.querySelector('.ah-upcoming-more').getAttribute('href'), 'https://org.osu.edu/asme/calendar/');
   dom.window.close();
 });

@@ -111,19 +111,19 @@
   <h2 class="ah-section-title" data-gearly="home-get-involved">Get Involved</h2>
   <div class="ah-cards-grid">
     <div class="ah-card" data-gearly="home-join">
-      <div class="ah-card-icon">🤝</div>
+      <div class="ah-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 11a4 4 0 1 0-8 0"/><circle cx="12" cy="6.5" r="3"/><path d="M4 20a8 8 0 0 1 16 0"/><path d="M18.5 4.5a2.5 2.5 0 0 1 0 5M5.5 4.5a2.5 2.5 0 0 0 0 5"/></svg></div>
       <h3>Join ASME</h3>
       <p>Get chapter updates about company sessions, socials, and professional development opportunities.</p>
       <a href="https://org.osu.edu/asme/join/" class="ah-card-button">Join now →</a>
     </div>
     <div class="ah-card" data-gearly="home-events">
-      <div class="ah-card-icon">📅</div>
+      <div class="ah-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg></div>
       <h3>Events</h3>
       <p>From company info sessions to socials and competitions, there is always something happening with ASME at OSU.</p>
       <a href="https://org.osu.edu/asme/calendar/" class="ah-card-button">See events →</a>
     </div>
     <div class="ah-card" data-gearly="home-leadership">
-      <div class="ah-card-icon">⭐</div>
+      <div class="ah-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></div>
       <h3>Leadership</h3>
       <p>Meet the team behind OSU ASME and learn about opportunities to take on leadership roles within the chapter.</p>
       <a href="https://org.osu.edu/asme/leadership/" class="ah-card-button">Meet the team →</a>
@@ -135,9 +135,10 @@
       <div class="ah-eyebrow-dark">Upcoming Events</div>
       <h2 class="ah-section-title">What's Next</h2>
     </div>
-    <div class="ah-calendar-mini">
-      <iframe loading="lazy" src="https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&amp;ctz=America%2FNew_York&amp;mode=AGENDA" title="ASME Google Calendar agenda"></iframe>
+    <div class="ah-upcoming-grid" id="asmeHomeUpcoming" aria-live="polite" aria-busy="true">
+      <div class="acp-event-empty"><strong>Loading upcoming events…</strong><span>The full calendar is always available.</span></div>
     </div>
+    <a class="ah-upcoming-more" href="https://org.osu.edu/asme/calendar/">See the full calendar →</a>
   </div>
 
 </div>

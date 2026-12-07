@@ -181,6 +181,302 @@
     }).finally(function () { window.clearTimeout(timer); });
   }
 
+  // ---- Add to calendar -------------------------------------------------
+  // Unlinked event cards offer a Google Calendar template link and an .ics
+  // file (Apple Calendar, Outlook). Linked cards open the Social Hub event
+  // page, which already has its own calendar buttons.
+  function compactUtc(date) {
+    return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  }
+
+  function compactDay(date) {
+    return date.toISOString().slice(0, 10).replace(/-/g, '');
+  }
+
+  function eventRange(event) {
+    var start = safeDate(event.start);
+    if (!start) return null;
+    var end = safeDate(event.end);
+    if (event.allDay) {
+      // All-day feed dates are stored at noon UTC; ends are already exclusive.
+      if (!end || end <= start) end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+      return { start: compactDay(start), end: compactDay(end), allDay: true };
+    }
+    if (!end || end <= start) end = new Date(start.getTime() + 60 * 60 * 1000);
+    return { start: compactUtc(start), end: compactUtc(end), allDay: false };
+  }
+
+  function googleCalendarUrl(event) {
+    var range = eventRange(event);
+    if (!range) return '';
+    var url = new URL('https://calendar.google.com/calendar/render');
+    url.searchParams.set('action', 'TEMPLATE');
+    url.searchParams.set('text', cleanText(event.title) || 'ASME OSU event');
+    url.searchParams.set('dates', range.start + '/' + range.end);
+    if (!range.allDay) url.searchParams.set('ctz', TIME_ZONE);
+    var location = cleanText(event.location);
+    if (location) url.searchParams.set('location', location);
+    var details = cleanText(event.description);
+    url.searchParams.set('details', (details ? details + '\n\n' : '') + 'ASME at Ohio State · https://org.osu.edu/asme/calendar/');
+    return url.href;
+  }
+
+  function icsEscape(value) {
+    return String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+
+  // RFC 5545 lines are folded at 75 characters (continuations start with a space).
+  function foldIcsLine(line) {
+    var out = [];
+    while (line.length > 74) {
+      out.push(line.slice(0, 74));
+      line = ' ' + line.slice(74);
+    }
+    out.push(line);
+    return out.join('\r\n');
+  }
+
+  function icsFor(event) {
+    var range = eventRange(event);
+    if (!range) return '';
+    var uid = String(event.id || event.start).replace(/[^A-Za-z0-9@._-]/g, '-') + '@org.osu.edu-asme';
+    var dateProp = range.allDay ? ';VALUE=DATE:' : ':';
+    var details = cleanText(event.description);
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//ASME at Ohio State//Website//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + uid,
+      'DTSTAMP:' + compactUtc(new Date()),
+      'DTSTART' + dateProp + range.start,
+      'DTEND' + dateProp + range.end,
+      'SUMMARY:' + icsEscape(cleanText(event.title) || 'ASME OSU event'),
+      'DESCRIPTION:' + icsEscape((details ? details + '\n\n' : '') + 'ASME at Ohio State · https://org.osu.edu/asme/calendar/'),
+      'URL:https://org.osu.edu/asme/calendar/'
+    ];
+    var location = cleanText(event.location);
+    if (location) lines.push('LOCATION:' + icsEscape(location));
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+  }
+
+  function icsFileName(event) {
+    var slug = (cleanText(event.title) || 'asme-event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    return (slug || 'asme-event') + '.ics';
+  }
+
+  function downloadIcs(event) {
+    var body = icsFor(event);
+    if (!body || typeof Blob !== 'function' || !window.URL || typeof window.URL.createObjectURL !== 'function') return false;
+    var blobUrl = window.URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
+    var link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = icsFileName(event);
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { window.URL.revokeObjectURL(blobUrl); }, 1000);
+    return true;
+  }
+
+  // Outlook on the web (OSU email runs on Microsoft 365).
+  function outlookCalendarUrl(event) {
+    var start = safeDate(event.start);
+    if (!start) return '';
+    var end = safeDate(event.end);
+    var url = new URL('https://outlook.office.com/calendar/0/deeplink/compose');
+    url.searchParams.set('path', '/calendar/action/compose');
+    url.searchParams.set('rru', 'addevent');
+    url.searchParams.set('subject', cleanText(event.title) || 'ASME OSU event');
+    if (event.allDay) {
+      if (!end || end <= start) end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+      url.searchParams.set('startdt', start.toISOString().slice(0, 10));
+      url.searchParams.set('enddt', end.toISOString().slice(0, 10));
+      url.searchParams.set('allday', 'true');
+    } else {
+      if (!end || end <= start) end = new Date(start.getTime() + 60 * 60 * 1000);
+      url.searchParams.set('startdt', start.toISOString().replace(/\.\d{3}Z$/, 'Z'));
+      url.searchParams.set('enddt', end.toISOString().replace(/\.\d{3}Z$/, 'Z'));
+    }
+    var location = cleanText(event.location);
+    if (location) url.searchParams.set('location', location);
+    var details = cleanText(event.description);
+    url.searchParams.set('body', (details ? details + '\n\n' : '') + 'ASME at Ohio State · https://org.osu.edu/asme/calendar/');
+    return url.href;
+  }
+
+  // The one calendar each device most likely uses: Apple Calendar on iPhone,
+  // iPad and Mac; Google Calendar on Android, Windows and everything else.
+  // iPadOS reports itself as a Mac, so a touch-capable "Mac" is an iPad.
+  // A calendar the visitor picked before wins over the device guess. Stored
+  // only in their own browser (one word: apple, google or outlook).
+  var CALENDAR_CHOICE_KEY = 'asmeCalendarChoice';
+
+  function savedCalendar() {
+    try {
+      var saved = window.localStorage.getItem(CALENDAR_CHOICE_KEY);
+      return Object.prototype.hasOwnProperty.call(CALENDAR_OPTIONS, saved) ? saved : '';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function rememberCalendar(kind) {
+    try { window.localStorage.setItem(CALENDAR_CHOICE_KEY, kind); } catch (error) {}
+    // Re-order every card's menu now, so the next card already matches.
+    Array.prototype.forEach.call(document.querySelectorAll('.acp-add-cal'), function (wrap) {
+      wrap.setAttribute('data-preferred', kind);
+      var menu = wrap.querySelector('.acp-add-cal-menu');
+      var option = menu && menu.querySelector('[data-calendar="' + kind + '"]');
+      var label = menu && menu.querySelector('.acp-add-cal-menu-label');
+      if (!option || !label) return;
+      label.insertAdjacentElement('afterend', option);
+      Array.prototype.forEach.call(menu.querySelectorAll('.acp-add-cal-option'), function (candidate) {
+        candidate.classList.toggle('is-preferred', candidate === option);
+      });
+    });
+  }
+
+  function preferredCalendar() {
+    var saved = savedCalendar();
+    if (saved) return saved;
+    var nav = window.navigator || {};
+    var ua = nav.userAgent || '';
+    var platform = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || '';
+    if (/iPhone|iPad|iPod/i.test(ua) || /iPhone|iPad|iPod/i.test(platform)) return 'apple';
+    if (/Android/i.test(ua) || /Android/i.test(platform)) return 'google';
+    if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) return 'apple';
+    return 'google';
+  }
+
+  var CALENDAR_OPTIONS = {
+    apple: { label: 'Apple Calendar', note: 'or your device’s calendar app' },
+    google: { label: 'Google Calendar', note: '' },
+    outlook: { label: 'Outlook (OSU email)', note: '' }
+  };
+  var CALENDAR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5"/></svg>';
+  var calendarMenuCount = 0;
+  var calendarMenusReady = false;
+
+  function calendarChoice(kind, event, className, text, title) {
+    var element;
+    if (kind === 'apple') {
+      element = document.createElement('button');
+      element.type = 'button';
+      element.addEventListener('click', function () { downloadIcs(event); });
+      element.setAttribute('aria-label', text + ' or your device’s calendar app — download ' + title + ' as a calendar file');
+    } else {
+      element = document.createElement('a');
+      element.href = kind === 'google' ? googleCalendarUrl(event) : outlookCalendarUrl(event);
+      element.target = '_blank';
+      element.rel = 'noopener noreferrer';
+      element.setAttribute('aria-label', text + ' — add ' + title + ' (opens in a new tab)');
+    }
+    element.className = className;
+    element.setAttribute('data-calendar', kind);
+    return element;
+  }
+
+  function closeCalendarMenus(except) {
+    Array.prototype.forEach.call(document.querySelectorAll('.acp-add-cal.is-open'), function (wrap) {
+      if (wrap === except) return;
+      wrap.classList.remove('is-open');
+      var toggle = wrap.querySelector('.acp-add-cal-more');
+      var menu = wrap.querySelector('.acp-add-cal-menu');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+    });
+  }
+
+  function initCalendarMenus() {
+    if (calendarMenusReady) return;
+    calendarMenusReady = true;
+    document.addEventListener('click', function (clickEvent) {
+      var target = clickEvent.target;
+      closeCalendarMenus(target && target.closest ? target.closest('.acp-add-cal') : null);
+    });
+    document.addEventListener('keydown', function (keyEvent) {
+      if (keyEvent.key !== 'Escape') return;
+      var open = document.querySelector('.acp-add-cal.is-open');
+      if (!open) return;
+      closeCalendarMenus();
+      var toggle = open.querySelector('.acp-add-cal-more');
+      if (toggle) toggle.focus();
+    });
+  }
+
+  // A small calendar-plus button in the card's corner (no extra row). It
+  // opens a short menu that lists the visitor's likely calendar first: Apple
+  // on iPhone, iPad and Mac; Google on Android and Windows; Outlook (OSU
+  // email) is always offered.
+  function buildCalendarActions(event) {
+    if (!googleCalendarUrl(event)) return null;
+    initCalendarMenus();
+    var title = cleanText(event.title) || 'this event';
+    var preferred = preferredCalendar();
+    var order = [preferred].concat(['apple', 'google', 'outlook'].filter(function (kind) { return kind !== preferred; }));
+    var wrap = document.createElement('div');
+    wrap.className = 'acp-add-cal';
+    wrap.setAttribute('data-preferred', preferred);
+
+    var menuId = 'asmeCalendarMenu' + (++calendarMenuCount);
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'acp-add-cal-more';
+    toggle.innerHTML = CALENDAR_ICON;
+    toggle.title = 'Add to calendar';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', menuId);
+    toggle.setAttribute('aria-label', 'Add ' + title + ' to your calendar');
+
+    var menu = document.createElement('div');
+    menu.className = 'acp-add-cal-menu';
+    menu.id = menuId;
+    menu.hidden = true;
+    var heading = document.createElement('span');
+    heading.className = 'acp-add-cal-menu-label';
+    heading.textContent = 'Add to calendar';
+    menu.appendChild(heading);
+    order.forEach(function (kind, index) {
+      var option = calendarChoice(kind, event, 'acp-add-cal-option' + (index === 0 ? ' is-preferred' : ''), CALENDAR_OPTIONS[kind].label, title);
+      var name = document.createElement('span');
+      name.className = 'acp-add-cal-option-name';
+      name.textContent = CALENDAR_OPTIONS[kind].label;
+      option.appendChild(name);
+      if (CALENDAR_OPTIONS[kind].note) {
+        var note = document.createElement('span');
+        note.className = 'acp-add-cal-option-note';
+        note.textContent = CALENDAR_OPTIONS[kind].note;
+        option.appendChild(note);
+      }
+      option.addEventListener('click', function () {
+        rememberCalendar(kind);
+        closeCalendarMenus();
+      });
+      menu.appendChild(option);
+    });
+
+    toggle.addEventListener('click', function () {
+      var open = !wrap.classList.contains('is-open');
+      closeCalendarMenus(wrap);
+      wrap.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.hidden = !open;
+      if (open) {
+        var first = menu.querySelector('.acp-add-cal-option');
+        if (first) first.focus();
+      }
+    });
+
+    wrap.appendChild(toggle);
+    wrap.appendChild(menu);
+    return wrap;
+  }
+
   function buildEventCard(event, index) {
     var start = safeDate(event.start);
     var campaignPage = campaignPageFor(event);
@@ -226,6 +522,13 @@
 
     card.appendChild(dateBlock);
     card.appendChild(copy);
+    if (!campaignPage) {
+      var actions = buildCalendarActions(event);
+      if (actions) {
+        card.classList.add('acp-event-card--addable');
+        card.appendChild(actions);
+      }
+    }
     return card;
   }
 
@@ -261,11 +564,124 @@
     });
   }
 
+  // ---- Home "What's Next" -------------------------------------------------
+  // Replaces the Google agenda iframe with the same event cards the Calendar
+  // page uses. The featured event already shows events[0], so this lists the
+  // next three after it. Older Home copies that still hold the iframe are
+  // upgraded only after a successful feed, so the iframe stays as a fallback.
+  function homeUpcomingGrid() {
+    var grid = document.getElementById('asmeHomeUpcoming');
+    if (grid) return grid;
+    var mini = document.querySelector('.asme-home .ah-calendar-mini');
+    if (!mini || feedUnavailable || !currentFeed) return null;
+    grid = document.createElement('div');
+    grid.id = 'asmeHomeUpcoming';
+    grid.className = 'ah-upcoming-grid';
+    grid.setAttribute('aria-live', 'polite');
+    var more = document.createElement('a');
+    more.className = 'ah-upcoming-more';
+    more.href = 'https://org.osu.edu/asme/calendar/';
+    more.textContent = 'See the full calendar →';
+    mini.replaceWith(grid);
+    grid.insertAdjacentElement('afterend', more);
+    return grid;
+  }
+
+  function renderHomeUpcoming(events) {
+    var grid = homeUpcomingGrid();
+    if (!grid) return;
+    grid.replaceChildren();
+    grid.setAttribute('aria-busy', 'false');
+    var later = events.slice(1, 4);
+    if (feedUnavailable || !later.length) {
+      var empty = document.createElement('div');
+      empty.className = 'acp-event-empty';
+      var strong = document.createElement('strong');
+      strong.textContent = feedUnavailable ? 'Event previews are temporarily unavailable.' : 'More events are on the way.';
+      var span = document.createElement('span');
+      span.textContent = feedUnavailable ? 'Open the calendar for the latest schedule.' : 'New meetings, company sessions, and socials are added throughout the semester.';
+      empty.appendChild(strong);
+      empty.appendChild(span);
+      grid.appendChild(empty);
+      return;
+    }
+    later.forEach(function (event) {
+      grid.appendChild(buildEventCard(event, -1));
+    });
+  }
+
+  // ---- Apple / Outlook subscription --------------------------------------
+  // Google's subscribe link only helps Google Calendar users. Add a webcal
+  // link next to it (also patches older Calendar page copies in WordPress).
+  var WEBCAL_URL = 'webcal://calendar.google.com/calendar/ical/c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com/public/basic.ics';
+
+  function addAppleSubscribe() {
+    var google = document.querySelector('.asme-cal-page .acp-subscribe-btn');
+    if (!google || document.querySelector('.asme-cal-page .acp-subscribe-alt')) return;
+    var alt = document.createElement('a');
+    alt.className = 'acp-subscribe-alt';
+    alt.href = WEBCAL_URL;
+    alt.textContent = 'Apple Calendar / Outlook';
+    alt.setAttribute('aria-label', 'Subscribe in Apple Calendar or Outlook');
+    google.insertAdjacentElement('afterend', alt);
+    var note = document.querySelector('.asme-cal-page .acp-subscribe-note');
+    if (note) note.textContent = 'Google opens in your browser. Apple and Outlook open your calendar app.';
+  }
+
+  // ---- Structured data -----------------------------------------------------
+  // schema.org Event data lets search engines list chapter events.
+  // Most chapter events are in Scott Laboratory; other rooms get the city only.
+  function placeAddress(location) {
+    var address = { '@type': 'PostalAddress', addressLocality: 'Columbus', addressRegion: 'OH', postalCode: '43210', addressCountry: 'US' };
+    if (/\bscott (?:lab|laboratory)\b/i.test(location || '')) address.streetAddress = '201 W 19th Ave';
+    return address;
+  }
+
+  function renderStructuredData(events) {
+    var existing = document.getElementById('asmeEventsStructuredData');
+    if (!events.length || feedUnavailable) {
+      if (existing) existing.remove();
+      return;
+    }
+    var data = events.slice(0, 12).map(function (event) {
+      var start = safeDate(event.start);
+      var end = safeDate(event.end);
+      var location = cleanText(event.location);
+      var item = {
+        '@context': 'https://schema.org',
+        '@type': 'Event',
+        name: cleanText(event.title) || 'ASME OSU event',
+        startDate: event.allDay ? start.toISOString().slice(0, 10) : start.toISOString(),
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        isAccessibleForFree: true,
+        description: cleanText(event.description) || 'An ASME at Ohio State student chapter event.',
+        url: campaignPageFor(event) || 'https://org.osu.edu/asme/calendar/',
+        image: 'https://asme-osu.github.io/ASME-OSU-Website/assets/social/asme-osu-share.jpg',
+        location: {
+          '@type': 'Place',
+          name: location || 'The Ohio State University',
+          address: placeAddress(location)
+        },
+        organizer: { '@type': 'Organization', '@id': 'https://org.osu.edu/asme/#organization', name: 'ASME at Ohio State', url: 'https://org.osu.edu/asme/' }
+      };
+      if (end && end > start) item.endDate = event.allDay ? end.toISOString().slice(0, 10) : end.toISOString();
+      return item;
+    });
+    var script = existing || document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'asmeEventsStructuredData';
+    script.textContent = JSON.stringify(data);
+    if (!existing) document.head.appendChild(script);
+  }
+
   function render(feed) {
     currentFeed = feed;
     var events = upcomingEvents(feed).filter(isChapterEvent);
     renderHome(events);
+    renderHomeUpcoming(events);
     renderCalendarPage(events);
+    renderStructuredData(events);
     if (feedUnavailable) {
       var description = document.getElementById('asmeFeaturedDescription');
       if (description) description.textContent = 'Event previews are temporarily unavailable. Open the calendar for the latest schedule.';
@@ -403,8 +819,9 @@
     removeWordPressInfoArtifacts();
     initViewSwitch();
     removePreviewInterface();
-    if (document.getElementById('asmeCalendarUpcoming') || document.getElementById('asmeFeaturedAction')) loadCampaigns();
-    if (document.getElementById('asmeFeaturedTitle') || document.getElementById('asmeCalendarUpcoming')) loadFeed();
+    addAppleSubscribe();
+    if (document.getElementById('asmeCalendarUpcoming') || document.getElementById('asmeFeaturedAction') || document.getElementById('asmeHomeUpcoming')) loadCampaigns();
+    if (document.getElementById('asmeFeaturedTitle') || document.getElementById('asmeCalendarUpcoming') || document.getElementById('asmeHomeUpcoming')) loadFeed();
   }
 
   if (document.readyState === 'loading') {

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { cleanCaption, makeSummary, makeTitle } from './instagram-caption.mjs';
 
 const username = 'asmeohiostate';
 const maxItems = 8;
@@ -46,37 +47,6 @@ async function bootstrapPublicSession() {
   } catch {
     return { cookie: '', csrf: '' };
   }
-}
-
-function cleanCaption(value = '') {
-  return value
-    .replace(/https?:\/\/\S+/g, '')
-    .replace(/(?:^|\s)#[\p{L}\p{N}_]+/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function truncate(value, limit) {
-  if (value.length <= limit) return value;
-  const shortened = value.slice(0, limit - 1).replace(/\s+\S*$/, '').trim();
-  return `${shortened || value.slice(0, limit - 1)}…`;
-}
-
-function makeTitle(caption, fallback) {
-  const clean = cleanCaption(caption);
-  if (!clean) return fallback;
-  const firstSentence = clean.split(/(?<=[.!?])\s+/)[0];
-  return truncate(firstSentence, 76);
-}
-
-function makeSummary(caption) {
-  const clean = cleanCaption(caption);
-  if (!clean) return 'Follow ASME OSU for chapter updates, upcoming events, workshops, and student opportunities.';
-  const firstSentence = clean.split(/(?<=[.!?])\s+/)[0];
-  const remainder = clean.slice(firstSentence.length).trim();
-  return remainder
-    ? truncate(remainder, 240)
-    : 'See the full update on Instagram and follow ASME OSU for upcoming events and chapter news.';
 }
 
 function mediaType(node) {
@@ -330,9 +300,11 @@ async function main() {
     const downloads = downloadSets.flat();
 
     const items = posts.map((post, index) => {
+      // Title and summary read the raw caption so its first line break can
+      // separate the event name from the description.
       const caption = cleanCaption(post.caption);
       const fallback = index === 0 ? 'Latest from ASME OSU' : 'More from the chapter';
-      const title = makeTitle(caption, fallback);
+      const title = makeTitle(post.caption, fallback);
       const sourceSet = index === 0 && post.carouselSources.length > 1
         ? post.carouselSources
         : [post];
@@ -352,7 +324,7 @@ async function main() {
         imageHeight: firstImage.imageHeight,
         timestamp: new Date(post.timestamp * 1000).toISOString(),
         title,
-        summary: makeSummary(caption),
+        summary: makeSummary(post.caption),
         caption,
         alt: title
       };

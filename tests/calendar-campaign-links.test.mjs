@@ -62,7 +62,7 @@ test('deleted, cancelled, demo, unsafe, ambiguous, missing, and unavailable camp
   const cases = [[], [{ ...campaign, deletedAt: '2090-10-01' }], [{ ...campaign, cancelled: true }], [{ ...campaign, demo: true }], [{ ...campaign, id: '../elsewhere' }], [campaign, { ...campaign, id: 'duplicate' }], [{ ...campaign, start: second.start }]];
   for (const campaigns of cases) {
     const dom = await page(campaigns);
-    try { assert.equal(dom.window.document.querySelectorAll('#asmeCalendarUpcoming a').length, 0); }
+    try { assert.equal(dom.window.document.querySelectorAll('#asmeCalendarUpcoming a.acp-event-card').length, 0); }
     finally { dom.window.close(); }
   }
   const dom = await page([campaign], { offline: true });
@@ -80,7 +80,7 @@ test('manual campaigns require exact title and time; linked campaigns cannot fal
     [{ ...campaign, source: {}, allDay: true }, 0]
   ]) {
     const dom = await page([candidate]);
-    try { assert.equal(dom.window.document.querySelectorAll('#asmeCalendarUpcoming a').length, expected); }
+    try { assert.equal(dom.window.document.querySelectorAll('#asmeCalendarUpcoming a.acp-event-card').length, expected); }
     finally { dom.window.close(); }
   }
 });

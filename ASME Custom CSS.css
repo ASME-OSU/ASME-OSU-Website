@@ -8449,8 +8449,8 @@ html body #page .entry-content .asme-join-page .join-groupme-card .join-groupme-
    CALENDAR — upcoming-event feed and responsive view switch
    ============================================================ */
 
-body #page .asme-cal-page .acp-event-card,
-html body #page .entry-content .asme-cal-page .acp-event-card {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-card,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card {
   display: grid !important;
   grid-template-columns: 56px minmax(0, 1fr) !important;
   gap: 14px !important;
@@ -8462,14 +8462,14 @@ html body #page .entry-content .asme-cal-page .acp-event-card {
   background: var(--asme-card-soft, #f8fafc) !important;
 }
 
-body #page .asme-cal-page .acp-event-card--next,
-html body #page .entry-content .asme-cal-page .acp-event-card--next {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-card--next,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card--next {
   border-color: rgba(187, 0, 0, 0.28) !important;
   background: linear-gradient(145deg, rgba(187, 0, 0, 0.07), transparent 62%), var(--asme-card-soft, #f8fafc) !important;
 }
 
-body #page .asme-cal-page .acp-event-date,
-html body #page .entry-content .asme-cal-page .acp-event-date {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-date,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-date {
   display: grid !important;
   align-content: center !important;
   justify-items: center !important;
@@ -8483,8 +8483,8 @@ html body #page .entry-content .asme-cal-page .acp-event-date {
   box-shadow: 0 7px 16px rgba(15, 52, 96, 0.07) !important;
 }
 
-body #page .asme-cal-page .acp-event-date span,
-html body #page .entry-content .asme-cal-page .acp-event-date span {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-date span,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-date span {
   font-size: 9px !important;
   font-weight: 850 !important;
   line-height: 1 !important;
@@ -8492,40 +8492,40 @@ html body #page .entry-content .asme-cal-page .acp-event-date span {
   text-transform: uppercase !important;
 }
 
-body #page .asme-cal-page .acp-event-date strong,
-html body #page .entry-content .asme-cal-page .acp-event-date strong {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-date strong,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-date strong {
   margin-top: 4px !important;
   color: var(--asme-navy) !important;
   font-size: 23px !important;
   line-height: 1 !important;
 }
 
-body #page .asme-cal-page .acp-event-copy h3,
-html body #page .entry-content .asme-cal-page .acp-event-copy h3 {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-copy h3,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-copy h3 {
   margin: 0 0 8px !important;
   color: var(--asme-navy) !important;
   font-size: 15px !important;
   line-height: 1.3 !important;
 }
 
-body #page .asme-cal-page .acp-event-copy p,
-html body #page .entry-content .asme-cal-page .acp-event-copy p {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-copy p,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-copy p {
   margin: 0 !important;
   color: var(--asme-muted) !important;
   font-size: 11px !important;
   line-height: 1.45 !important;
 }
 
-body #page .asme-cal-page .acp-event-location,
-html body #page .entry-content .asme-cal-page .acp-event-location {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-location,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-location {
   margin-top: 5px !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
 }
 
-body #page .asme-cal-page .acp-event-empty,
-html body #page .entry-content .asme-cal-page .acp-event-empty {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-empty,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-empty {
   display: grid !important;
   gap: 4px !important;
   grid-column: 1 / -1 !important;
@@ -8537,8 +8537,8 @@ html body #page .entry-content .asme-cal-page .acp-event-empty {
   text-align: center !important;
 }
 
-body #page .asme-cal-page .acp-event-empty strong,
-html body #page .entry-content .asme-cal-page .acp-event-empty strong {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-empty strong,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-empty strong {
   color: var(--asme-navy) !important;
 }
 
@@ -8575,13 +8575,13 @@ html body #page .entry-content .asme-cal-page .acp-view-button.is-active {
 
   
 
-  body #page .asme-cal-page .acp-event-card,
-  html body #page .entry-content .asme-cal-page .acp-event-card {
+  body #page :is(.asme-cal-page, .asme-home) .acp-event-card,
+  html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card {
     background: #17253a !important;
   }
 
-  body #page .asme-cal-page .acp-event-date,
-  html body #page .entry-content .asme-cal-page .acp-event-date {
+  body #page :is(.asme-cal-page, .asme-home) .acp-event-date,
+  html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-date {
     border-color: rgba(248, 113, 113, 0.28) !important;
     background: #0f1b2d !important;
     color: #f87171 !important;
@@ -9066,8 +9066,8 @@ body .leadership-board {
 
 /* Event copy already resets paragraph margins. Do not retain the former
    desktop minimum height, which created a blank row beneath short events. */
-body #page .asme-cal-page .acp-event-card,
-html body #page .entry-content .asme-cal-page .acp-event-card {
+body #page :is(.asme-cal-page, .asme-home) .acp-event-card,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card {
   min-height: 0 !important;
 }
 
@@ -12659,6 +12659,179 @@ html body #page .entry-content .asme-cal-page .acp-info-item p[hidden] {
     display: none!important;
   }
 
+}
+
+/* Hand-written: per-event "Add to calendar" on unlinked event cards
+   (Calendar page and Home "What's Next"): a small calendar-plus button in the
+   card's top-right corner that opens a short menu, the visitor's likely
+   calendar first. It adds no row to the card. Also the Apple/Outlook
+   subscribe link beside the Google subscribe button. */
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card--addable {
+  position: relative !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card--addable .acp-event-copy h3 {
+  padding-right: 34px !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  margin: 0 !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more {
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--asme-c-border-strong) !important;
+  border-radius: 10px !important;
+  background: var(--asme-c-surface) !important;
+  color: var(--asme-c-accent-text) !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+/* A larger touch target on phones without a larger icon. */
+@media (pointer: coarse) {
+  html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -6px !important;
+  }
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more:hover,
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal.is-open .acp-add-cal-more {
+  border-color: var(--asme-c-accent) !important;
+  background: var(--asme-c-chip) !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal :is(.acp-add-cal-more, .acp-add-cal-option):focus-visible {
+  outline: 2px solid var(--asme-c-focus) !important;
+  outline-offset: 2px !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal svg {
+  width: 17px !important;
+  height: 17px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-menu {
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+  z-index: 30 !important;
+  display: grid !important;
+  min-width: 190px !important;
+  margin: 0 !important;
+  padding: 6px !important;
+  border: 1px solid var(--asme-c-border-strong) !important;
+  border-radius: 14px !important;
+  background: var(--asme-c-surface) !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18) !important;
+  box-sizing: border-box !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-menu[hidden] {
+  display: none !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-menu-label {
+  padding: 4px 10px 2px !important;
+  color: var(--asme-c-readable-muted) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-option {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 9px 10px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: var(--asme-c-heading) !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-option :is(.acp-add-cal-option-name, .acp-add-cal-option-note) {
+  display: block !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-option .acp-add-cal-option-note {
+  margin-top: 2px !important;
+  color: var(--asme-c-readable-muted) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-option.is-preferred {
+  color: var(--asme-c-accent-text) !important;
+  font-weight: 800 !important;
+}
+
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-option:hover {
+  background: var(--asme-c-chip) !important;
+}
+
+/* Cards stack the menu above their neighbors while it is open. */
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card:has(.acp-add-cal.is-open) {
+  z-index: 20 !important;
+}
+
+html body #page .entry-content .asme-cal-page .acp-subscribe-alt {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  margin: 10px 0 0 !important;
+  padding: 8px 18px !important;
+  border: 1px solid var(--asme-c-border-strong) !important;
+  border-radius: 999px !important;
+  background: var(--asme-c-surface) !important;
+  color: var(--asme-c-heading) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+html body #page .entry-content .asme-cal-page .acp-subscribe-alt:hover {
+  border-color: var(--asme-c-accent) !important;
+}
+
+html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
+  outline: 2px solid var(--asme-c-focus) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more {
+    transition: none !important;
+  }
 }
 
 /* /asme/current-sponsors/ page styles, compiled from the legacy and shared layers by
@@ -16483,6 +16656,27 @@ html body #page .entry-content .asme-sponsors-page .sponsors-tier-cards--brutus 
 
 }
 
+/* Hand-written: on phones the address block is centered, so center the email
+   row beneath it too (it previously sat flush left). */
+@media (max-width: 720px) {
+  .asme-footer-inner .asme-footer-contact {
+    justify-items: center;
+  }
+
+  .asme-footer-inner .asme-footer-contact>p:not(.asme-footer-address) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .asme-footer-inner .asme-footer-contact>p:not(.asme-footer-address)>svg {
+    margin-top: 0;
+  }
+}
+
 /* /asme/pictures/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -19138,6 +19332,66 @@ html body #page .entry-content .asme-home .ah-featured-event [hidden] {
 @media (prefers-reduced-motion: no-preference) {
   html body #page .entry-content .asme-home .ah-hero-slide {
     animation: ah-hero-zoom 8s ease-in-out infinite alternate !important;
+  }
+}
+
+/* Hand-written: line icons for the Get Involved cards (replacing emoji), in
+   the site's accent color. */
+html body #page .entry-content .asme-home .ah-card-icon {
+  color: var(--asme-c-accent-text);
+}
+
+html body #page .entry-content .asme-home .ah-card-icon>svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hand-written: "What's Next" event cards, rendered by Calendar Integration
+   from the same feed as the Calendar page (replaces the Google agenda). */
+html body #page .entry-content .asme-home .ah-upcoming-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  padding: 8px 28px 0 !important;
+}
+
+/* The section clipped the old iframe's corners; it must not clip the
+   "Add to calendar" menu on the last card. */
+html body #page .entry-content .asme-home .ah-calendar-section:has(#asmeHomeUpcoming) {
+  overflow: visible !important;
+}
+
+html body #page .entry-content .asme-home .ah-upcoming-grid>:is(br, p:empty) {
+  display: none !important;
+}
+
+html body #page .entry-content .asme-home .ah-upcoming-more {
+  display: inline-flex !important;
+  margin: 16px 28px 26px !important;
+  color: var(--asme-c-link) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html body #page .entry-content .asme-home .ah-upcoming-more:hover {
+  text-decoration: underline !important;
+}
+
+@media (max-width: 900px) {
+  html body #page .entry-content .asme-home .ah-upcoming-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 8px 20px 0 !important;
+  }
+
+  html body #page .entry-content .asme-home .ah-upcoming-more {
+    margin: 14px 20px 22px !important;
   }
 }
 
@@ -24283,6 +24537,147 @@ html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:h
 body #page .asme-member-resources-page .asme-member-grid>p:has(>.asme-resource-card)>br,
 html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:has(>.asme-resource-card)>br {
   display: none!important;
+}
+
+/* Hand-written: "Page not found" (body.error404). Footer Integration adds
+   .asme-not-found to the theme's article, an eyebrow, and popular links. */
+html body.error404 #page #main .inside-article.asme-not-found {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--asme-c-border);
+  border-radius: 22px;
+  background: var(--asme-c-surface) !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+html body.error404 #page .asme-not-found .entry-header,
+html body.error404 #page .asme-not-found .entry-content {
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--asme-c-accent-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html body.error404 #page .asme-not-found .entry-title {
+  margin: 0 0 12px !important;
+  color: var(--asme-c-heading);
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(32px, 4.5vw, 48px) !important;
+  font-weight: 400;
+  line-height: 1.1 !important;
+}
+
+html body.error404 #page .asme-not-found .entry-content>p {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  color: var(--asme-c-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links>a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--asme-c-border);
+  border-radius: 14px;
+  background: var(--asme-c-surface-alt);
+  color: var(--asme-c-heading);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links>a:hover {
+  border-color: var(--asme-c-accent);
+  transform: translateY(-1px);
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links>a:focus-visible {
+  outline: 2px solid var(--asme-c-focus);
+  outline-offset: 2px;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links svg {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 11px;
+  background: var(--asme-c-chip);
+  color: var(--asme-c-accent-text);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  box-sizing: border-box;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+html body.error404 #page .asme-not-found .asme-not-found-links small {
+  color: var(--asme-c-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@media (max-width: 860px) {
+  html body.error404 #page .asme-not-found .asme-not-found-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  html body.error404 #page #main .inside-article.asme-not-found {
+    width: calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
+    margin: 12px 16px;
+    box-sizing: border-box;
+  }
+
+  html body.error404 #page .asme-not-found .asme-not-found-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.error404 #page .asme-not-found .asme-not-found-links>a {
+    transition: none;
+  }
+
+  html body.error404 #page .asme-not-found .asme-not-found-links>a:hover {
+    transform: none;
+  }
 }
 
 /* /asme/privacy-policy/ page styles, compiled from the legacy and shared layers by
