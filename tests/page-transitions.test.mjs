@@ -80,6 +80,20 @@ test('cards entering together ripple per grid; a lone section starts at once', a
   } finally { dom.window.close(); }
 });
 
+test('About stats count up from zero when seen, but a year is left alone', async () => {
+  const markup = '<main id="page"><div class="entry-content"><div class="about-stats-strip">' +
+    '<span class="about-stat-num">466+</span><span class="about-stat-num">2026</span></div></div></main>';
+  const { dom, w, observed } = await setup(markup, false);
+  try {
+    const [count, year] = w.document.querySelectorAll('.about-stat-num');
+    const strip = w.document.querySelector('.about-stats-strip');
+    assert.equal(count.textContent, '466+', 'nothing changes before the stats are seen');
+    observed.filter(o => o.target === strip).forEach(o => o.callback([{ target: strip, isIntersecting: true }]));
+    assert.equal(count.textContent, '0+');
+    assert.equal(year.textContent, '2026');
+  } finally { dom.window.close(); }
+});
+
 test('keyboard focus reveals its section without waiting for scroll observation', async () => {
   const { dom, w } = await setup('<section class="ah-card"><a href="/join/">Join</a></section>', false);
   try {
