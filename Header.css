@@ -285,3 +285,35 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   #asme-site-header .asme-hd-brand,
   #asme-site-header.asme-compact-header .asme-hd-brand {flex:0 0 auto;margin-right:auto;}
 }
+
+/* Mobile and tablet menu (below 1200px).
+   - An opened section (Corporate, Members) and its links share one soft card
+     with a hairline between them, in place of a separate box with a red side
+     stripe. The section name stays in the normal text color, so red only
+     ever marks the page you are on.
+   - The highlighted row already marks the current page, so the short red
+     underline below its icon is hidden here (the desktop bar keeps it).
+   - Larger, brighter arrows show which rows open.
+   - The page behind the open menu dims; tapping it closes the menu without
+     following whatever link was under the tap. */
+@media (max-width:1199px) {
+  html body #asme-site-header {--hd-group:rgb(15 23 42 / 5%);--hd-group-line:rgb(15 23 42 / 9%);}
+  #asme-site-header .asme-hd-link::after {display:none;}
+  #asme-site-header .asme-hd-dropdown-trigger .asme-hd-chevron {width:16px;height:16px;flex:0 0 16px;stroke-width:2.25;opacity:.85;}
+  #asme-site-header .asme-hd-dropdown-trigger[aria-expanded="true"] {background:var(--hd-group);color:var(--hd-text);border-radius:10px 10px 0 0;}
+  #asme-site-header .asme-hd-dropdown-trigger[aria-expanded="true"] + .asme-hd-submenu {position:relative;margin:0 0 8px;padding:2px 6px 6px;border:0;border-radius:0 0 10px 10px;background:var(--hd-group);box-shadow:none;}
+  #asme-site-header .asme-hd-dropdown-trigger[aria-expanded="true"] + .asme-hd-submenu::before {content:"";position:absolute;top:0;left:12px;right:12px;height:1px;background:var(--hd-group-line);}
+  #asme-site-header .asme-hd-submenu .asme-hd-dropdown-link {padding:8px 12px;}
+  body:has(#asme-site-header.is-menu-open)::after {content:"";position:fixed;inset:0;z-index:999;background:rgb(2 8 23 / 45%);}
+  body:has(#asme-site-header.is-menu-open) .gearly-root {opacity:0;pointer-events:none;}
+}
+@media (max-width:767px) {
+  html body #asme-site-header {--hd-group:rgb(255 255 255 / 7%);--hd-group-line:rgb(255 255 255 / 9%);}
+}
+@media (max-width:1199px) and (prefers-color-scheme:dark) {
+  html body #asme-site-header {--hd-group:rgb(255 255 255 / 7%);--hd-group-line:rgb(255 255 255 / 9%);}
+}
+@media (max-width:1199px) and (prefers-reduced-motion:no-preference) {
+  body:has(#asme-site-header.is-menu-open)::after {animation:asme-menu-dim .18s ease-out;}
+}
+@keyframes asme-menu-dim {from {opacity:0;}}
