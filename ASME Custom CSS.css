@@ -21736,14 +21736,8 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
   html body #page#page .entry-content .asme-join-page > .join-stats-bar {
     grid-column: 1;
     grid-row: 2;
-    grid-template-columns: auto auto;
-    gap: 14px 18px;
     margin: var(--asme-wide-gap) 0 0 !important;
     padding: 16px 20px;
-  }
-
-  html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-award {
-    grid-column: 1 / -1;
   }
 
   html body #page#page .entry-content .asme-join-page > .join-faq-section {
@@ -21752,11 +21746,14 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
   }
 }
 
-/* Wide screens (1800px+): the two figures share the stats box evenly and
-   the award line is centred under them, instead of hugging the left edge. */
+/* Wide screens (1800px+): the two figures and the award share one row in the
+   520px column. The award takes the remaining width; its side padding drops
+   to 16px (room for its divider line) so the title wraps to two lines, not
+   three. */
 @media (min-width: 1800px) {
   html body #page#page .entry-content .asme-join-page > .join-stats-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: auto auto minmax(0, 1fr) !important;
+    column-gap: 16px !important;
     justify-items: center;
     align-items: center;
   }
@@ -21768,6 +21765,7 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
 
   html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-award {
     justify-content: center;
+    padding: 0 0 0 16px !important;
   }
 }
 
