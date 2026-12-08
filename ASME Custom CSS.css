@@ -20092,6 +20092,17 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
   }
 }
 
+/* Phones (under 600px): lift the photo dots 16px off the hero's bottom edge
+   so they no longer sit in its rounded corner. Phones have 64px of photo
+   below the stats here, leaving 48px clear above the dots. 600-700px (folds,
+   small tablets) keeps bottom: 0; the stats sit lower there and a lift would
+   reach them. */
+@media (max-width: 599px) {
+  html body #page .entry-content .asme-home .ah-hero-dots {
+    bottom: 16px;
+  }
+}
+
 /* /asme/join/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
