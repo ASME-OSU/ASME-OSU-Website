@@ -229,3 +229,12 @@ body.archive #page article .entry-content figure {
     height: 168px;
   }
 }
+
+/* 1920px+: follow the same frame the other pages get from Header
+   Integration.js (up to 2100px, as wide as the header) instead of staying
+   at 1760px on very wide screens. */
+@media (min-width: 1920px) {
+  html body #page#page .entry-content .asme-leadership {
+    max-width: min(2100px, calc(100vw - 160px)) !important;
+  }
+}

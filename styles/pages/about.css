@@ -1784,3 +1784,10 @@ html body #page .entry-content .asme-about-page .about-stat-item>p {
     height: auto;
   }
 }
+
+/* The bridge-building photo is a tall portrait in a wide frame. Centred, the
+   crop cut off the members' heads; 22% from the top keeps their heads and the
+   bridge both in view at every screen size. */
+html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Bridge-Bulding"] {
+  object-position: 50% 22% !important;
+}

@@ -9753,6 +9753,15 @@ html { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* Dark mode: if the custom header is slow to start, a safety timer shows the
+   theme's original header for a moment. Its logo file is navy, so make it
+   white here, in the stylesheet that loads before the page is drawn. */
+@media (prefers-color-scheme: dark) {
+  html body #masthead .site-logo img {
+    filter: brightness(0) invert(1);
+  }
+}
+
 /* Wide screens get compositions with more useful columns, not longer lines.
    Keep the existing 2100px site frame and all layouts below 1800px. */
 @media (min-width: 1800px) {
@@ -11872,6 +11881,13 @@ html body #page .entry-content .asme-about-page .about-stat-item>p {
   }
 }
 
+/* The bridge-building photo is a tall portrait in a wide frame. Centred, the
+   crop cut off the members' heads; 22% from the top keeps their heads and the
+   bridge both in view at every screen size. */
+html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Bridge-Bulding"] {
+  object-position: 50% 22% !important;
+}
+
 /* /asme/calendar/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -12943,7 +12959,8 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
 
 /* Hide the Google Calendar strip ("Add to Google Calendar" and the Google
    logo) under the embed. The iframe keeps its height and its wrapper clips
-   the bottom 46px. "clip" rather than "hidden" so nothing (focus, find in
+   the bottom 33px, leaving 12px of the embed's charcoal edge under the
+   month grid to match the 12px Google leaves on each side. "clip" rather than "hidden" so nothing (focus, find in
    page) can scroll the wrapper and push the calendar's top bar out of view.
    font-size/line-height 0 drop the blank line WordPress leaves after it. */
 html body #page .entry-content .asme-cal-page .acp-cal-card > p:has(> iframe) {
@@ -12951,18 +12968,18 @@ html body #page .entry-content .asme-cal-page .acp-cal-card > p:has(> iframe) {
   overflow: clip;
   font-size: 0;
   line-height: 0;
-  margin-bottom: 12px !important;
+  margin-bottom: 0 !important;
 }
 
 html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
-  margin-bottom: -46px !important;
+  margin-bottom: -33px !important;
 }
 
 /* Wide screens: give back the clipped height so the month view still ends
    level with the help cards beside it. */
 @media (min-width: 1800px) {
   html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
-    height: 826px;
+    height: 825px;
   }
 }
 
@@ -22003,6 +22020,15 @@ body.archive #page article .entry-content figure {
   html body #page#page .entry-content .asme-leadership .team-portrait {
     width: 168px;
     height: 168px;
+  }
+}
+
+/* 1920px+: follow the same frame the other pages get from Header
+   Integration.js (up to 2100px, as wide as the header) instead of staying
+   at 1760px on very wide screens. */
+@media (min-width: 1920px) {
+  html body #page#page .entry-content .asme-leadership {
+    max-width: min(2100px, calc(100vw - 160px)) !important;
   }
 }
 
