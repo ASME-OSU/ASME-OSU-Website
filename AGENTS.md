@@ -15,15 +15,31 @@ See the [asset caching guide](docs/caching.md) for the optional switch to commit
 | Page HTML (`* Page.html`) | Not automatic. Paste into the page's editor in WordPress ([publishing guide](docs/campuspress-publishing.md)). |
 | `Footer.html`, `Gearly Embed.html`, `Header Bootstrap.html`, `Header Embed.html` | Not automatic. They mirror code in WordPress **Settings → Advanced Settings** (Header Tag and Footer boxes). Change only the lines you changed; the WordPress copy differs slightly from the file, so never replace the whole box. |
 
-WordPress loads `ASME%20Custom%20CSS.min.css?v=…` (Header Tag box) and Gearly's
-`gearly.css` / `gearly-bootstrap.js` with their own `?v=` (Footer box). After a
-change goes live on GitHub Pages, set a new date-label value (for example
-`20261121-buttons1`) so returning visitors get it, and keep `README.md`,
-`Footer.html` and `Gearly Embed.html` in step with what WordPress has.
+Every file WordPress loads from GitHub Pages carries its own `?v=` value: the
+stylesheet, `Header.css`, `Header Integration.js`, `Footer Integration.js`,
+`Calendar Integration.js`, `Member Points Integration.js` and Gearly's
+`gearly.css` / `gearly-bootstrap.js`. Some appear in both the Header Tag and
+Footer boxes. After a change goes live on GitHub Pages, set a new date-label
+value (for example `20261121-buttons1`) for each file that changed, so
+returning visitors get it.
+
+- The table in [docs/caching.md](docs/caching.md#optional-campuspress-switch)
+  is the checklist: it lists every versioned file, the box and line it sits
+  in, and its current value. Update it with every bump.
+- Keep the repository copies in step too: `README.md` (stylesheet),
+  `Footer.html`, `Gearly Embed.html`, `Header Bootstrap.html`,
+  `Header Embed.html` and `scripts/build-header.mjs`. A search for the old
+  value finds them all.
+- The boxes are at
+  `https://org.osu.edu/asme/wp-admin/options-general.php?page=wpmu-dev-advanced-settings.php`
+  (Header Tag is `#header_tag_code`, Footer is `#footer-code`).
 
 Never merge, push to `main` or change WordPress without the maintainer's go-ahead
 for that change. Never type passwords; when a sign-in page appears, ask the
 maintainer to sign in.
+
+Merge pull requests with squash and delete the branch (`gh pr merge --squash
+--delete-branch`), so merged branches do not pile up.
 
 ## Changing styles
 
@@ -51,6 +67,21 @@ The stylesheet is built from layers by `npm run build:styles`:
 - Keep animations and transitions working with motion on, and honour
   `prefers-reduced-motion` (no animation for visitors who ask for less motion).
 - Text only for screen readers uses the site-wide `.asme-sr-only` class.
+- `Header.css` is not part of the build: edit it directly. It loads after the
+  stylesheet, so a stylesheet rule with the same specificity loses to it.
+- The WordPress Footer box holds its own `<style id="asme-footer-refinement-styles">`
+  (copied in `Footer.html`), which loads after the stylesheet and uses
+  `!important`. It centers the footer address and logo at every width. A
+  footer fix in `styles/pages/footer.css` must include the
+  `.asme-footer-v2.asme-footer-refined` classes to win.
+- Scroll reveals (the fade-and-rise as sections come into view) are tagged in
+  two places: the list in `Footer.html` (WordPress Footer box) and
+  `motionExtraTargets` in `Footer Integration.js`. Add new ones to
+  `Footer Integration.js`, which goes live without a WordPress edit. It also
+  sets the delays, so do not set `--asme-delay` by hand: cards of one grid
+  that enter together ripple 70 ms apart, and a section and the cards inside
+  it never both animate (list a section in `motionDemotedBlocks` to let its
+  cards animate instead).
 
 ### Checking a style change
 

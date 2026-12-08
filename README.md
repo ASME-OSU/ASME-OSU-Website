@@ -88,7 +88,7 @@ Before and after any CSS change, run the [visual regression suite](docs/visual-r
 | `Member Points Page.html` | Member Points page custom HTML block | Live Google Sheets-backed point values, system status, privacy-safe leaderboard, and member explanation. |
 | `Footer.html` | GeneratePress footer element/snippet | Custom footer markup and client-side scripts, if used on the WordPress site. |
 | `Calendar Integration.js` | Loaded site-wide by `Footer.html` | Renders the fast homepage featured event, the homepage “What's Next” event cards, Calendar page upcoming-event cards and view switch, per-event “Add to calendar” (Google link and `.ics` for Apple/Outlook) on cards without a Social Hub event page, the Apple/Outlook (`webcal://`) subscribe link, and schema.org `Event` data for search engines. Also removes the stale Blog link from the primary navigation. Older Home/Calendar page copies in WordPress are upgraded in place, so these work before the page HTML is re-pasted. |
-| `Footer Integration.js` | Loaded site-wide by `Footer.html` | Footer upgrade and page polish. On “page not found” (`body.error404`) it redirects common guessed addresses (`/gallery/`, `/events/`, `/sponsors/` …) to the real page and otherwise shows a branded panel of popular pages. |
+| `Footer Integration.js` | Loaded site-wide from the WordPress **Header Tag (high priority)** box | Footer upgrade and page polish, including the scroll-reveal timing (see AGENTS.md). On “page not found” (`body.error404`) it redirects common guessed addresses (`/gallery/`, `/events/`, `/sponsors/` …) to the real page and otherwise shows a branded panel of popular pages. |
 | `Share Preview Tags.html` | **Header Tag (high priority)** box, after the stylesheet link | Open Graph/Twitter tags so shared links show a title, description, and `assets/social/asme-osu-share.jpg` (rebuild with `node scripts/build-share-image.mjs`). |
 | `data/calendar-events.json` | Public GitHub Pages data file | Cached, recurrence-aware calendar data used by the homepage and Calendar page. |
 | `Member Points Integration.js` | Loaded by `Footer.html` from GitHub Pages | Reads only the sanitized Website Export Google Sheet and renders point values/status/leaderboard on the Member Points page. |
@@ -105,7 +105,7 @@ Before saving a CampusPress page, follow the [page publishing guide](docs/campus
 1. Edit the file in this repo. For CSS changes, run `npm run visual:baseline` first and `npm run visual:compare` after; see [Visual regression suite](docs/visual-regression.md).
 2. Commit the change.
 3. Push to `main`.
-4. If CSS or Gearly changed, wait for GitHub Pages to deploy, then bump the `v=` value in WordPress Advanced Settings (see [Live CSS](#live-css)).
+4. If CSS, a script or Gearly changed, wait for GitHub Pages to deploy, then bump the matching `v=` value in WordPress Advanced Settings. The [caching guide's table](docs/caching.md#optional-campuspress-switch) lists every versioned file and where it appears.
 5. If HTML changed, paste the updated HTML file into the matching WordPress page editor.
 6. Hard refresh the browser.
 
