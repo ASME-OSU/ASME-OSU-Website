@@ -17246,6 +17246,30 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   }
 }
 
+/* Below 981px the footer lines up on the left: brand title, logo, address,
+   email, links and the copyright line share one left edge. (Wider screens
+   keep the three centered columns.) The WordPress footer box centers the
+   address and logo at every width, so these rules need its extra classes
+   to win. The address pin and email icon share one centre line, and both
+   texts start at the same point. */
+@media (max-width: 980px) {
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-col.asme-footer-brand,
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-col.asme-footer-brand>h3 {text-align:left!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-col.asme-footer-brand>h3::after {left:0!important;right:auto!important;margin-left:0!important;margin-right:0!important;transform:none!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-brand .asme-footer-logo {margin:0 0 20px!important;justify-content:flex-start!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact {justify-items:start!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact p.asme-footer-address,
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact p.asme-footer-organization,
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact .asme-footer-address-link,
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-address-text,
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-icon-label {text-align:left!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact .asme-footer-address-link {padding-left:35px!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-icon-label>svg {right:calc(100% + 15px)!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact>p:not(.asme-footer-address) {justify-content:flex-start!important;text-align:left!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-bottom {justify-content:flex-start!important;text-align:left!important;padding-left:0!important;padding-right:0!important;}
+  html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-bottom>span {text-align:left!important;}
+}
+
 /* /asme/pictures/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
