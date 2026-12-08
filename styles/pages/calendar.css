@@ -1066,3 +1066,28 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
     grid-auto-rows: 1fr;
   }
 }
+
+/* Hide the Google Calendar strip ("Add to Google Calendar" and the Google
+   logo) under the embed. The iframe keeps its height and its wrapper clips
+   the bottom 46px. "clip" rather than "hidden" so nothing (focus, find in
+   page) can scroll the wrapper and push the calendar's top bar out of view.
+   font-size/line-height 0 drop the blank line WordPress leaves after it. */
+html body #page .entry-content .asme-cal-page .acp-cal-card > p:has(> iframe) {
+  overflow: hidden;
+  overflow: clip;
+  font-size: 0;
+  line-height: 0;
+  margin-bottom: 12px !important;
+}
+
+html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
+  margin-bottom: -46px !important;
+}
+
+/* Wide screens: give back the clipped height so the month view still ends
+   level with the help cards beside it. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
+    height: 826px;
+  }
+}
