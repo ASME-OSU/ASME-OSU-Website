@@ -258,13 +258,15 @@
     document.documentElement.classList.remove('asme-header-pending');
     // Some legacy page styles set their own wide-screen caps. Keep every
     // primary page aligned to the shared header container after those styles load.
+    // The page's parent is already the header's width (40px in from each side),
+    // so only the header's own 2100px cap applies.
     var wide = window.matchMedia('(min-width:1920px)');
     var widePages = '.asme-home,.asme-about-page,.asme-join-page,.asme-cal-page,.asme-gallery-page,.asme-sponsors-page,.asme-sponsor-page,.asme-members-page,.leadership-board';
     function syncWidePageContainer() {
       document.querySelectorAll(widePages).forEach(function (page) {
         if (wide.matches) {
           page.style.setProperty('width', '100%', 'important');
-          page.style.setProperty('max-width', 'min(2100px, calc(100vw - 160px))', 'important');
+          page.style.setProperty('max-width', '2100px', 'important');
           page.style.setProperty('margin-right', 'auto', 'important');
           page.style.setProperty('margin-left', 'auto', 'important');
         } else {
