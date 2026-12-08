@@ -196,3 +196,16 @@ body.archive #page article .entry-content figure {
   }
 
 }
+
+/* Wide screens (1800px+): the open (unboxed) sections keep a little more
+   room than boxed ones, but not the 48px they had. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-leadership > .role-guide {
+    margin-top: 32px !important;
+    margin-bottom: 32px !important;
+  }
+
+  html body #page .entry-content .asme-leadership > .archive {
+    margin-bottom: 32px !important;
+  }
+}

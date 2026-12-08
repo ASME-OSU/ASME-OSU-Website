@@ -3079,3 +3079,18 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
 .asme-sponsors-page .sponsors-cta>div>p:empty {
   display: none;
 }
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-sponsors-page > .sponsors-hero {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+
+  html body #page .entry-content .asme-sponsors-page > .sponsors-divider {
+    margin: var(--asme-wide-gap) 0 !important;
+  }
+
+  html body #page .entry-content .asme-sponsors-page > .sponsors-partners {
+    padding-bottom: var(--asme-wide-gap) !important;
+  }
+}

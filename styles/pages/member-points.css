@@ -1744,3 +1744,10 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   }
 
 }
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-points-page-v2 > :is(.asme-member-hero, .asme-points-primary-grid, .asme-point-values-compact, .asme-points-flow-compact) {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+}

@@ -1043,3 +1043,17 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
 .asme-cal-page .acp-cal-card>p:has(>iframe) {
   margin: 0;
 }
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  /* The month view spans two rows; without "1fr" the agenda's row grew
+     with it and left a hole above the help cards. */
+  html body #page .entry-content .asme-cal-page {
+    gap: var(--asme-wide-gap) !important;
+    grid-template-rows: auto auto 1fr !important;
+  }
+
+  html body #page .entry-content .asme-cal-page > .acp-info-strip {
+    align-self: start !important;
+  }
+}
