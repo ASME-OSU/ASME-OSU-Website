@@ -494,3 +494,32 @@ html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--co
     border-color: rgba(30, 45, 70, .45) !important;
   }
 }
+
+/* Touch feedback. Phones flash a grey/blue box over anything tapped; turn
+   that off site-wide and give taps our own quiet response instead:
+   buttons, cards and other controls dip 2% while pressed, and links inside
+   running text fade. "scale" is its own property, so it stacks with any
+   transform an element already has (hover lifts, centring). Touch screens
+   only; nothing moves for visitors who ask for reduced motion. */
+html { -webkit-tap-highlight-color: transparent; }
+
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  :where(a[href], button, summary, [role="button"], [role="tab"], input:is([type="submit"], [type="button"])):not(:disabled):not([aria-disabled="true"]):active {
+    scale: 0.98;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  :where(p, li, dd, td, figcaption, small) a[href]:active {
+    opacity: 0.65;
+  }
+}
+
+/* Dark mode: if the custom header is slow to start, a safety timer shows the
+   theme's original header for a moment. Its logo file is navy, so make it
+   white here, in the stylesheet that loads before the page is drawn. */
+@media (prefers-color-scheme: dark) {
+  html body #masthead .site-logo img {
+    filter: brightness(0) invert(1);
+  }
+}
