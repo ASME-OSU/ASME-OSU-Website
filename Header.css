@@ -278,3 +278,10 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
 @media (min-width:980px) and (max-width:1199px) {
   html body #asme-site-header {width:calc(100% - 80px);}
 }
+
+/* Phones: the brand link is only the logo (the title is hidden), so keep it
+   logo-wide. Otherwise its empty right half took taps and flashed. */
+@media (max-width:767px) {
+  #asme-site-header .asme-hd-brand,
+  #asme-site-header.asme-compact-header .asme-hd-brand {flex:0 0 auto;margin-right:auto;}
+}
