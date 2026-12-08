@@ -2476,3 +2476,46 @@ html body #page .entry-content .asme-sponsor-page .sponsor-tiers-table>br {
     margin-bottom: var(--asme-wide-gap) !important;
   }
 }
+
+/* Wide screens (1800px+): "Why sponsor" puts the photo beside the three
+   benefit cards instead of a 1700x460 strip above them. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section:has(> .sponsor-industry-photo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-section-header {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-industry-photo {
+    position: relative;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0;
+    margin: 0 !important;
+    aspect-ratio: auto !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-industry-photo > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-benefit-grid {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: 1fr !important;
+    margin: 0 !important;
+  }
+}

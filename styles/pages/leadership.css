@@ -209,3 +209,23 @@ body.archive #page article .entry-content figure {
     margin-bottom: 32px !important;
   }
 }
+
+/* Wide screens (1800px+): same 1760px frame as the other pages, and a board
+   of seven fits on one row. Larger boards (the archive) wrap to a second row. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-leadership {
+    max-width: 1760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html body #page#page .entry-content .asme-leadership .team-grid > .team-person {
+    flex: 0 0 calc((100% - 6 * 24px) / 7);
+    min-width: 0;
+  }
+
+  html body #page#page .entry-content .asme-leadership .team-portrait {
+    width: 168px;
+    height: 168px;
+  }
+}

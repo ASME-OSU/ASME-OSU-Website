@@ -3094,3 +3094,11 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
     padding-bottom: var(--asme-wide-gap) !important;
   }
 }
+
+/* Wide screens (1800px+): featured sponsors in four columns (two even
+   rows of four) instead of two wide, mostly empty columns. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-sponsors-page .sponsors-lower-tier-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}

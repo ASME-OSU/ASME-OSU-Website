@@ -11814,6 +11814,44 @@ html body #page .entry-content .asme-about-page .about-stat-item>p {
   margin-bottom: 0;
 }
 
+/* Wide screens (1800px+): the award sits beside the impact numbers instead
+   of a thin full-width banner. The section stack wraps; every other section
+   still takes the full row. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-about-page {
+    flex-flow: row wrap;
+  }
+
+  html body #page#page .entry-content .asme-about-page > * {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+
+  html body #page#page .entry-content .asme-about-page > .about-impact {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  html body #page#page .entry-content .asme-about-page > .about-award {
+    flex: 0 0 calc(34% - var(--asme-wide-gap));
+    display: flex;
+    align-items: center;
+  }
+
+  html body #page#page .entry-content .asme-about-page .about-award-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  html body #page#page .entry-content .asme-about-page .about-award-badge-wrap img {
+    width: 84px;
+    height: auto;
+  }
+}
+
 /* /asme/calendar/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -15968,6 +16006,14 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
 
   html body #page .entry-content .asme-sponsors-page > .sponsors-partners {
     padding-bottom: var(--asme-wide-gap) !important;
+  }
+}
+
+/* Wide screens (1800px+): featured sponsors in four columns (two even
+   rows of four) instead of two wide, mostly empty columns. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-sponsors-page .sponsors-lower-tier-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
 
@@ -21578,6 +21624,52 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
   }
 }
 
+/* Wide screens (1800px+): the page opens with its heading. The stats move
+   under the intro in the left column; the three steps fill the right. The
+   main layout box steps aside (display: contents) so its two halves share
+   the page grid with the stats. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-join-page {
+    display: grid !important;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-main-layout {
+    display: contents !important;
+  }
+
+  html body #page#page .entry-content .asme-join-page .join-intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html body #page#page .entry-content .asme-join-page .join-process-area {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: stretch;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: auto auto;
+    gap: 14px 18px;
+    margin: var(--asme-wide-gap) 0 0 !important;
+    padding: 16px 20px;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-award {
+    grid-column: 1 / -1;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-faq-section {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
 /* /asme/leadership/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -21787,6 +21879,26 @@ body.archive #page article .entry-content figure {
 
   html body #page .entry-content .asme-leadership > .archive {
     margin-bottom: 32px !important;
+  }
+}
+
+/* Wide screens (1800px+): same 1760px frame as the other pages, and a board
+   of seven fits on one row. Larger boards (the archive) wrap to a second row. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-leadership {
+    max-width: 1760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html body #page#page .entry-content .asme-leadership .team-grid > .team-person {
+    flex: 0 0 calc((100% - 6 * 24px) / 7);
+    min-width: 0;
+  }
+
+  html body #page#page .entry-content .asme-leadership .team-portrait {
+    width: 168px;
+    height: 168px;
   }
 }
 
@@ -25163,6 +25275,15 @@ html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:h
   }
 }
 
+/* Wide screens (1800px+): two-card groups (Contact & Admin) fill the row
+   like Career data, instead of two narrow cards and empty space. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-member-resources-page .asme-member-grid--2col {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
 /* Hand-written: "Page not found" (body.error404). Footer Integration adds
    .asme-not-found to the theme's article, an eyebrow, and popular links. */
 html body.error404 #page #main .inside-article.asme-not-found {
@@ -27820,6 +27941,49 @@ html body #page .entry-content .asme-sponsor-page .sponsor-tiers-table>br {
 @media (min-width: 1800px) {
   html body #page .entry-content .asme-sponsor-page > :is(.sponsor-hero, .sponsor-section) {
     margin-bottom: var(--asme-wide-gap) !important;
+  }
+}
+
+/* Wide screens (1800px+): "Why sponsor" puts the photo beside the three
+   benefit cards instead of a 1700x460 strip above them. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section:has(> .sponsor-industry-photo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-section-header {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-industry-photo {
+    position: relative;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0;
+    margin: 0 !important;
+    aspect-ratio: auto !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-industry-photo > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  html body #page#page .entry-content .asme-sponsor-page > .sponsor-section > .sponsor-benefit-grid {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: 1fr !important;
+    margin: 0 !important;
   }
 }
 /* ASME PAGES END */
