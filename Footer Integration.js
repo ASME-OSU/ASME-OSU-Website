@@ -199,8 +199,45 @@
       }, 0);
     });
   }
+  /* About stats count up from zero when they come into view, like the
+     Home and Sponsor ASME numbers. A year (such as 2026) is left as is. */
+  function countUpAboutStats() {
+    var strip = document.querySelector('#page .entry-content .about-stats-strip');
+    if (!strip || !motionAllowed()) return;
+    var numbers = Array.prototype.filter.call(strip.querySelectorAll('.about-stat-num'), function (el) {
+      var raw = el.textContent.trim();
+      return /^\d+\D*$/.test(raw) && !/^(19|20)\d\d$/.test(raw) && parseInt(raw, 10) > 0;
+    });
+    if (!numbers.length) return;
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      numbers.forEach(function (el) {
+        var raw = el.textContent.trim();
+        var target = parseInt(raw, 10);
+        var suffix = raw.replace(/^\d+/, '');
+        var start = null;
+        // Even-width digits, so the number does not jitter while it counts.
+        el.style.fontVariantNumeric = 'tabular-nums';
+        el.textContent = '0' + suffix;
+        function step(time) {
+          if (start === null) start = time;
+          var progress = Math.min((time - start) / 1200, 1);
+          el.textContent = Math.floor((1 - Math.pow(1 - progress, 3)) * target) + suffix;
+          if (progress < 1) window.requestAnimationFrame(step);
+          else el.textContent = raw;
+        }
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    observer.observe(strip);
+  }
   function scheduleMotion() {
-    window.setTimeout(normalizePageMotion, 0);
+    window.setTimeout(function () {
+      if (motionStarted) return;
+      normalizePageMotion();
+      countUpAboutStats();
+    }, 0);
   }
   function normalizeFooterSpacing() {
     var footer = document.querySelector('.asme-footer-inner.asme-footer-v2');
