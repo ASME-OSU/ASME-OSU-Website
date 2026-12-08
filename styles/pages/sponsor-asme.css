@@ -2469,3 +2469,10 @@ html body #page .entry-content .asme-sponsor-page .sponsor-tiers-table>br {
   }
 
 }
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-sponsor-page > :is(.sponsor-hero, .sponsor-section) {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+}

@@ -557,3 +557,10 @@ html body .asme-lightbox[hidden] {
 .asme-gallery-page .gallery-instagram-recent-header>div>p:empty {
   display: none;
 }
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-gallery-page > .gallery-archive-header {
+    margin-top: 0 !important;
+  }
+}

@@ -1604,3 +1604,15 @@ body #page .asme-member-resources-page .asme-member-grid>p:has(>.asme-resource-c
 html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:has(>.asme-resource-card)>br {
   display: none!important;
 }
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-member-resources-page > :is(.asme-member-hero, .asme-info-banner) {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+
+  /* Groups are open headings over card rows, so they keep a bit more room. */
+  html body #page .entry-content .asme-member-resources-page > .asme-resource-group {
+    margin-bottom: 32px !important;
+  }
+}

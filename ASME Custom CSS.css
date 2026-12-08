@@ -9737,7 +9737,7 @@ html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--co
    Keep the existing 2100px site frame and all layouts below 1800px. */
 @media (min-width: 1800px) {
   html body #page .entry-content {
-    --asme-wide-gap: clamp(24px, 1.4vw, 36px);
+    --asme-wide-gap: 20px; /* was 1.4vw (27px at 1920, 36px at 2560): read as too loose */
     --asme-wide-pad: clamp(32px, 2vw, 48px);
   }
   html body #page .entry-content :is(.asme-home, .asme-about-page, .asme-join-page, .asme-cal-page, .asme-gallery-page, .asme-sponsors-page, .asme-sponsor-page, .asme-members-page, .leadership-board) h1 {
@@ -12860,6 +12860,20 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
   margin: 0;
 }
 
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  /* The month view spans two rows; without "1fr" the agenda's row grew
+     with it and left a hole above the help cards. */
+  html body #page .entry-content .asme-cal-page {
+    gap: var(--asme-wide-gap) !important;
+    grid-template-rows: auto auto 1fr !important;
+  }
+
+  html body #page .entry-content .asme-cal-page > .acp-info-strip {
+    align-self: start !important;
+  }
+}
+
 /* /asme/current-sponsors/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -15942,6 +15956,21 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   display: none;
 }
 
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-sponsors-page > .sponsors-hero {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+
+  html body #page .entry-content .asme-sponsors-page > .sponsors-divider {
+    margin: var(--asme-wide-gap) 0 !important;
+  }
+
+  html body #page .entry-content .asme-sponsors-page > .sponsors-partners {
+    padding-bottom: var(--asme-wide-gap) !important;
+  }
+}
+
 /* /asme/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -17658,6 +17687,13 @@ html body .asme-lightbox[hidden] {
 /* WordPress adds an empty <p> after the "More from the chapter" heading. */
 .asme-gallery-page .gallery-instagram-recent-header>div>p:empty {
   display: none;
+}
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-gallery-page > .gallery-archive-header {
+    margin-top: 0 !important;
+  }
 }
 
 /* /asme/ page styles, compiled from the legacy and shared layers by
@@ -21530,6 +21566,18 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
 
 }
 
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  /* #page#page outranks the stylesheet embedded in the Join page HTML. */
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-faq-section {
+    margin-top: var(--asme-wide-gap) !important;
+  }
+}
+
 /* /asme/leadership/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -21727,6 +21775,19 @@ body.archive #page article .entry-content figure {
     grid-template-columns: 1fr!important;
   }
 
+}
+
+/* Wide screens (1800px+): the open (unboxed) sections keep a little more
+   room than boxed ones, but not the 48px they had. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-leadership > .role-guide {
+    margin-top: 32px !important;
+    margin-bottom: 32px !important;
+  }
+
+  html body #page .entry-content .asme-leadership > .archive {
+    margin-bottom: 32px !important;
+  }
 }
 
 /* /asme/member-points-page/ page styles, compiled from the legacy and shared layers by
@@ -23476,6 +23537,13 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 
 }
 
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-points-page-v2 > :is(.asme-member-hero, .asme-points-primary-grid, .asme-point-values-compact, .asme-points-flow-compact) {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+}
+
 /* /asme/member-resources/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -25081,6 +25149,18 @@ html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:h
 body #page .asme-member-resources-page .asme-member-grid>p:has(>.asme-resource-card)>br,
 html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:has(>.asme-resource-card)>br {
   display: none!important;
+}
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-member-resources-page > :is(.asme-member-hero, .asme-info-banner) {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
+
+  /* Groups are open headings over card rows, so they keep a bit more room. */
+  html body #page .entry-content .asme-member-resources-page > .asme-resource-group {
+    margin-bottom: 32px !important;
+  }
 }
 
 /* Hand-written: "Page not found" (body.error404). Footer Integration adds
@@ -27734,5 +27814,12 @@ html body #page .entry-content .asme-sponsor-page .sponsor-tiers-table>br {
     transition: none!important;
   }
 
+}
+
+/* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-sponsor-page > :is(.sponsor-hero, .sponsor-section) {
+    margin-bottom: var(--asme-wide-gap) !important;
+  }
 }
 /* ASME PAGES END */
