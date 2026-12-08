@@ -19240,6 +19240,20 @@ html body #page .entry-content .asme-home .ah-featured-button {
     min-width: 0;
   }
 
+  /* The grid gap already spaces the sections; the stacked layout's margins
+     doubled it (41px under "Get Involved", 80px above What's Next). */
+  .asme-home>h2:nth-child(5) {
+    margin-bottom: calc(16px - var(--asme-wide-gap));
+  }
+
+  .asme-home .ah-cards-grid {
+    margin-bottom: 0;
+  }
+
+  .asme-home .ah-calendar-section {
+    margin-top: 0;
+  }
+
   .asme-home>div:nth-child(7)>div:nth-child(1)>h2:nth-child(2) {
     font-size: 36px;
   }
@@ -19858,6 +19872,71 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
 
 .asme-home .ah-calendar-section>p:has(>.ah-upcoming-more) {
   margin: 0;
+}
+
+/* Wide screens (1800px+): the hero shares its row with the featured event
+   instead of stretching into a 1760x480 strip, and the small text in the
+   What's Next cards and About buttons grows to suit the space. #page#page
+   outranks the Home page's own inline style, which sets the featured event
+   to full width. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-home .ah-hero {
+    grid-column: 1/9;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-event {
+    grid-column: 9/-1 !important;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 0;
+    padding: 36px;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-event-copy {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-meta {
+    flex-wrap: wrap;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-button {
+    margin-top: 20px;
+  }
+
+  html body #page .entry-content .asme-home .acp-event-card {
+    grid-template-columns: 68px minmax(0, 1fr) !important;
+    gap: 18px !important;
+    padding: 20px !important;
+  }
+
+  html body #page .entry-content .asme-home .acp-event-date {
+    min-height: 74px !important;
+  }
+
+  html body #page .entry-content .asme-home .acp-event-date span {
+    font-size: 11px !important;
+  }
+
+  html body #page .entry-content .asme-home .acp-event-date strong {
+    font-size: 28px !important;
+  }
+
+  html body #page .entry-content .asme-home .acp-event-copy h3 {
+    font-size: 18px !important;
+  }
+
+  html body #page .entry-content .asme-home .acp-event-copy p {
+    font-size: 13px !important;
+  }
+
+  html body #page .entry-content .asme-home .ah-about-link {
+    min-height: 46px;
+    padding: 12px 22px;
+    font-size: 14px;
+  }
 }
 
 /* /asme/join/ page styles, compiled from the legacy and shared layers by
