@@ -19240,6 +19240,20 @@ html body #page .entry-content .asme-home .ah-featured-button {
     min-width: 0;
   }
 
+  /* The grid gap already spaces the sections; the stacked layout's margins
+     doubled it (41px under "Get Involved", 80px above What's Next). */
+  .asme-home>h2:nth-child(5) {
+    margin-bottom: calc(16px - var(--asme-wide-gap));
+  }
+
+  .asme-home .ah-cards-grid {
+    margin-bottom: 0;
+  }
+
+  .asme-home .ah-calendar-section {
+    margin-top: 0;
+  }
+
   .asme-home>div:nth-child(7)>div:nth-child(1)>h2:nth-child(2) {
     font-size: 36px;
   }
