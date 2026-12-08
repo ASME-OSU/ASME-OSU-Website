@@ -325,3 +325,7 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
 @media (max-width:1199px) {
   #asme-site-header .asme-hd-dropdown-trigger:active {scale:none;}
 }
+
+/* Join button: white text that never fades (see the matching rule in the
+   stylesheet); only its red background and border change on hover. */
+#asme-site-header .asme-hd-join, #asme-site-header .asme-hd-join:visited {color:#fff;transition:background-color .15s ease,border-color .15s ease;}
