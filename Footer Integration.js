@@ -86,11 +86,89 @@
       '<div class="asme-footer-bottom"><span>© 2026 ASME Ohio State University Chapter. All rights reserved.</span><a href="' + home + 'wp-admin/" class="asme-footer-login" aria-label="Admin Login" title="Admin Login">' + svg('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>') + '</a></div>';
   }
 
-  /* Runs after the installed WordPress footer has registered its reveals.
-     Keep this in the existing external entrypoint so older CMS embeds also
-     receive the motion fixes without requiring a footer replacement. */
+  /* Scroll reveals. The installed WordPress footer tags its targets on
+     DOMContentLoaded; this runs after it, so it can tidy what the footer
+     tagged and add the sections the footer list misses.
+     - A section and the cards inside it never both animate: the heading
+       stays put and the cards rise in.
+     - Delays follow what enters together: cards of one grid that appear
+       at the same moment ripple left to right, top to bottom; a block that
+       appears on its own starts at once. */
+  var motionExtraTargets = [
+    '.about-photo-strip > .about-photo',
+    '.about-stat-item',
+    '.about-semester-step',
+    '.lb-current-year .team-person',
+    '.role-guide-card',
+    '.officer-election',
+    '.gallery-instagram-post-card',
+    '.sponsor-industry-photo',
+    '.sponsor-benefit-card',
+    '.sponsor-tier-card',
+    '.sponsor-donation',
+    '.sponsors-tier-block',
+    '.partners-belts',
+    '.asme-member-grid .asme-resource-card'
+  ];
+  /* Sections the footer reveals as one block whose cards now rise in. */
+  var motionDemotedBlocks = '.join-faq-section, .sponsor-section, .about-stats-strip';
+  var motionStep = 70;
+  var motionMaxDelay = 280;
+  var motionObserver = null;
+  var motionStarted = false;
+
+  function motionAllowed() {
+    return 'IntersectionObserver' in window &&
+      !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  /* Sorts by the boxes the observer already measured: reading layout here
+     would start the footer's own transitions before the delays are set. */
+  function revealBatch(entries) {
+    entries.sort(function (a, b) {
+      var ra = a.boundingClientRect || { top: 0, left: 0 };
+      var rb = b.boundingClientRect || { top: 0, left: 0 };
+      return (Math.round(ra.top / 24) - Math.round(rb.top / 24)) || (ra.left - rb.left);
+    });
+    // Count per parent: cards in one grid ripple; separate sections that
+    // happen to enter together each start at once.
+    var counts = new Map();
+    entries.forEach(function (entry) {
+      var parent = entry.target.parentElement;
+      // WordPress can wrap each card in its own <p>; group by the grid.
+      while (parent && parent.tagName === 'P' && parent.parentElement) parent = parent.parentElement;
+      var i = counts.get(parent) || 0;
+      counts.set(parent, i + 1);
+      entry.target.style.setProperty('--asme-delay', Math.min(i * motionStep, motionMaxDelay) + 'ms');
+      entry.target.classList.add('is-visible');
+    });
+  }
+  function watchReveal(el) {
+    if (!motionObserver || el.dataset.asmeMotionWatched === 'true') return;
+    el.dataset.asmeMotionWatched = 'true';
+    if (el.classList.contains('is-visible')) return;
+    el.style.setProperty('--asme-delay', '0ms');
+    motionObserver.observe(el);
+  }
   function normalizePageMotion() {
+    if (motionStarted) return;
+    motionStarted = true;
     document.documentElement.classList.toggle('asme-motion-static', !('IntersectionObserver' in window));
+    var content = document.querySelector('#page .entry-content');
+    var allowed = motionAllowed();
+    if (content && allowed) {
+      Array.prototype.forEach.call(content.querySelectorAll(motionDemotedBlocks), function (el) {
+        el.classList.remove('asme-reveal', 'asme-animate', 'is-visible');
+        el.style.removeProperty('--asme-delay');
+      });
+      /* Skip whatever is on screen now (also after a reload partway down
+         the page), so nothing already visible blinks out and back in. */
+      var fold = window.innerHeight || document.documentElement.clientHeight;
+      Array.prototype.forEach.call(content.querySelectorAll(motionExtraTargets.join(',')), function (el) {
+        var box = el.getBoundingClientRect();
+        if (!box.height || (box.top < fold && box.bottom > 0)) return;
+        el.classList.add('asme-animate', 'asme-reveal');
+      });
+    }
     var targets = document.querySelectorAll('.asme-reveal, .asme-animate');
     // Take a snapshot before removing classes: a parent and its descendants
     // must not both fade/translate, even when nested more than two levels.
@@ -101,12 +179,28 @@
       el.classList.remove('asme-reveal', 'asme-animate');
       el.style.removeProperty('--asme-delay');
     });
-    targets.forEach(function (el) {
-      if (!el.matches('.asme-reveal, .asme-animate')) return;
-      var delay = parseFloat(el.style.getPropertyValue('--asme-delay')) || 0;
-      el.style.setProperty('--asme-delay', Math.min(delay, 140) + 'ms');
-      if (!('IntersectionObserver' in window)) el.classList.add('is-visible');
+    if (!allowed) {
+      Array.prototype.forEach.call(targets, function (el) {
+        el.style.setProperty('--asme-delay', '0ms');
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+    // Entries that enter in the same frame arrive together: ripple them.
+    motionObserver = new IntersectionObserver(function (entries) {
+      var entering = entries.filter(function (entry) { return entry.isIntersecting; });
+      entering.forEach(function (entry) { motionObserver.unobserve(entry.target); });
+      revealBatch(entering);
+    }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.asme-reveal, .asme-animate'), watchReveal);
+    window.addEventListener('asme:gallery-items-added', function () {
+      window.setTimeout(function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.gallery-item.asme-reveal'), watchReveal);
+      }, 0);
     });
+  }
+  function scheduleMotion() {
+    window.setTimeout(normalizePageMotion, 0);
   }
   function normalizeFooterSpacing() {
     var footer = document.querySelector('.asme-footer-inner.asme-footer-v2');
@@ -305,7 +399,14 @@
     setupSkipLink();
     removeEmptySponsorLinks();
     prepareBlogArchive();
-    window.setTimeout(function () { normalizePageMotion(); normalizeFooterSpacing(); }, 0);
+    window.setTimeout(normalizeFooterSpacing, 0);
+    // The footer tags reveals on DOMContentLoaded, which fires after this
+    // deferred script runs, so wait for it (or for load, if it has passed).
+    if (document.readyState === 'complete') scheduleMotion();
+    else {
+      document.addEventListener('DOMContentLoaded', scheduleMotion, { once: true });
+      window.addEventListener('load', scheduleMotion, { once: true });
+    }
     document.addEventListener('focusin', function (event) {
       var target = event.target;
       while (target && target.closest) {

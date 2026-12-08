@@ -56,6 +56,30 @@ for (const page of pages) {
   }
 }
 
+test('cards entering together ripple per grid; a lone section starts at once', async () => {
+  const markup = '<div class="ah-cards-grid"><div class="ah-card">A</div><div class="ah-card">B</div><div class="ah-card">C</div></div>' +
+    '<div class="ah-calendar-section">Calendar</div>';
+  const { dom, w, observed } = await setup(markup, false);
+  try {
+    const box = (top, left) => ({ top, left });
+    const cards = [...w.document.querySelectorAll('.ah-card')];
+    const lone = w.document.querySelector('.ah-calendar-section');
+    // The footer's own observer comes first; the upgrade's is the last one.
+    const ours = observed.filter(({ target }) => target === cards[0]).at(-1).callback;
+    assert.equal(observed.filter(o => o.callback === ours).length, 4, 'the upgrade watches every reveal');
+    // Delivered out of order: the ripple follows the layout, not the list.
+    ours([
+      { target: lone, isIntersecting: true, boundingClientRect: box(400, 0) },
+      { target: cards[2], isIntersecting: true, boundingClientRect: box(100, 600) },
+      { target: cards[0], isIntersecting: true, boundingClientRect: box(100, 0) },
+      { target: cards[1], isIntersecting: true, boundingClientRect: box(100, 300) }
+    ]);
+    assert.deepEqual(cards.map(card => card.style.getPropertyValue('--asme-delay')), ['0ms', '70ms', '140ms']);
+    assert.equal(lone.style.getPropertyValue('--asme-delay'), '0ms');
+    [...cards, lone].forEach(el => assert.ok(el.classList.contains('is-visible')));
+  } finally { dom.window.close(); }
+});
+
 test('keyboard focus reveals its section without waiting for scroll observation', async () => {
   const { dom, w } = await setup('<section class="ah-card"><a href="/join/">Join</a></section>', false);
   try {
