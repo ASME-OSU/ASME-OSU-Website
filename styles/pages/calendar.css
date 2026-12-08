@@ -1057,3 +1057,12 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
     align-self: start !important;
   }
 }
+
+/* Wide screens (1800px+): the help cards fill the rest of the left column
+   so their bottom lines up with the month view's. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-cal-page > .acp-info-strip {
+    align-self: stretch !important;
+    grid-auto-rows: 1fr;
+  }
+}

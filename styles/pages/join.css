@@ -1646,3 +1646,22 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
     grid-row: 3;
   }
 }
+
+/* Wide screens (1800px+): the two figures share the stats box evenly and
+   the award line is centred under them, instead of hugging the left edge. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    justify-items: center;
+    align-items: center;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-stat {
+    align-items: center;
+    text-align: center;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-award {
+    justify-content: center;
+  }
+}
