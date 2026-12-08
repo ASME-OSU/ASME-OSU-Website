@@ -12912,6 +12912,15 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
   }
 }
 
+/* Wide screens (1800px+): the help cards fill the rest of the left column
+   so their bottom lines up with the month view's. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-cal-page > .acp-info-strip {
+    align-self: stretch !important;
+    grid-auto-rows: 1fr;
+  }
+}
+
 /* /asme/current-sponsors/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -21667,6 +21676,25 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
   html body #page#page .entry-content .asme-join-page > .join-faq-section {
     grid-column: 1 / -1;
     grid-row: 3;
+  }
+}
+
+/* Wide screens (1800px+): the two figures share the stats box evenly and
+   the award line is centred under them, instead of hugging the left edge. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    justify-items: center;
+    align-items: center;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-stat {
+    align-items: center;
+    text-align: center;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-award {
+    justify-content: center;
   }
 }
 
