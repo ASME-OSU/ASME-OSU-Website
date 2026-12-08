@@ -9762,6 +9762,17 @@ html { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* The header's Join button: white text from the first frame, at every width.
+   Header.css sets the same color, but it loads at the end of the page; links
+   otherwise start navy (and the theme fades link colors), so the button's
+   text could show dark for a moment on refresh. Only the red background and
+   border fade on hover. */
+html body #asme-site-header .asme-hd-join,
+html body #asme-site-header .asme-hd-join:is(:hover, :focus-visible, :visited) {
+  color: #fff;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
 /* Wide screens get compositions with more useful columns, not longer lines.
    Keep the existing 2100px site frame and all layouts below 1800px. */
 @media (min-width: 1800px) {

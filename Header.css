@@ -317,3 +317,15 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   body:has(#asme-site-header.is-menu-open)::after {animation:asme-menu-dim .18s ease-out;}
 }
 @keyframes asme-menu-dim {from {opacity:0;}}
+
+/* Touch screens dip pressed controls 2% (see the stylesheet's touch feedback).
+   A section name in the phone/tablet menu opens its links in a card attached
+   directly below it, so the dip made the name's row narrower than that card
+   for a moment. Section names do not dip. */
+@media (max-width:1199px) {
+  #asme-site-header .asme-hd-dropdown-trigger:active {scale:none;}
+}
+
+/* Join button: white text that never fades (see the matching rule in the
+   stylesheet); only its red background and border change on hover. */
+#asme-site-header .asme-hd-join, #asme-site-header .asme-hd-join:visited {color:#fff;transition:background-color .15s ease,border-color .15s ease;}
