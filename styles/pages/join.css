@@ -1600,3 +1600,49 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
     margin-top: var(--asme-wide-gap) !important;
   }
 }
+
+/* Wide screens (1800px+): the page opens with its heading. The stats move
+   under the intro in the left column; the three steps fill the right. The
+   main layout box steps aside (display: contents) so its two halves share
+   the page grid with the stats. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-join-page {
+    display: grid !important;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-main-layout {
+    display: contents !important;
+  }
+
+  html body #page#page .entry-content .asme-join-page .join-intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html body #page#page .entry-content .asme-join-page .join-process-area {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: stretch;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: auto auto;
+    gap: 14px 18px;
+    margin: var(--asme-wide-gap) 0 0 !important;
+    padding: 16px 20px;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-stats-bar > .join-proof-award {
+    grid-column: 1 / -1;
+  }
+
+  html body #page#page .entry-content .asme-join-page > .join-faq-section {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}

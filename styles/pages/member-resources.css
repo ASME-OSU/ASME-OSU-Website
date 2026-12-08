@@ -1616,3 +1616,12 @@ html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:h
     margin-bottom: 32px !important;
   }
 }
+
+/* Wide screens (1800px+): two-card groups (Contact & Admin) fill the row
+   like Career data, instead of two narrow cards and empty space. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-member-resources-page .asme-member-grid--2col {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}

@@ -1746,3 +1746,41 @@ html body #page .entry-content .asme-about-page .about-stat-item>p {
 .asme-about-page .about-cta-section>:last-child {
   margin-bottom: 0;
 }
+
+/* Wide screens (1800px+): the award sits beside the impact numbers instead
+   of a thin full-width banner. The section stack wraps; every other section
+   still takes the full row. */
+@media (min-width: 1800px) {
+  html body #page#page .entry-content .asme-about-page {
+    flex-flow: row wrap;
+  }
+
+  html body #page#page .entry-content .asme-about-page > * {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+
+  html body #page#page .entry-content .asme-about-page > .about-impact {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  html body #page#page .entry-content .asme-about-page > .about-award {
+    flex: 0 0 calc(34% - var(--asme-wide-gap));
+    display: flex;
+    align-items: center;
+  }
+
+  html body #page#page .entry-content .asme-about-page .about-award-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  html body #page#page .entry-content .asme-about-page .about-award-badge-wrap img {
+    width: 84px;
+    height: auto;
+  }
+}
