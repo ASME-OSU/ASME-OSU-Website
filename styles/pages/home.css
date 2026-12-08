@@ -2276,3 +2276,14 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
     font-size: 14px;
   }
 }
+
+/* Phones (under 600px): lift the photo dots 16px off the hero's bottom edge
+   so they no longer sit in its rounded corner. Phones have 64px of photo
+   below the stats here, leaving 48px clear above the dots. 600-700px (folds,
+   small tablets) keeps bottom: 0; the stats sit lower there and a lift would
+   reach them. */
+@media (max-width: 599px) {
+  html body #page .entry-content .asme-home .ah-hero-dots {
+    bottom: 16px;
+  }
+}
