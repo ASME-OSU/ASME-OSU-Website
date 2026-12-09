@@ -524,11 +524,18 @@ html { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* The header's Join button: white text from the first frame, at every width.
-   Header.css sets the same color, but it loads at the end of the page; links
-   otherwise start navy (and the theme fades link colors), so the button's
-   text could show dark for a moment on refresh. Only the red background and
-   border fade on hover. */
+/* The header's Join button: its final look from the first frame, at every
+   width. Header.css sets the same values, but it loads at the end of the
+   page. Before it applies, links start navy (the text faded from navy to
+   white) and a border takes the text color (a white ring faded to red), so
+   the button's text, background and border are all set here. Header.css
+   still darkens the background on hover, and only the background and border
+   fade. */
+html body #asme-site-header .asme-hd-join {
+  border-color: #bb0000;
+  background-color: #bb0000;
+}
+
 html body #asme-site-header .asme-hd-join,
 html body #asme-site-header .asme-hd-join:is(:hover, :focus-visible, :visited) {
   color: #fff;

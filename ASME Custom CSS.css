@@ -9762,11 +9762,18 @@ html { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-/* The header's Join button: white text from the first frame, at every width.
-   Header.css sets the same color, but it loads at the end of the page; links
-   otherwise start navy (and the theme fades link colors), so the button's
-   text could show dark for a moment on refresh. Only the red background and
-   border fade on hover. */
+/* The header's Join button: its final look from the first frame, at every
+   width. Header.css sets the same values, but it loads at the end of the
+   page. Before it applies, links start navy (the text faded from navy to
+   white) and a border takes the text color (a white ring faded to red), so
+   the button's text, background and border are all set here. Header.css
+   still darkens the background on hover, and only the background and border
+   fade. */
+html body #asme-site-header .asme-hd-join {
+  border-color: #bb0000;
+  background-color: #bb0000;
+}
+
 html body #asme-site-header .asme-hd-join,
 html body #asme-site-header .asme-hd-join:is(:hover, :focus-visible, :visited) {
   color: #fff;
@@ -11897,6 +11904,16 @@ html body #page .entry-content .asme-about-page .about-stat-item>p {
    bridge both in view at every screen size. */
 html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Bridge-Bulding"] {
   object-position: 50% 22% !important;
+}
+
+/* 1800px+ (the site's wide-screen layouts): the photo keeps its shape and
+   grows with its column, so on very wide screens it reached 575-700px tall
+   beside a short block of text. Give the text more of the row: the photo
+   stays about laptop height (480-550px) and the heading fits on two lines. */
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-about-page .about-hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.8fr) !important;
+  }
 }
 
 /* /asme/calendar/ page styles, compiled from the legacy and shared layers by
@@ -17845,6 +17862,36 @@ html body .asme-lightbox[hidden] {
 @media (min-width: 1800px) {
   html body #page .entry-content .asme-gallery-page > .gallery-archive-header {
     margin-top: 0 !important;
+  }
+}
+
+/* Tablet to desktop (768-1799px): a smaller page header. The title stays on
+   the left and the one-line description sits at its right, level with the
+   title's baseline, instead of on a row of its own below. The header drops
+   from about 188px to 130px tall at 1440px. Phones keep the stacked header;
+   1800px+ already uses a two-column header of its own. */
+@media (min-width: 768px) and (max-width: 1799px) {
+  html body #page .entry-content .asme-gallery-page .gallery-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: end;
+    padding: 26px 38px;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-hero > .gallery-eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-hero > h1 {
+    margin: 0;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-hero > p {
+    justify-self: end;
+    max-width: 640px;
+    margin: 0 0 8px;
+    text-align: right;
   }
 }
 
