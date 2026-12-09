@@ -1792,11 +1792,11 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
   object-position: 50% 22% !important;
 }
 
-/* 1920px+: the photo keeps its shape and grows with its column, so on very
-   wide screens it reached 700px tall beside a short block of text. Give the
-   text more of the row: the photo is about as tall as on a laptop
-   (490-550px instead of 615-700px) and the heading fits on two lines. */
-@media (min-width: 1920px) {
+/* 1800px+ (the site's wide-screen layouts): the photo keeps its shape and
+   grows with its column, so on very wide screens it reached 575-700px tall
+   beside a short block of text. Give the text more of the row: the photo
+   stays about laptop height (480-550px) and the heading fits on two lines. */
+@media (min-width: 1800px) {
   html body #page .entry-content .asme-about-page .about-hero {
     grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.8fr) !important;
   }
