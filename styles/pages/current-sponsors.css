@@ -3198,11 +3198,14 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
     min-height: 0 !important;
   }
 
-  /* PPG's logo is already a blue square: show it as is, lined up on the
-     left like the name and description, without the wide blue panel that
-     larger screens put behind it. */
+  /* PPG's logo is already a blue square: show it as is, centered, without
+     the wide blue panel that larger screens put behind it. */
   html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--ppg .sponsor-logo-area {
-    justify-content: flex-start !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
     height: auto !important;
     padding: 0 !important;
     border: 0 !important;
@@ -3218,6 +3221,6 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--ppg .sponsor-logo-area > img {
     width: auto !important;
     max-width: none !important;
-    height: 72px !important;
+    height: 86px !important;
   }
 }
