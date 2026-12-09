@@ -564,3 +564,33 @@ html body .asme-lightbox[hidden] {
     margin-top: 0 !important;
   }
 }
+
+/* Tablet to desktop (768-1799px): a smaller page header. The title stays on
+   the left and the one-line description sits at its right, level with the
+   title's baseline, instead of on a row of its own below. The header drops
+   from about 188px to 130px tall at 1440px. Phones keep the stacked header;
+   1800px+ already uses a two-column header of its own. */
+@media (min-width: 768px) and (max-width: 1799px) {
+  html body #page .entry-content .asme-gallery-page .gallery-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: end;
+    padding: 26px 38px;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-hero > .gallery-eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-hero > h1 {
+    margin: 0;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-hero > p {
+    justify-self: end;
+    max-width: 560px;
+    margin: 0 0 8px;
+    text-align: right;
+  }
+}
