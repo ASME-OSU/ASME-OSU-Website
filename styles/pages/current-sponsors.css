@@ -3102,3 +3102,122 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
+
+/* Phones (700px and narrower): the Brutus tier is a slim full-height ribbon
+   down the left of the card, as on larger screens, instead of a floating
+   banner above the logo. Label, diamond divider and badge sit together in
+   the middle of the ribbon. */
+@media (max-width: 700px) {
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus {
+    position: relative !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 16px !important;
+    z-index: 1;
+    flex: none !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 66px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 18px 4px 34px !important;
+    border-radius: 0 !important;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 18px), 0 100%) !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon__tier {
+    order: 1;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9.5px !important;
+    letter-spacing: 1px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon__tier > br {
+    display: block !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon__divider {
+    order: 2;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon__divider > span {
+    display: block !important;
+    flex: none !important;
+    width: 12px !important;
+    height: 1px !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon__divider > i {
+    display: block !important;
+    flex: none !important;
+    width: 7px !important;
+    height: 7px !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon > p {
+    order: 3;
+    display: flex !important;
+    flex: none !important;
+    align-self: center !important;
+    align-items: center !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon__badge {
+    position: static !important;
+    inset: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-card__content {
+    padding: 14px 4px 28px 76px !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-logo-area {
+    min-height: 0 !important;
+  }
+
+  /* PPG's logo is already a blue square: show it as is, lined up on the
+     left like the name and description, without the wide blue panel that
+     larger screens put behind it. */
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--ppg .sponsor-logo-area {
+    justify-content: flex-start !important;
+    height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--ppg .sponsor-logo-area::before,
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--ppg .sponsor-logo-area::after {
+    display: none !important;
+  }
+
+  html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--ppg .sponsor-logo-area > img {
+    width: auto !important;
+    max-width: none !important;
+    height: 72px !important;
+  }
+}
