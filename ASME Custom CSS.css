@@ -16119,7 +16119,8 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
 
 /* Phones (700px and narrower): the Brutus tier is a slim full-height ribbon
    down the left of the card, as on larger screens, instead of a floating
-   banner above the logo. Label, diamond divider and badge sit together in
+   banner above the logo. It stops 32px above the card's bottom edge so the
+   pointed tail hangs free. Label, diamond divider and badge sit together in
    the middle of the ribbon. */
 @media (max-width: 700px) {
   html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus {
@@ -16129,7 +16130,7 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   html body #page#page .entry-content .asme-sponsors-page .sponsor-card.sponsor-card--brutus .sponsor-ribbon {
     position: absolute !important;
     top: 0 !important;
-    bottom: 0 !important;
+    bottom: 32px !important;
     left: 16px !important;
     z-index: 1;
     flex: none !important;
