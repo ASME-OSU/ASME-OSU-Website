@@ -20186,6 +20186,22 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
   }
 }
 
+/* Hero corners: the slides zoom slowly, so Chrome draws them on their own
+   layer and rounds their corners separately from the dark overlay on top.
+   The two curves did not quite match, leaving a 1-2px sliver of unshaded
+   photo along the left corners that read as a thin light strip. Clipping the
+   whole hero once with the same radius cuts the photo and the overlay along
+   one curve. The radius matches border-radius at each width. */
+html body #page .entry-content .asme-home .ah-hero {
+  clip-path: inset(0 round 20px);
+}
+
+@media (max-width: 768px) {
+  html body #page .entry-content .asme-home .ah-hero {
+    clip-path: inset(0 round 22px);
+  }
+}
+
 /* /asme/join/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
