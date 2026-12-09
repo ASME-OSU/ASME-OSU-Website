@@ -4,7 +4,7 @@ const searchPages = guide.pages.map(({ id, title, url, keywords }) => ({ id, tit
 const searchAttribute = JSON.stringify(searchPages).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const html = fs.readFileSync('Header.html', 'utf8')
   .replace('<template id="asme-header-template">', '<template id="asme-header-template" data-asme-search-pages="' + searchAttribute + '">');
-const stylesheet = 'https://asme-osu.github.io/ASME-OSU-Website/Header.css?v=20261208-menu2';
+const stylesheet = 'https://asme-osu.github.io/ASME-OSU-Website/Header.css?v=20261208-menu3';
 const integration = 'https://asme-osu.github.io/ASME-OSU-Website/Header%20Integration.js?v=20261208-wide1';
 const assets = '<link id="asme-header-styles" rel="stylesheet" href="' + stylesheet + '">\n<script src="' + integration + '" defer></script>\n';
 const bootstrap = '<!-- ASME HEADER BOOTSTRAP START -->\n<style id="asme-header-bootstrap">html.asme-header-pending #masthead{visibility:hidden}</style>\n<script>(function(d){d.documentElement.classList.add("asme-header-pending");window.setTimeout(function(){if(!d.getElementById("asme-site-header")){d.documentElement.classList.remove("asme-header-pending");}},3500);})(document);</script>\n<link rel="preload" href="' + stylesheet + '" as="style">\n<link rel="preload" href="' + integration + '" as="script">\n<!-- ASME HEADER BOOTSTRAP END -->\n';

@@ -526,18 +526,19 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* The header's Join button: its final look from the first frame, at every
    width. Header.css sets the same values, but it loads at the end of the
-   page. Before it applies, links start navy (the text faded from navy to
-   white) and a border takes the text color (a white ring faded to red), so
-   the button's text, background and border are all set here. Header.css
-   still darkens the background on hover, and only the background and border
-   fade. */
+   page. Before it applies, links start navy, so the text is set white here.
+   The button has no border: its 1px border was the same red as the
+   background, and on a hard refresh in Chrome it was drawn white for about
+   half a second (seen in a screen recording; the page's own styles said red
+   throughout). Header.css pads the button 1px more so its size is unchanged.
+   Only the background fades, on hover. */
 html body #asme-site-header .asme-hd-join {
-  border-color: #bb0000;
+  border: 0;
   background-color: #bb0000;
 }
 
 html body #asme-site-header .asme-hd-join,
 html body #asme-site-header .asme-hd-join:is(:hover, :focus-visible, :visited) {
   color: #fff;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }

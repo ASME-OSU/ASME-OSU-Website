@@ -81,9 +81,9 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
 #asme-site-header .asme-hd-actions::before {content:"";display:block;flex:0 0 1px;width:1px;height:34px;margin-left:4px;background:var(--hd-border);}
 #asme-site-header .asme-hd-icon-button {display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:44px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--hd-nav);box-shadow:none;}
 #asme-site-header .asme-hd-icon-button:hover, #asme-site-header .asme-hd-icon-button[aria-expanded="true"] {color:var(--hd-accent);background:var(--hd-hover);}
-#asme-site-header .asme-hd-join {display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid #bb0000;border-radius:9px;background:#bb0000;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 5px rgb(187 0 0 / 12%);}
+#asme-site-header .asme-hd-join {display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 19px;border:0;border-radius:9px;background:#bb0000;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 5px rgb(187 0 0 / 12%);}
 #asme-site-header .asme-hd-join-mobile {display:none;}
-#asme-site-header .asme-hd-join:hover {background:#990000;border-color:#990000;color:#fff;}
+#asme-site-header .asme-hd-join:hover {background:#990000;color:#fff;}
 #asme-site-header .asme-hd-menu-toggle {display:none;}
 #asme-site-header .asme-hd-submenu {position:absolute;top:calc(100% + 10px);right:0;width:220px;margin:0;padding:8px;list-style:none;border:1px solid var(--hd-border);border-radius:12px;background:var(--hd-surface);box-shadow:0 10px 25px rgb(31 31 31 / 10%);}
 #asme-site-header .asme-hd-submenu li {margin:0;padding:0;list-style:none;}
@@ -326,6 +326,6 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   #asme-site-header .asme-hd-dropdown-trigger:active {scale:none;}
 }
 
-/* Join button: white text that never fades (see the matching rule in the
-   stylesheet); only its red background and border change on hover. */
-#asme-site-header .asme-hd-join, #asme-site-header .asme-hd-join:visited {color:#fff;transition:background-color .15s ease,border-color .15s ease;}
+/* Join button: white text that never fades and no border (see the matching
+   rule in the stylesheet); only its red background changes on hover. */
+#asme-site-header .asme-hd-join, #asme-site-header .asme-hd-join:visited {color:#fff;transition:background-color .15s ease;}
