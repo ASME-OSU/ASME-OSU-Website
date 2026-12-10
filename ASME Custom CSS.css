@@ -28347,4 +28347,296 @@ html body #page .entry-content .asme-sponsor-page .sponsor-tiers-table>br {
     margin: 0 !important;
   }
 }
+
+/* Partner testimonials: centered header and quote cards between "Why Sponsor" and the tiers. */
+html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header {
+  text-align: center;
+  margin: 0 auto 24px;
+  max-width: 760px;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header .sponsor-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header .sponsor-eyebrow::before,
+html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header .sponsor-eyebrow::after {
+  content: "";
+  width: 44px;
+  height: 2px;
+  background: var(--asme-c-accent);
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header > p {
+  margin: 10px auto 0 !important;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+  padding: 24px 26px 20px !important;
+  background: var(--asme-c-surface);
+  border: 1px solid var(--asme-c-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(15, 34, 58, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-mark {
+  display: block;
+  height: 24px;
+  font-family: "DM Serif Display", serif;
+  font-size: 52px;
+  line-height: 0.95;
+  color: var(--asme-c-accent);
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote {
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  quotes: "\201C" "\201D";
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p {
+  margin: 0 !important;
+  font-family: var(--asme-font-sans);
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--asme-c-heading);
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p::before { content: open-quote; }
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p::after { content: close-quote; }
+
+/* "Read full testimonial": the full quote replaces the short one in place. */
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full {
+  margin: 10px 0 18px;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--asme-font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--asme-c-accent-text, var(--asme-c-accent));
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full > summary::-webkit-details-marker {
+  display: none;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full[open] > summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full > summary:focus-visible {
+  outline: 2px solid var(--asme-c-focus, currentColor);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full .sponsor-quote-less,
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full[open] .sponsor-quote-more {
+  display: none;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full[open] .sponsor-quote-less {
+  display: inline;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-card:has(.sponsor-quote-full[open]) .sponsor-quote-short {
+  display: none;
+}
+
+/* Open, the link sits below the full quote. */
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full[open] {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 0;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-full blockquote p {
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--asme-c-border);
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  width: 124px;
+  height: 44px;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* The ExxonMobil file has wide transparent margins: crop to the wordmark. */
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo--exxonmobil img {
+  object-fit: cover;
+  object-position: center;
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-source {
+  padding-left: 20px;
+  border-left: 1px solid var(--asme-c-border);
+  font-family: var(--asme-font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--asme-c-muted);
+}
+
+html body #page .entry-content .asme-sponsor-page .sponsor-quote-source strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--asme-c-heading);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(15, 34, 58, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card,
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-full > summary::after {
+    transition: none;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card:hover {
+    transform: none;
+  }
+}
+
+/* Dark mode: a white plate keeps the black CAT and red ExxonMobil marks legible. */
+@media (prefers-color-scheme: dark) {
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card {
+    background: var(--asme-c-surface-alt);
+    box-shadow: none;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo {
+    padding: 6px 10px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 10px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo img {
+    object-position: center;
+  }
+}
+
+@media (max-width: 800px) {
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card {
+    padding: 20px 20px 18px !important;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p {
+    font-size: 17px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header {
+    margin-bottom: 18px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header > p {
+    display: none;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header .sponsor-eyebrow::before,
+  html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header .sponsor-eyebrow::after {
+    width: 28px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo {
+    width: 92px;
+    height: 34px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-mark {
+    display: none;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote {
+    margin-top: 0 !important;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-full {
+    margin: 8px 0 14px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card figcaption {
+    padding-top: 14px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card figcaption {
+    gap: 16px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-source {
+    padding-left: 16px;
+  }
+}
 /* ASME PAGES END */
