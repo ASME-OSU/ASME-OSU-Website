@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
 
 /* ASME FOUNDATION START */
 /* Design tokens for rebuilt page and component styles.
@@ -28411,11 +28411,11 @@ html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote
 
 html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p {
   margin: 0 !important;
-  font-family: var(--asme-font-sans);
-  font-size: 19px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 1.5;
+  font-family: var(--asme-font-display);
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--asme-c-heading);
 }
 
@@ -28493,8 +28493,8 @@ html body #page .entry-content .asme-sponsor-page .sponsor-quote-full[open] {
 }
 
 html body #page .entry-content .asme-sponsor-page .sponsor-quote-full blockquote p {
-  font-size: 17px !important;
-  line-height: 1.65 !important;
+  font-size: 20px !important;
+  line-height: 1.45 !important;
 }
 
 html body #page .entry-content .asme-sponsor-page .sponsor-quote-card figcaption {
@@ -28599,10 +28599,6 @@ html body #page .entry-content .asme-sponsor-page .sponsor-quote-source strong {
     padding: 24px 24px 20px !important;
   }
 
-  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p {
-    font-size: 18px;
-  }
-
   html body #page .entry-content .asme-sponsor-page .sponsor-quote-card figcaption {
     gap: 16px;
   }
@@ -28613,6 +28609,36 @@ html body #page .entry-content .asme-sponsor-page .sponsor-quote-source strong {
 
   html body #page .entry-content .asme-sponsor-page .sponsor-quote-source {
     padding-left: 16px;
+  }
+}
+
+/* Desktop and tablet: the large red mark opens each quote, so the text drops its own
+   quote marks, and "Read full testimonial" sits just above the divider in every card. */
+@media (min-width: 801px) {
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p::before,
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p::after {
+    content: none;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-mark {
+    height: 44px;
+    margin-top: -6px;
+    font-size: 96px;
+    line-height: 1;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote {
+    margin-top: 6px !important;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-full,
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-full[open] {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card figcaption {
+    margin-top: 0;
   }
 }
 
@@ -28627,7 +28653,11 @@ html body #page .entry-content .asme-sponsor-page .sponsor-quote-source strong {
   }
 
   html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p {
-    font-size: 17px;
+    font-size: 22px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-full blockquote p {
+    font-size: 19px !important;
   }
 
   html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header {
