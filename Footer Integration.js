@@ -104,6 +104,7 @@
     '.gallery-instagram-post-card',
     '.sponsor-industry-photo',
     '.sponsor-benefit-card',
+    '.sponsor-quote-card',
     '.sponsor-tier-card',
     '.sponsor-donation',
     '.sponsors-tier-block',
