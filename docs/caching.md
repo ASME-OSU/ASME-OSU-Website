@@ -99,7 +99,7 @@ Both hosts returned matching content types and `Access-Control-Allow-Origin: *` 
 
    | Field and line | Current value | New value |
    | --- | --- | --- |
-   | Header Tag (high priority), main stylesheet `href` | `P + ASME%20Custom%20CSS.min.css?v=20261210-testimonials1` | `J + ASME%20Custom%20CSS.min.css` |
+   | Header Tag (high priority), main stylesheet `href` | `P + ASME%20Custom%20CSS.min.css?v=20261210-testimonials2` | `J + ASME%20Custom%20CSS.min.css` |
    | Header Tag, footer integration `src` | `P + Footer%20Integration.js?v=20261210-testimonials1` | `J + Footer%20Integration.js` |
    | Header Tag, header stylesheet preload `href` and Footer, header stylesheet `href` | `P + Header.css?v=20261208-menu3` | `J + Header.css` |
    | Header Tag, header script preload `href` and Footer, header script `src` | `P + Header%20Integration.js?v=20261208-wide1` | `J + Header%20Integration.js` |

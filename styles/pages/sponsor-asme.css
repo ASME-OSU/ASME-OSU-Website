@@ -2547,7 +2547,7 @@ html body #page .entry-content .asme-sponsor-page .sponsor-testimonials-header >
 
 html body #page .entry-content .asme-sponsor-page .sponsor-quote-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin: 0;
 }
@@ -2736,7 +2736,7 @@ html body #page .entry-content .asme-sponsor-page .sponsor-quote-source strong {
   }
 }
 
-/* Dark mode: a white plate keeps the black CAT and red ExxonMobil marks legible. */
+/* Dark mode: a white plate keeps the black CAT, red ExxonMobil and TSMC marks legible. */
 @media (prefers-color-scheme: dark) {
   html body #page .entry-content .asme-sponsor-page .sponsor-quote-card {
     background: var(--asme-c-surface-alt);
@@ -2752,6 +2752,39 @@ html body #page .entry-content .asme-sponsor-page .sponsor-quote-source strong {
 
   html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo img {
     object-position: center;
+  }
+}
+
+/* Three across on desktop; narrower screens get two, with the third card spanning the row. */
+@media (min-width: 801px) and (max-width: 1100px) {
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1101px) {
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card {
+    padding: 24px 24px 20px !important;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card blockquote p {
+    font-size: 18px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-card figcaption {
+    gap: 16px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-logo {
+    width: 108px;
+  }
+
+  html body #page .entry-content .asme-sponsor-page .sponsor-quote-source {
+    padding-left: 16px;
   }
 }
 
