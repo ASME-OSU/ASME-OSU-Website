@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-09T12:56:01.431Z",
-  "checkedAt": "2026-12-10T19:53:24.797Z",
+  "generatedAt": "2026-12-11T10:23:18.843Z",
+  "checkedAt": "2026-12-11T10:23:18.841Z",
   "windowStart": "2026-08-01T04:00:00.000Z",
-  "windowEnd": "2026-12-10T19:53:24.769Z",
+  "windowEnd": "2026-12-11T10:23:18.822Z",
   "calendarId": "c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba@group.calendar.google.com",
   "calendarName": "ASME Public",
   "timeZone": "America/New_York",
@@ -407,6 +407,16 @@
       "location": "",
       "url": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
       "updated": "2026-07-09T23:06:39.000Z"
+    },
+    {
+      "id": "cgqu1b7nqiesqn2bf0s1gg7jki_R20260924T213000@google.com::2026-12-10T22:30:00.000Z",
+      "title": "ASME Study Tables",
+      "start": "2026-12-10T22:30:00.000Z",
+      "end": "2026-12-10T23:30:00.000Z",
+      "allDay": false,
+      "location": "Scott Laboratory E141",
+      "url": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
+      "updated": "2026-11-23T20:12:05.000Z"
     }
   ]
 }
