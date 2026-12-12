@@ -114,9 +114,11 @@ body:has(> .gearly-tour-offer) .gearly-launcher-greeting { display:none; }
 /* The same invitation and handlers, with a miniature mobile presentation. */
 .gearly-tour-offer-start-mobile { display:none; }
 @media(max-width:600px) {
-  .gearly-root,.gearly-tour-offer { --gearly-mobile-edge:20px; --gearly-mobile-launcher-size:64px; --gearly-mobile-offer-gap:16px; }
+  .gearly-root,.gearly-tour-offer { --gearly-mobile-edge:20px; --gearly-mobile-launcher-size:48px; --gearly-mobile-offer-gap:16px; }
   .gearly-root { right:max(var(--gearly-mobile-edge),env(safe-area-inset-right,0px)); bottom:max(var(--gearly-mobile-edge),env(safe-area-inset-bottom,0px)); }
   .gearly-root .gearly-launcher { width:var(--gearly-mobile-launcher-size); height:var(--gearly-mobile-launcher-size); }
+  /* Gearly's face overhangs the circle by the same 1/8 as on desktop (72px in 64px). */
+  .gearly-root .gearly-launcher img.gearly-avatar-image { width:calc(var(--gearly-mobile-launcher-size) * 1.125); height:calc(var(--gearly-mobile-launcher-size) * 1.125); margin:calc(var(--gearly-mobile-launcher-size) * -.5625) 0 0 calc(var(--gearly-mobile-launcher-size) * -.5625); }
   .gearly-tour-offer {
     /* Shrink to the title, close button and Start pill: no empty strip. */
     display:block; width:max-content; max-width:calc(100vw - 32px - env(safe-area-inset-right,0px));
@@ -126,7 +128,8 @@ body:has(> .gearly-tour-offer) .gearly-launcher-greeting { display:none; }
     border-color:var(--offer-border); box-shadow:0 6px 20px rgba(20,25,45,.12);
     animation:gearly-offer-mobile-enter .23s ease-out both;
   }
-  .gearly-tour-offer::after { right:23px; }
+  /* Point the tail at the centre of Gearly's button (16px tail, rotated). */
+  .gearly-tour-offer::after { right:calc(var(--gearly-mobile-launcher-size) / 2 - 8px); }
   .gearly-tour-offer-mascot { position:absolute; inset:0; display:block; width:auto; height:auto; overflow:hidden; border-radius:inherit; pointer-events:none; }
   .gearly-tour-offer-mascot img,.gearly-tour-offer-copy > p,.gearly-tour-offer .gearly-tour-offer-later,.gearly-tour-offer-start-desktop { display:none; }
   .gearly-tour-offer .gearly-tour-offer-start-mobile { display:inline; position:relative; z-index:1; }
