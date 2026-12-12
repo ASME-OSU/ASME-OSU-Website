@@ -1,4 +1,6 @@
 import fs from 'node:fs/promises';
+import { checkLimit, InstagramRateLimit, withBackoff } from './instagram-backoff.mjs';
+import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
 import { cleanCaption, makeSummary, makeTitle } from './instagram-caption.mjs';
@@ -41,10 +43,12 @@ async function bootstrapPublicSession() {
       redirect: 'follow',
       signal: AbortSignal.timeout(20_000)
     });
+    checkLimit(response);
     const cookie = cookieHeader(response);
     const csrf = cookie.match(/(?:^|; )csrftoken=([^;]+)/)?.[1] || '';
     return { cookie, csrf };
-  } catch {
+  } catch (error) {
+    if (error instanceof InstagramRateLimit) throw error;
     return { cookie: '', csrf: '' };
   }
 }
@@ -121,6 +125,7 @@ async function fetchEmbedProfile() {
     redirect: 'follow',
     signal: AbortSignal.timeout(30_000)
   });
+  checkLimit(response);
   if (!response.ok) throw new Error(`profile embed returned HTTP ${response.status}`);
   return parseEmbedProfile(await response.text());
 }
@@ -158,43 +163,43 @@ function normalizePosts(user) {
   return [featured, ...posts.filter((post) => post !== featured)].slice(0, maxItems);
 }
 
-async function fetchPublicProfile() {
+export async function fetchPublicProfile() {
   const failures = [];
   try {
     return await fetchEmbedProfile();
   } catch (error) {
+    if (error instanceof InstagramRateLimit) throw error;
     failures.push(`official profile embed: ${error.message}`);
   }
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
-    const session = await bootstrapPublicSession();
-    for (const endpoint of profileEndpoints) {
-      try {
-        const headers = {
-          ...requestHeaders,
-          'sec-fetch-dest': 'empty',
-          'sec-fetch-mode': 'cors',
-          'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'XMLHttpRequest'
-        };
-        if (session.cookie) headers.cookie = session.cookie;
-        if (session.csrf) headers['x-csrftoken'] = session.csrf;
-        const response = await fetch(endpoint, {
-          headers,
-          redirect: 'follow',
-          signal: AbortSignal.timeout(20_000)
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const payload = await response.json();
-        const user = payload?.data?.user;
-        if (!user || user.username?.toLowerCase() !== username) {
-          throw new Error('response did not contain the expected public account');
-        }
-        return user;
-      } catch (error) {
-        failures.push(`attempt ${attempt} on ${new URL(endpoint).host}: ${error.message}`);
+  const session = await bootstrapPublicSession();
+  for (const endpoint of profileEndpoints) {
+    try {
+      const headers = {
+        ...requestHeaders,
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'same-origin',
+        'x-requested-with': 'XMLHttpRequest'
+      };
+      if (session.cookie) headers.cookie = session.cookie;
+      if (session.csrf) headers['x-csrftoken'] = session.csrf;
+      const response = await fetch(endpoint, {
+        headers,
+        redirect: 'follow',
+        signal: AbortSignal.timeout(20_000)
+      });
+      checkLimit(response);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      const user = payload?.data?.user;
+      if (!user || user.username?.toLowerCase() !== username) {
+        throw new Error('response did not contain the expected public account');
       }
+      return user;
+    } catch (error) {
+      if (error instanceof InstagramRateLimit) throw error;
+      failures.push(`${new URL(endpoint).host}: ${error.message}`);
     }
-    if (attempt === 1) await new Promise((resolve) => setTimeout(resolve, 1_500));
   }
   throw new Error(`Instagram public profile requests failed (${failures.join('; ')}).`);
 }
@@ -281,7 +286,7 @@ async function publishImages(downloads) {
 async function main() {
   const temporaryDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'asme-instagram-'));
   try {
-    const user = await fetchPublicProfile();
+    const user = await withBackoff(fetchPublicProfile);
     const posts = normalizePosts(user);
     if (posts.length < minimumItems) {
       throw new Error(`Instagram returned only ${posts.length} usable public posts; the existing feed was preserved.`);
@@ -354,7 +359,7 @@ async function main() {
   }
 }
 
-main().catch((error) => {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((error) => {
   console.error(`::error title=Instagram public feed refresh failed::${error.message}`);
   console.error('The existing feed and locally stored images were left available to the Gallery.');
   process.exitCode = 1;

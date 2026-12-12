@@ -136,6 +136,8 @@ The Gallery page reads `data/instagram-feed.json` through `Gallery Integration.j
 
 The `Refresh public Instagram gallery` GitHub Actions workflow checks the public `@asmeohiostate` profile every six hours. It does not use an Instagram access token, repository secret, or browser session. The collector reads Instagram's official public profile embed first and keeps the two public web hosts as backup sources. It ignores pinned ordering when choosing the featured post and copies the current post thumbnails into `assets/gallery/instagram-auto` so the live Gallery does not depend on expiring Instagram CDN URLs.
 
+A profile HTTP 429 stops further requests immediately. The collector retries the profile once after at least two minutes, honoring longer Retry-After values up to four minutes. Longer cooldowns skip the retry so other feed jobs can use the shared publication queue. Persistent failures stay visible in Actions.
+
 The workflow commits only when post data or locally stored thumbnails change. If Instagram blocks or changes its public response, the workflow fails without replacing `data/instagram-feed.json`; WordPress continues rendering the last successful feed and its static fallback content.
 
 ## Google Photos gallery
