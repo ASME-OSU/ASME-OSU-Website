@@ -32,17 +32,9 @@
 #asme-celebration-experience .hero-label{font-size:clamp(10px,1.2vw,13px);color:#b5c6dc;letter-spacing:.32em;font-weight:800;text-transform:uppercase}
 #asme-celebration-experience .display{font-weight:950;line-height:.86;letter-spacing:-.095em;margin:22px 0;text-transform:uppercase;text-wrap:balance;text-shadow:0 0 55px #ed13404d}
 #asme-celebration-experience .display .red{color:#BB0000}
-#asme-celebration-experience .scene-desc{color:#a9bad0;font-size:clamp(13px,1.4vw,19px);max-width:600px;line-height:1.55;margin:18px auto}
-#asme-celebration-experience .launch-ring{position:relative;margin:0 auto 20px;width:clamp(185px,24vw,330px);aspect-ratio:1;display:grid;place-items:center}
-#asme-celebration-experience .ring{position:absolute;inset:0;border:1px solid #bbcad949;border-radius:50%}
-#asme-celebration-experience .ring.r2{inset:8%;border:2px dashed #d81c43a8;animation:asme-celebration-spin 9s linear infinite}
-#asme-celebration-experience .ring.r3{inset:19%;border:12px solid #BB000035;border-top-color:#BB0000;border-left-color:#BB0000;animation:asme-celebration-spin 2.5s ease-in-out infinite}
-#asme-celebration-experience .gear-symbol{position:absolute;left:50%;top:50%;width:1em;height:1em;display:flex;align-items:center;justify-content:center;line-height:1;font-size:clamp(75px,11vw,155px);color:#fff;transform:translate(-50%,-50%);animation:asme-celebration-spincenter 7s linear infinite;filter:drop-shadow(0 0 30px #f7134b99)}
 @keyframes asme-celebration-spin{to{transform:rotate(360deg)}}
 @keyframes asme-celebration-spincenter{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 #asme-celebration-experience .percent{position:relative;font-size:clamp(37px,5vw,65px);font-weight:950;z-index:3;letter-spacing:-.07em}
-#asme-celebration-experience .progress{width:min(380px,70vw);height:5px;background:#33445b;border-radius:10px;margin:22px auto 0;overflow:hidden}
-#asme-celebration-experience .progress>i{display:block;background:#BB0000;height:100%;width:0;box-shadow:0 0 24px #ff315e}
 #asme-celebration-experience .formation{position:absolute;inset:0;z-index:5;pointer-events:none}
 #asme-celebration-experience #asme-celebration-dotcanvas{position:absolute;width:100%;height:100%;inset:0}
 #asme-celebration-experience .formation-caption{position:absolute;left:0;right:0;text-align:center;color:#aabbd0;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;transition:opacity .4s}
@@ -162,7 +154,7 @@
 #asme-celebration-experience .card{max-width:340px;margin:auto}
 #asme-celebration-experience .final{padding-top:75px}
 }
-#asme-celebration-experience .hud,#asme-celebration-experience .counter,#asme-celebration-experience .ticker,#asme-celebration-experience .scene-desc,#asme-celebration-experience .formation-caption{display:none!important}
+#asme-celebration-experience .hud,#asme-celebration-experience .counter,#asme-celebration-experience .ticker,#asme-celebration-experience .formation-caption{display:none!important}
 #asme-celebration-experience #asme-celebration-downloadCard{background:linear-gradient(135deg,#fff,#e5eaf2);color:#152238;border:0;font-weight:850;box-shadow:0 8px 22px #0004}
 #asme-celebration-experience #asme-celebration-downloadCard:hover{transform:translateY(-2px)}
 #asme-celebration-experience #shareLinkedIn{background:linear-gradient(120deg,#0a66c2,#004182);box-shadow:0 8px 22px #0004}
@@ -273,10 +265,6 @@
 @media(prefers-reduced-motion:reduce){#asme-celebration-experience *,#asme-celebration-experience *:before,#asme-celebration-experience *:after{animation:none!important;transition:none!important}}
 
 #asme-celebration-experience .final-secondary{order:3}
-
-/* Vector geometry and every ring share exactly the same center. */
-#asme-celebration-experience .gear-symbol{transform-origin:50% 50%;padding:0;border:0;box-sizing:border-box}
-#asme-celebration-experience .gear-symbol svg{display:block;width:100%;height:100%;max-width:none;overflow:visible;flex:none}
 #asme-groupme-return[hidden]{display:none!important}
 #asme-groupme-return{box-sizing:border-box;border:1px solid #ca7777;border-left:4px solid #bb0000;border-radius:14px;background:#fff7f5;color:#232d3e;text-align:left;max-width:100%;scroll-margin:100px}
 #asme-groupme-return *{box-sizing:border-box}
@@ -322,15 +310,6 @@ html body #asme-celebration-experience button:hover { filter:brightness(1.12); }
 html body #asme-celebration-experience .finalcopy h2 em{color:#ff667a!important}
 
 html body #asme-celebration-experience .final-actions .final-share{background:#0a66c2!important;border-color:#5b9ddd!important}
-
-/* Intro experiment: reserve real space between the caption and larger gear. */
-html body #asme-celebration-experience #asme-celebration-scene0{--intro-ring-size:min(70vw,48dvh,400px);display:grid;justify-items:center;row-gap:16px;padding:0 18px;top:calc(50% + 20px)}
-html body #asme-celebration-experience #asme-celebration-scene0>.hero-label{margin:0;line-height:1.5;max-width:90vw}
-html body #asme-celebration-experience #asme-celebration-scene0 .launch-ring{width:var(--intro-ring-size);margin:0;flex:none}
-html body #asme-celebration-experience #asme-celebration-scene0 .gear-symbol{font-size:calc(var(--intro-ring-size)*.54)}
-html body #asme-celebration-experience #asme-celebration-scene0 .progress{margin:0}
-html body #asme-celebration-experience #asme-celebration-scene0 .scene-desc{margin:0;line-height:1.5;min-height:1.5em}
-@media(max-height:500px){html body #asme-celebration-experience #asme-celebration-scene0{--intro-ring-size:min(60vw,36dvh,260px);row-gap:8px;top:calc(50% + 24px)}}
 /* Let the welcome headline stay in front of the shower. */
 html body #asme-celebration-experience #asme-celebration-burst{z-index:5}
 html body #asme-celebration-experience #asme-celebration-scene1 .display .red{color:#f13d55}
@@ -383,7 +362,7 @@ html body #asme-celebration-experience .caption-choices select{appearance:none!i
 /* Clean handoff: lettering fades out, then the stationary card fades in. */
 html body #asme-celebration-experience .formation.script-exit{z-index:5;transform:none;filter:none;transition:opacity .32s ease}
 html body #asme-celebration-experience .final.show{animation:asme-final-soft-reveal .45s ease both}
-html body #asme-celebration-experience .final .card,
+/* The card's own entrance (the stamp further down) stays; reduced motion turns it off. */
 html body #asme-celebration-experience .final.show .credential-scene{animation:none!important}
 @keyframes asme-final-soft-reveal{from{opacity:0}to{opacity:1}}
 /* Start the highlight off-card and invisible, including during its initial delay. */
@@ -401,3 +380,63 @@ html body #asme-celebration-experience #asme-celebration-soundBtn{display:inline
 html body #asme-celebration-experience #asme-celebration-soundBtn svg{display:block;width:20px;height:20px}
 #asme-celebration-soundBtn[aria-pressed="false"] .sound-waves,
 #asme-celebration-soundBtn[aria-pressed="true"] .sound-muted{display:none}
+
+/* December 2026: the card is stamped into place, then its badge thumps on. */
+html body #asme-celebration-experience .final.show .card{animation:asme-celebration-cardstamp .95s cubic-bezier(.2,.9,.3,1.15) .18s both}
+html body #asme-celebration-experience .final.show .cardstamp{animation:asme-celebration-badgestamp .5s cubic-bezier(.3,1.6,.5,1) 1.05s both}
+@keyframes asme-celebration-cardstamp{0%{opacity:0;transform:translateY(-34px) rotateY(-12deg) rotateX(5deg) rotate(-7deg) scale(1.5)}55%{opacity:1;transform:rotateY(-12deg) rotateX(5deg) scale(.95)}78%{transform:rotateY(-12deg) rotateX(5deg) scale(1.025)}100%{opacity:1;transform:rotateY(-12deg) rotateX(5deg)}}
+@keyframes asme-celebration-badgestamp{0%{opacity:0;transform:rotate(-16deg) scale(2.3)}100%{opacity:1;transform:rotate(-11deg) scale(1)}}
+/* What's next: the next chapter event in one row, styled like the Calendar page's event cards
+   (white date tile, scarlet month, navy day) in the final panel's dark button colours. */
+html body #asme-celebration-experience .next-event{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;max-width:475px;margin-top:16px;padding:10px 14px 10px 10px;border:1px solid #53677d;border-radius:13px;background:#121f31;text-align:left;box-sizing:border-box}
+html body #asme-celebration-experience .next-event[hidden],html body #asme-celebration-experience .seal[hidden]{display:none}
+html body #asme-celebration-experience .next-date{display:grid;justify-items:center;align-content:center;height:48px;border-radius:10px;background:#fff;color:#bb0000;box-shadow:0 6px 14px rgba(0,0,0,.28)}
+html body #asme-celebration-experience .next-date span{font-size:8px;font-weight:850;line-height:1;letter-spacing:.1em;text-transform:uppercase}
+html body #asme-celebration-experience .next-date strong{margin-top:3px;color:#0f3460;font-size:19px;font-weight:800;line-height:1}
+html body #asme-celebration-experience .next-copy{min-width:0}
+html body #asme-celebration-experience .next-label{display:block;color:#9bb0c8;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;line-height:1.2}
+html body #asme-celebration-experience .next-copy strong{display:block;margin:3px 0 2px;overflow:hidden;color:#fff;font-size:14px;font-weight:750;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+html body #asme-celebration-experience .next-when{display:block;overflow:hidden;color:#aebfd4;font-size:12px;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+html body #asme-celebration-experience .next-links{display:grid;justify-items:end;gap:2px}
+html body #asme-celebration-experience .next-links a{display:inline-flex;align-items:center;min-height:24px;color:#e9f1fc;font:600 12px system-ui,sans-serif;white-space:nowrap;text-decoration:none;border-bottom:1px solid #53677d}
+html body #asme-celebration-experience .next-links a:hover,html body #asme-celebration-experience .next-links a:focus-visible{color:#fff;border-bottom-color:#91a7c1}
+html body #asme-celebration-experience .next-label{white-space:nowrap}
+/* Same width as the action buttons below (475px, centred when the panel is one column). */
+@media(max-width:1000px){html body #asme-celebration-experience .next-event{margin-left:auto;margin-right:auto}}
+@media(max-width:520px){html body #asme-celebration-experience .next-event{grid-template-columns:46px minmax(0,1fr);row-gap:8px}
+html body #asme-celebration-experience .next-links{grid-column:1/-1;display:flex;justify-content:flex-start;gap:18px;padding-top:6px;border-top:1px solid #53677d55}}
+html body #asme-celebration-experience .linkedin-steps button[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){html body #asme-celebration-experience .final.show .card,html body #asme-celebration-experience .final.show .cardstamp{animation:none!important}}
+/* The card's fireworks play in front of the final panel, then the layer drops back. */
+html body #asme-celebration-experience.finale #asme-celebration-burst{z-index:21}
+/* A night stadium in every colour scheme: the light-mode page no longer turns the backdrop gray. */
+html body #asme-celebration-experience.active{background:rgba(3,9,19,.86)}
+/* The canvas now draws the stadium (stands, crowd, light towers); retire the old faded CSS rings. */
+html body #asme-celebration-experience .stadium:before,html body #asme-celebration-experience .stadium:after{display:none}
+
+/* Top controls use the site header's dark icon buttons (search and menu on the dark header bar):
+   46px rounded squares, navy fill, steel-blue outline, 24px line icons, lighter on hover with no lift.
+   Skip intro is the same button with a text label. */
+html body #asme-celebration-experience .topactions{display:flex;gap:8px;align-items:center}
+html body #asme-celebration-experience .topactions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:46px;height:46px;min-height:46px;padding:0 16px;border:1px solid #3a516e;border-radius:15px;background:#152740;color:#f8fafc;font:700 14px/1 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;box-shadow:inset 0 1px 0 rgb(255 255 255/4%);cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+html body #asme-celebration-experience .topactions button:hover,html body #asme-celebration-experience .topactions button:focus-visible{color:#fff;background:#203650;border-color:#52708f}
+html body #asme-celebration-experience .topactions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html body #asme-celebration-experience .topactions #asme-celebration-soundBtn,html body #asme-celebration-experience .topactions #asme-celebration-exitBtn{width:46px;padding:0}
+html body #asme-celebration-experience .topactions button svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body #asme-celebration-experience #asme-celebration-exitBtn[style*="none"]{display:none}
+@media(max-width:520px){html body #asme-celebration-experience .topactions button{min-width:42px;height:42px;min-height:42px;border-radius:13px;padding:0 14px}html body #asme-celebration-experience .topactions #asme-celebration-soundBtn,html body #asme-celebration-experience .topactions #asme-celebration-exitBtn{width:42px}}
+@media(prefers-reduced-motion:reduce){html body #asme-celebration-experience .topactions button{transition:none}}
+/* Final screen: LinkedIn on its own row, then Download card and Replay celebration side by side as
+   two equal buttons. Closing is the X at the top right. */
+html body #asme-celebration-experience .final-actions .final-secondary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0;width:100%}
+html body #asme-celebration-experience .final-actions .final-secondary>button{grid-column:auto!important;order:0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;min-height:48px!important;margin:0;padding:10px 12px!important;border:1px solid #70839c!important;border-radius:13px!important;background:#132138!important;color:#edf3fc!important;box-shadow:none!important;font:700 13px/1.2 "DM Sans",system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+html body #asme-celebration-experience .final-actions .final-secondary>button:hover,html body #asme-celebration-experience .final-actions .final-secondary>button:focus-visible{background:#1a2b43!important;border-color:#91a7c1!important;color:#fff!important;transform:translateY(-1px)}
+html body #asme-celebration-experience .final-actions .final-secondary .download-glyph{font-size:15px;line-height:1}
+@media(max-width:420px){html body #asme-celebration-experience .final-actions .final-secondary .final-long{display:none}}
+@media(max-width:360px){html body #asme-celebration-experience .final-actions .final-secondary{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html body #asme-celebration-experience .final-actions .final-secondary>button{transition:none}html body #asme-celebration-experience .final-actions .final-secondary>button:hover{transform:none}}
+
+/* Opening beat: the stadium lights come up from dark before the welcome lands. */
+@keyframes asme-lights-up{from{opacity:.18}to{opacity:1}}
+#asme-celebration-experience.lights-up #asme-celebration-sky{animation:asme-lights-up .62s cubic-bezier(.3,0,.2,1) both}
+@media(prefers-reduced-motion:reduce){#asme-celebration-experience.lights-up #asme-celebration-sky{animation:none}}
