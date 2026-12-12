@@ -54,3 +54,51 @@ test('empty calendar preserves its existing fallback', async () => {
     assert.equal(d.getElementById('asmeFeaturedLocation').textContent, 'ASME OSU');
   } finally { dom.window.close(); }
 });
+
+function countdownHelpers() {
+  // Load the script's helpers up to render() without a browser.
+  const context = vm.createContext({ window: { location: { hostname: 'localhost' } }, document: {} });
+  vm.runInContext(script.slice(0, script.indexOf('  function render(feed)')) + '\nglobalThis.helpers = { eventWindow, countdownParts, countdownSpeech };})();', context);
+  return context.helpers;
+}
+test('countdown windows use real instants and start all-day events at midnight in Columbus', () => {
+  const { eventWindow } = countdownHelpers();
+  const timed = eventWindow(event);
+  assert.deepEqual([timed.start, timed.end], [Date.parse(event.start), Date.parse(event.end)]);
+  // 14 March 2027 is the day clocks spring forward: midnight is still EST (UTC-5).
+  const dst = eventWindow({ start: '2027-03-14T12:00:00.000Z', end: '2027-03-15T12:00:00.000Z', allDay: true });
+  assert.equal(new Date(dst.start).toISOString(), '2027-03-14T05:00:00.000Z');
+  assert.equal(new Date(dst.end).toISOString(), '2027-03-15T04:00:00.000Z');
+  const summer = eventWindow({ start: '2027-07-04T12:00:00.000Z', allDay: true });
+  assert.equal(new Date(summer.start).toISOString(), '2027-07-04T04:00:00.000Z');
+  assert.equal(eventWindow({ start: 'not a date' }), null);
+});
+test('countdown shows days to minutes until the final day, then hours to seconds', () => {
+  const { countdownParts, countdownSpeech } = countdownHelpers();
+  const day = 864e5;
+  const long = countdownParts(day + 61_000);
+  assert.equal(long.mode, 'long');
+  assert.deepEqual([long.values.days, long.values.hours, long.values.minutes], [1, 0, 1]);
+  const short = countdownParts(day - 1);
+  assert.equal(short.mode, 'short');
+  assert.deepEqual([short.values.hours, short.values.minutes, short.values.seconds], [23, 59, 59]);
+  assert.equal(countdownParts(150 * day).values.days, 150);
+  assert.equal(countdownSpeech(long), 'Event starts in 1 day, 0 hours and 1 minute');
+  assert.equal(countdownSpeech(countdownParts(30_000)), 'Event starts in less than a minute');
+});
+test('an all-day event leaves the feature at midnight in Columbus, not at noon UTC', () => {
+  const context = vm.createContext({ window: { location: { hostname: 'localhost' } }, document: {}, Date });
+  const helpersSource = script.slice(0, script.indexOf('  function render(feed)')) + '\nglobalThis.helpers = { currentChapterEvents };})();';
+  vm.runInContext(helpersSource, context);
+  const allDay = { id: 'a', title: 'Chapter field day', start: '2027-07-04T12:00:00.000Z', end: '2027-07-05T12:00:00.000Z', allDay: true };
+  const next = { id: 'b', title: 'General Body Meeting', start: '2027-07-05T22:00:00.000Z', end: '2027-07-05T23:00:00.000Z' };
+  const realNow = Date.now;
+  try {
+    // 3 AM on 5 July in Columbus (07:00 UTC): the all-day event is over.
+    Date.now = () => Date.parse('2027-07-05T07:00:00.000Z');
+    assert.deepEqual(context.helpers.currentChapterEvents({ events: [allDay, next] }).map(e => e.id), ['b']);
+    // 11 PM on 4 July in Columbus: still on.
+    Date.now = () => Date.parse('2027-07-05T03:00:00.000Z');
+    assert.deepEqual(context.helpers.currentChapterEvents({ events: [allDay, next] }).map(e => e.id), ['a', 'b']);
+  } finally { Date.now = realNow; }
+});
