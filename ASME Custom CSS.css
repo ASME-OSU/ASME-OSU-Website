@@ -20325,6 +20325,351 @@ html body #page .entry-content .asme-home .ah-hero {
   }
 }
 
+/* Featured event countdown (built by Calendar Integration.js).
+   A split-flap clock above the button: tiles on the right of the card on wide
+   screens, a row under the event details on narrower cards, stacked on phones.
+   Sized from the card's own width, so the widescreen grid and tablet layouts
+   get the right arrangement without guessing from the viewport. */
+.asme-home .ah-featured-event {
+  container: asme-featured / inline-size;
+  --flip-top-start: #ffffff;
+  --flip-top-end: #f1f3f6;
+  --flip-bottom-start: #e5e9ef;
+  --flip-bottom-end: #f4f5f8;
+  --flip-digit-color: #222d40;
+  --flip-border: #d2d7df;
+  --flip-seam: #bac2ce;
+  --flip-hinge: #9ca6b5;
+  --flip-label: #606a79;
+  --flip-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+  --flip-fold-brightness: .8;
+  --flip-unfold-brightness: .86;
+}
+
+@media (prefers-color-scheme: dark) {
+  .asme-home .ah-featured-event {
+    --flip-top-start: #354254;
+    --flip-top-end: #2a3546;
+    --flip-bottom-start: #202c3c;
+    --flip-bottom-end: #293546;
+    --flip-digit-color: #edf1f7;
+    --flip-border: #445164;
+    --flip-seam: #0c1523;
+    --flip-hinge: #657184;
+    --flip-label: #aebccc;
+    --flip-shadow: 0 3px 6px rgba(0, 0, 0, 0.20);
+    --flip-fold-brightness: .55;
+    --flip-unfold-brightness: .65;
+  }
+}
+
+.asme-home .ah-featured-side {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-width: 0;
+}
+
+.asme-home .ah-featured-side .ah-featured-button {
+  align-self: center;
+}
+
+.asme-home .ah-countdown {
+  --flip-w: 28px;
+  --flip-h: 44px;
+  --flip-radius: 5px;
+  --flip-gap: 3px;
+  --flip-group-gap: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--flip-digit-color);
+  font-family: var(--asme-font-body);
+  line-height: 1;
+  text-align: center;
+}
+
+.asme-home .ah-countdown[hidden] {
+  display: none !important;
+}
+
+.asme-home .ah-countdown-label,
+.asme-home .ah-countdown-unit-label {
+  display: block;
+  color: var(--flip-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.asme-home .ah-countdown-label {
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+.asme-home .ah-countdown-unit-label {
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  padding-left: .16em;
+}
+
+.asme-home .ah-countdown-clock {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--flip-group-gap);
+}
+
+.asme-home .ah-countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.asme-home .ah-countdown-digits {
+  display: flex;
+  gap: var(--flip-gap);
+}
+
+.asme-home .flip-digit {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: var(--flip-w);
+  height: var(--flip-h);
+  border-radius: var(--flip-radius);
+  box-shadow: 0 0 0 1px var(--flip-border), var(--flip-shadow);
+  perspective: 170px;
+  font-variant-numeric: tabular-nums;
+}
+
+.asme-home .flip-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 1;
+}
+
+.asme-home .flip-top {
+  top: 0;
+  border-radius: var(--flip-radius) var(--flip-radius) 0 0;
+  background: linear-gradient(180deg, var(--flip-top-start), var(--flip-top-end));
+  transform-origin: center bottom;
+}
+
+.asme-home .flip-bottom {
+  top: 50%;
+  border-radius: 0 0 var(--flip-radius) var(--flip-radius);
+  background: linear-gradient(180deg, var(--flip-bottom-start), var(--flip-bottom-end));
+  transform-origin: center top;
+}
+
+/* Both halves hold the whole numeral; each shows its own half of it. */
+.asme-home .flip-num {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--flip-h);
+  color: var(--flip-digit-color);
+  font-size: calc(var(--flip-h) * .7);
+  font-weight: 700;
+  line-height: var(--flip-h);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.asme-home .flip-top .flip-num {
+  top: 0;
+}
+
+.asme-home .flip-bottom .flip-num {
+  top: calc(var(--flip-h) / -2);
+}
+
+.asme-home .flip-flap {
+  z-index: 2;
+}
+
+.asme-home .flip-flap-top {
+  animation: asme-flip-fold 290ms cubic-bezier(.45, .05, .8, .65) both;
+}
+
+.asme-home .flip-flap-bottom {
+  animation: asme-flip-unfold 290ms cubic-bezier(.15, .6, .3, 1) 290ms both;
+}
+
+/* The seam and its hinges stay put while the flaps turn. */
+.asme-home .flip-seam {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -.5px;
+  background: var(--flip-seam);
+  pointer-events: none;
+}
+
+.asme-home .flip-seam::before,
+.asme-home .flip-seam::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 3px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--flip-hinge);
+}
+
+.asme-home .flip-seam::before {
+  left: 1px;
+}
+
+.asme-home .flip-seam::after {
+  right: 1px;
+}
+
+@keyframes asme-flip-fold {
+  from {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform: rotateX(-90deg);
+    filter: brightness(var(--flip-fold-brightness, .55));
+  }
+}
+
+@keyframes asme-flip-unfold {
+  from {
+    transform: rotateX(90deg);
+    filter: brightness(var(--flip-unfold-brightness, .65));
+  }
+  to {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+  }
+}
+
+.asme-home .ah-countdown-now {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  color: var(--event-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.asme-home .ah-countdown-now-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.asme-home .ah-countdown[data-state="live"] .ah-countdown-now {
+  display: inline-flex;
+}
+
+.asme-home .ah-countdown[data-state="live"] .ah-countdown-label,
+.asme-home .ah-countdown[data-state="live"] .ah-countdown-clock {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .asme-home .ah-countdown-now-dot {
+    animation: asme-soft-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asme-home .flip-flap {
+    display: none;
+    animation: none;
+  }
+}
+
+/* Card too narrow for a right-hand column: the countdown and button share a
+   row under the event details, behind a hairline. */
+@container asme-featured (max-width: 899px) {
+  .asme-home .ah-featured-event-copy {
+    flex-basis: 100%;
+  }
+
+  .asme-home .ah-featured-side {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--event-line);
+  }
+
+  .asme-home .ah-countdown {
+    align-items: flex-start;
+  }
+
+  .asme-home .ah-featured-side .ah-featured-button {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+@container asme-featured (max-width: 600px) {
+  .asme-home .ah-countdown {
+    --flip-w: 22px;
+    --flip-h: 34px;
+    --flip-radius: 4px;
+    --flip-gap: 2px;
+    --flip-group-gap: 8px;
+  }
+
+  .asme-home .ah-countdown-label {
+    font-size: 10px;
+  }
+
+  .asme-home .ah-countdown-unit-label {
+    font-size: 8.5px;
+  }
+}
+
+/* Phones: stack, countdown centred over a full-width button. */
+@container asme-featured (max-width: 480px) {
+  .asme-home .ah-featured-side {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .asme-home .ah-countdown {
+    align-items: center;
+  }
+
+  .asme-home .ah-featured-side .ah-featured-button {
+    width: 100%;
+  }
+}
+
 /* /asme/join/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit

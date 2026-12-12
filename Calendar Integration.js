@@ -675,10 +675,285 @@
     if (!existing) document.head.appendChild(script);
   }
 
+  // Featured event countdown: a split-flap clock above the featured card's
+  // button. The script builds it, so it reaches the live page without a
+  // WordPress edit. Every tick reads the real clock (no stored counter), so a
+  // background tab or a sleeping laptop never makes it drift.
+  var COUNTDOWN_DAY = 24 * 60 * 60 * 1000;
+  var COUNTDOWN_UNITS = {
+    long: [['days', 'Days'], ['hours', 'Hrs'], ['minutes', 'Min']],
+    short: [['hours', 'Hrs'], ['minutes', 'Min'], ['seconds', 'Sec']]
+  };
+  var countdown = null;
+
+  function eventKeyOf(event) {
+    return event ? String(event.id || '') + '|' + String(event.start || '') + '|' + String(event.end || '') : '';
+  }
+
+  // Minutes America/New_York is ahead of UTC at a moment (negative: behind).
+  function easternOffset(time) {
+    var parts = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: TIME_ZONE, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: 'numeric', second: 'numeric'
+    }).formatToParts(new Date(time)).forEach(function (part) { parts[part.type] = Number(part.value); });
+    var wall = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour % 24, parts.minute, parts.second);
+    return wall - Math.floor(time / 1000) * 1000;
+  }
+
+  // All-day events carry their date in UTC; the day itself starts at
+  // midnight in Columbus, whichever side of a daylight-saving change it is.
+  function easternMidnight(date) {
+    var wall = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+    var guess = wall - easternOffset(wall);
+    return wall - easternOffset(guess);
+  }
+
+  function eventWindow(event) {
+    var start = event && safeDate(event.start);
+    if (!start) return null;
+    var end = safeDate(event.end);
+    if (event.allDay) {
+      var dayStart = easternMidnight(start);
+      var dayEnd = end ? easternMidnight(end) : 0;
+      return { start: dayStart, end: dayEnd > dayStart ? dayEnd : easternMidnight(new Date(start.getTime() + COUNTDOWN_DAY)) };
+    }
+    return { start: start.getTime(), end: end && end > start ? end.getTime() : start.getTime() };
+  }
+
+  function countdownParts(remaining) {
+    var total = Math.max(0, Math.floor(remaining / 1000));
+    var values = {
+      days: Math.floor(total / 86400),
+      hours: Math.floor(total % 86400 / 3600),
+      minutes: Math.floor(total % 3600 / 60),
+      seconds: total % 60
+    };
+    return { mode: remaining >= COUNTDOWN_DAY ? 'long' : 'short', values: values };
+  }
+
+  function plural(count, word) {
+    return count + ' ' + word + (count === 1 ? '' : 's');
+  }
+
+  function countdownSpeech(parts) {
+    var v = parts.values;
+    var pieces = parts.mode === 'long'
+      ? [plural(v.days, 'day'), plural(v.hours, 'hour'), plural(v.minutes, 'minute')]
+      : [v.hours ? plural(v.hours, 'hour') : '', v.minutes ? plural(v.minutes, 'minute') : ''].filter(Boolean);
+    if (!pieces.length) return 'Event starts in less than a minute';
+    return 'Event starts in ' + (pieces.length > 1 ? pieces.slice(0, -1).join(', ') + ' and ' + pieces[pieces.length - 1] : pieces[0]);
+  }
+
+  function countdownElement(tag, className, text) {
+    var element = document.createElement(tag);
+    element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  // One half of a tile. Each half clips the same full-height numeral, so the
+  // top and bottom halves meet exactly at the seam.
+  function flipHalf(className, value) {
+    var half = countdownElement('span', 'flip-half ' + className);
+    half.appendChild(countdownElement('span', 'flip-num', value));
+    return half;
+  }
+
+  function flipDigit(value) {
+    var node = countdownElement('span', 'flip-digit');
+    var digit = { node: node, value: value, flaps: null, timer: 0 };
+    digit.top = node.appendChild(flipHalf('flip-top', value));
+    digit.bottom = node.appendChild(flipHalf('flip-bottom', value));
+    digit.seam = node.appendChild(countdownElement('span', 'flip-seam'));
+    return digit;
+  }
+
+  function settleDigit(digit) {
+    if (digit.flaps) digit.flaps.forEach(function (flap) { flap.remove(); });
+    digit.flaps = null;
+    window.clearTimeout(digit.timer);
+    digit.top.firstChild.textContent = digit.value;
+    digit.bottom.firstChild.textContent = digit.value;
+  }
+
+  // Two-stage split flap: the outgoing upper flap folds down to -90deg,
+  // revealing the incoming upper half; then the incoming lower flap falls
+  // from 90deg onto the outgoing lower half. CSS delays the second stage.
+  function setDigit(digit, value, animate) {
+    if (digit.value === value) return;
+    settleDigit(digit);
+    var previous = digit.value;
+    digit.value = value;
+    if (!animate) {
+      settleDigit(digit);
+      return;
+    }
+    digit.top.firstChild.textContent = value;
+    var upper = flipHalf('flip-top flip-flap flip-flap-top', previous);
+    var lower = flipHalf('flip-bottom flip-flap flip-flap-bottom', value);
+    digit.node.insertBefore(upper, digit.seam);
+    digit.node.insertBefore(lower, digit.seam);
+    digit.flaps = [upper, lower];
+    lower.addEventListener('animationend', function () {
+      if (digit.flaps && digit.flaps[1] === lower) settleDigit(digit);
+    });
+    // Safety net when the browser skips animation events (hidden tab).
+    digit.timer = window.setTimeout(function () {
+      if (digit.flaps && digit.flaps[1] === lower) settleDigit(digit);
+    }, 900);
+  }
+
+  function buildCountdown(card, button) {
+    var side = card.querySelector('.ah-featured-side');
+    if (!side) {
+      side = countdownElement('div', 'ah-featured-side');
+      if (button.parentNode === card) card.insertBefore(side, button);
+      else card.appendChild(side);
+    }
+    var root = countdownElement('div', 'ah-countdown');
+    root.id = 'asmeFeaturedCountdown';
+    root.setAttribute('role', 'timer');
+    root.hidden = true;
+    root.appendChild(countdownElement('span', 'ah-countdown-label', 'Event starts in')).setAttribute('aria-hidden', 'true');
+    var now = root.appendChild(countdownElement('span', 'ah-countdown-now'));
+    now.setAttribute('aria-hidden', 'true');
+    now.appendChild(countdownElement('span', 'ah-countdown-now-dot'));
+    now.appendChild(document.createTextNode('Happening now'));
+    var clock = root.appendChild(countdownElement('span', 'ah-countdown-clock'));
+    clock.setAttribute('aria-hidden', 'true');
+    var speech = root.appendChild(countdownElement('span', 'asme-sr-only'));
+    var groups = [0, 1, 2].map(function () {
+      var unit = clock.appendChild(countdownElement('span', 'ah-countdown-unit'));
+      var digits = unit.appendChild(countdownElement('span', 'ah-countdown-digits'));
+      var label = unit.appendChild(countdownElement('span', 'ah-countdown-unit-label'));
+      return { digits: digits, label: label, list: [] };
+    });
+    side.appendChild(root);
+    side.appendChild(button);
+
+    var state = { root: root, speech: speech, groups: groups, key: null, window: null, mode: null, timer: 0 };
+    state.onVisibility = function () {
+      if (document.hidden) {
+        window.clearTimeout(state.timer);
+        return;
+      }
+      updateCountdown(false);
+    };
+    document.addEventListener('visibilitychange', state.onVisibility);
+    return state;
+  }
+
+  function stopCountdown() {
+    if (!countdown) return;
+    window.clearTimeout(countdown.timer);
+    countdown.groups.forEach(function (group) { group.list.forEach(settleDigit); });
+    document.removeEventListener('visibilitychange', countdown.onVisibility);
+    countdown = null;
+  }
+
+  function prefersStillness() {
+    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function showCountdownValues(parts, animate) {
+    var c = countdown;
+    var units = COUNTDOWN_UNITS[parts.mode];
+    if (c.mode !== parts.mode) {
+      c.mode = parts.mode;
+      c.root.setAttribute('data-mode', parts.mode);
+      units.forEach(function (unit, index) { c.groups[index].label.textContent = unit[1]; });
+    }
+    units.forEach(function (unit, index) {
+      var group = c.groups[index];
+      var text = String(parts.values[unit[0]]).padStart(2, '0');
+      // Days can pass 99: add or drop tiles instead of clipping.
+      while (group.list.length < text.length) {
+        var added = flipDigit('0');
+        group.list.unshift(added);
+        group.digits.insertBefore(added.node, group.digits.firstChild);
+      }
+      while (group.list.length > text.length) {
+        var removed = group.list.shift();
+        settleDigit(removed);
+        removed.node.remove();
+      }
+      group.list.forEach(function (digit, position) { setDigit(digit, text.charAt(position), animate); });
+    });
+  }
+
+  function setCountdownSpeech(text) {
+    if (countdown.speech.textContent !== text) countdown.speech.textContent = text;
+  }
+
+  function scheduleCountdown(delay) {
+    window.clearTimeout(countdown.timer);
+    if (document.hidden) return;
+    countdown.timer = window.setTimeout(function () { updateCountdown(true); }, Math.max(20, Math.min(delay, 60000)));
+  }
+
+  function updateCountdown(animate) {
+    var c = countdown;
+    if (!c) return;
+    window.clearTimeout(c.timer);
+    if (!c.root.isConnected) {
+      stopCountdown();
+      return;
+    }
+    var now = Date.now();
+    var span = c.window;
+    var phase = !span ? 'none' : now < span.start ? 'upcoming' : now < span.end ? 'live' : 'ended';
+    c.root.hidden = phase === 'none' || phase === 'ended';
+    c.root.setAttribute('data-state', phase);
+
+    if (phase === 'none') return;
+    if (phase === 'ended') {
+      // The feature moves on to the next chapter event (or the calendar
+      // fallback) as soon as the feed no longer lists this one.
+      var next = upcomingEvents(currentFeed).filter(isChapterEvent)[0];
+      if (eventKeyOf(next) !== c.key) {
+        render(currentFeed);
+        return;
+      }
+      scheduleCountdown(30000);
+      return;
+    }
+    if (phase === 'live') {
+      setCountdownSpeech('Happening now');
+      scheduleCountdown(span.end - now);
+      return;
+    }
+
+    var remaining = span.start - now;
+    var parts = countdownParts(remaining);
+    showCountdownValues(parts, animate && !document.hidden && !prefersStillness());
+    setCountdownSpeech(countdownSpeech(parts));
+    // Wake just after the next visible change: each second in the final day,
+    // otherwise each minute (seconds are hidden then).
+    var step = parts.mode === 'long' ? 60000 : 1000;
+    scheduleCountdown((remaining % step || step) + 15);
+  }
+
+  function syncFeaturedCountdown(event) {
+    if (typeof document.getElementById !== 'function' || typeof document.addEventListener !== 'function') return;
+    var card = document.getElementById('asmeFeaturedEvent');
+    var button = document.getElementById('asmeFeaturedAction');
+    if (!card || !button) return;
+    if (countdown && !countdown.root.isConnected) stopCountdown();
+    if (!countdown) countdown = buildCountdown(card, button);
+    var key = eventKeyOf(event);
+    var changed = key !== countdown.key;
+    countdown.key = key;
+    countdown.window = event ? eventWindow(event) : null;
+    if (changed) countdown.groups.forEach(function (group) { group.list.forEach(settleDigit); });
+    updateCountdown(!changed);
+  }
+
   function render(feed) {
     currentFeed = feed;
     var events = upcomingEvents(feed).filter(isChapterEvent);
     renderHome(events);
+    syncFeaturedCountdown(events[0]);
     renderHomeUpcoming(events);
     renderCalendarPage(events);
     renderStructuredData(events);
