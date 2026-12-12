@@ -86,3 +86,19 @@ test('countdown shows days to minutes until the final day, then hours to seconds
   assert.equal(countdownSpeech(long), 'Event starts in 1 day, 0 hours and 1 minute');
   assert.equal(countdownSpeech(countdownParts(30_000)), 'Event starts in less than a minute');
 });
+test('an all-day event leaves the feature at midnight in Columbus, not at noon UTC', () => {
+  const context = vm.createContext({ window: { location: { hostname: 'localhost' } }, document: {}, Date });
+  const helpersSource = script.slice(0, script.indexOf('  function render(feed)')) + '\nglobalThis.helpers = { currentChapterEvents };})();';
+  vm.runInContext(helpersSource, context);
+  const allDay = { id: 'a', title: 'Chapter field day', start: '2027-07-04T12:00:00.000Z', end: '2027-07-05T12:00:00.000Z', allDay: true };
+  const next = { id: 'b', title: 'General Body Meeting', start: '2027-07-05T22:00:00.000Z', end: '2027-07-05T23:00:00.000Z' };
+  const realNow = Date.now;
+  try {
+    // 3 AM on 5 July in Columbus (07:00 UTC): the all-day event is over.
+    Date.now = () => Date.parse('2027-07-05T07:00:00.000Z');
+    assert.deepEqual(context.helpers.currentChapterEvents({ events: [allDay, next] }).map(e => e.id), ['b']);
+    // 11 PM on 4 July in Columbus: still on.
+    Date.now = () => Date.parse('2027-07-05T03:00:00.000Z');
+    assert.deepEqual(context.helpers.currentChapterEvents({ events: [allDay, next] }).map(e => e.id), ['a', 'b']);
+  } finally { Date.now = realNow; }
+});

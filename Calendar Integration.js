@@ -910,7 +910,7 @@
     if (phase === 'ended') {
       // The feature moves on to the next chapter event (or the calendar
       // fallback) as soon as the feed no longer lists this one.
-      var next = upcomingEvents(currentFeed).filter(isChapterEvent)[0];
+      var next = currentChapterEvents(currentFeed)[0];
       if (eventKeyOf(next) !== c.key) {
         render(currentFeed);
         return;
@@ -949,9 +949,20 @@
     updateCountdown(!changed);
   }
 
+  // The feed stores all-day events at noon UTC, so its raw end runs hours
+  // past the real one. Judge "still on" by the countdown's window instead, so
+  // an all-day event leaves the page at midnight in Columbus.
+  function currentChapterEvents(feed) {
+    var now = Date.now();
+    return upcomingEvents(feed).filter(isChapterEvent).filter(function (event) {
+      var span = eventWindow(event);
+      return !span || span.end > now || span.start >= now;
+    });
+  }
+
   function render(feed) {
     currentFeed = feed;
-    var events = upcomingEvents(feed).filter(isChapterEvent);
+    var events = currentChapterEvents(feed);
     renderHome(events);
     syncFeaturedCountdown(events[0]);
     renderHomeUpcoming(events);
