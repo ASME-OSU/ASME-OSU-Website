@@ -362,7 +362,7 @@ html body #asme-celebration-experience .caption-choices select{appearance:none!i
 /* Clean handoff: lettering fades out, then the stationary card fades in. */
 html body #asme-celebration-experience .formation.script-exit{z-index:5;transform:none;filter:none;transition:opacity .32s ease}
 html body #asme-celebration-experience .final.show{animation:asme-final-soft-reveal .45s ease both}
-html body #asme-celebration-experience .final .card,
+/* The card's own entrance (the stamp further down) stays; reduced motion turns it off. */
 html body #asme-celebration-experience .final.show .credential-scene{animation:none!important}
 @keyframes asme-final-soft-reveal{from{opacity:0}to{opacity:1}}
 /* Start the highlight off-card and invisible, including during its initial delay. */
