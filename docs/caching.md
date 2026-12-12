@@ -99,14 +99,14 @@ Both hosts returned matching content types and `Access-Control-Allow-Origin: *` 
 
    | Field and line | Current value | New value |
    | --- | --- | --- |
-   | Header Tag (high priority), main stylesheet `href` | `P + ASME%20Custom%20CSS.min.css?v=20261210-italic1` | `J + ASME%20Custom%20CSS.min.css` |
+   | Header Tag (high priority), main stylesheet `href` | `P + ASME%20Custom%20CSS.min.css?v=20261212-countdown1` | `J + ASME%20Custom%20CSS.min.css` |
    | Header Tag, footer integration `src` | `P + Footer%20Integration.js?v=20261210-testimonials1` | `J + Footer%20Integration.js` |
    | Header Tag, header stylesheet preload `href` and Footer, header stylesheet `href` | `P + Header.css?v=20261208-menu3` | `J + Header.css` |
    | Header Tag, header script preload `href` and Footer, header script `src` | `P + Header%20Integration.js?v=20261208-wide1` | `J + Header%20Integration.js` |
    | Footer, points loader `pointsScript.src` | `P + Member%20Points%20Integration.js?v=20261117-audit1` | `J + Member%20Points%20Integration.js` |
-   | Footer, calendar loader `calendarScript.src` | `P + Calendar%20Integration.js?v=20261206-calendar1` | `J + Calendar%20Integration.js` |
-   | Footer, Gearly stylesheet `href` | `P + assets/gearly/gearly.css?v=20261206-partners1` | `J + assets/gearly/gearly.css` |
-   | Footer, Gearly bootstrap `src` | `P + assets/gearly/gearly-bootstrap.js?v=20261206-partners1` | `J + assets/gearly/gearly-bootstrap.js` |
+   | Footer, calendar loader `calendarScript.src` | `P + Calendar%20Integration.js?v=20261212-countdown1` | `J + Calendar%20Integration.js` |
+   | Footer, Gearly stylesheet `href` | `P + assets/gearly/gearly.css?v=20261212-gearly2` | `J + assets/gearly/gearly.css` |
+   | Footer, Gearly bootstrap `src` | `P + assets/gearly/gearly-bootstrap.js?v=20261212-gearly2` | `J + assets/gearly/gearly-bootstrap.js` |
 
    The two prefixes are concatenated directly with each path. For example, at the measured commit the stylesheet URL is `https://cdn.jsdelivr.net/gh/ASME-OSU/ASME-OSU-Website@6443775cbb83132f816b1ff34bdd2642001c55cf/ASME%20Custom%20CSS.min.css`.
 

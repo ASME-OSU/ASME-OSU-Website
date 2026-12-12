@@ -108,3 +108,11 @@ html[data-theme=light] .gearly-root { --gearly-bg:#fff; --gearly-fg:#242228; --g
   border:1px solid var(--gearly-border); border-radius:12px;
   background:var(--gearly-bg); color:var(--gearly-fg); font-size:13px;
 }
+
+/* Phones: a 48px launcher from the first paint. gearly-tour.css (loaded with
+   the guide) uses the same size through --gearly-mobile-launcher-size; keep
+   both in step so the button does not change size after the visitor scrolls. */
+@media(max-width:600px) {
+  .gearly-root .gearly-launcher { width:48px; height:48px; }
+  .gearly-root .gearly-launcher img.gearly-avatar-image { width:54px; height:54px; margin:-27px 0 0 -27px; }
+}
