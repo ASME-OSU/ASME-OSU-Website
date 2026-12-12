@@ -118,8 +118,9 @@ body:has(> .gearly-tour-offer) .gearly-launcher-greeting { display:none; }
   .gearly-root { right:max(var(--gearly-mobile-edge),env(safe-area-inset-right,0px)); bottom:max(var(--gearly-mobile-edge),env(safe-area-inset-bottom,0px)); }
   .gearly-root .gearly-launcher { width:var(--gearly-mobile-launcher-size); height:var(--gearly-mobile-launcher-size); }
   .gearly-tour-offer {
-    display:block; width:200px; max-width:calc(100vw - 32px - env(safe-area-inset-right,0px));
-    height:auto; min-height:0; padding:16px 15px; border-radius:23px;
+    /* Shrink to the title, close button and Start pill: no empty strip. */
+    display:block; width:max-content; max-width:calc(100vw - 32px - env(safe-area-inset-right,0px));
+    height:auto; min-height:0; padding:12px 14px 9px; border-radius:20px;
     right:max(var(--gearly-mobile-edge),env(safe-area-inset-right,0px));
     bottom:calc(max(var(--gearly-mobile-edge),env(safe-area-inset-bottom,0px)) + var(--gearly-mobile-launcher-size) + var(--gearly-mobile-offer-gap));
     border-color:var(--offer-border); box-shadow:0 6px 20px rgba(20,25,45,.12);
@@ -134,8 +135,8 @@ body:has(> .gearly-tour-offer) .gearly-launcher-greeting { display:none; }
   .gearly-tour-offer-circle:nth-child(2) { width:86px; height:86px; right:-28px; bottom:-54px; top:auto; background:var(--offer-blush); }
   .gearly-tour-offer-circle:nth-child(3) { width:66px; height:66px; right:12px; bottom:-46px; left:auto; top:auto; background:var(--offer-circle); }
   .gearly-tour-offer-circle:nth-child(4) { display:none; }
-  .gearly-tour-offer h2 { margin:0 22px 5px 0; font-size:16px!important; line-height:1.25!important; }
-  .gearly-tour-offer-actions { margin-top:8px; gap:0; }
+  .gearly-tour-offer h2 { margin:0 26px 0 0; font-size:16px!important; line-height:1.25!important; white-space:nowrap; }
+  .gearly-tour-offer-actions { margin-top:2px; margin-left:-1px; gap:0; }
   .gearly-tour-offer .gearly-tour-offer-start { position:relative; min-height:44px; padding:0 14px; background:transparent; font-size:13px; box-shadow:none; }
   .gearly-tour-offer .gearly-tour-offer-start::before { content:''; position:absolute; inset:5px 0; background:#ba0c2f; border-radius:999px; pointer-events:none; transition:background .18s; }
   .gearly-tour-offer .gearly-tour-offer-start:is(:hover,:focus-visible) { background:transparent; box-shadow:none; transform:none; color:#fff; }
