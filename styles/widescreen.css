@@ -175,7 +175,8 @@
 /* Ultrawide margins (34" monitors and wider). Past 2300px the 2100px frame
    leaves 600px+ of plain page color on each side. Shade the outer part of
    those margins softly toward the screen edges and add a faint dot grid
-   (engineering paper) that fades out before the content. Content, cards and
+   (engineering paper) that thins out gradually and is gone 10% of the
+   margin (about 65px at 3440px) before the content. Content, cards and
    shadows are never covered.
    - Both layers are position: fixed with z-index auto, so they paint above
      #page's background and below every positioned element after them
@@ -236,8 +237,8 @@
   }
   #page::before {
     background: radial-gradient(circle, var(--asme-gutter-dot) 1.2px, transparent 1.8px) center top / 28px 28px;
-    -webkit-mask-image: linear-gradient(in oklab to right, #000, rgb(0 0 0 / 55%) calc(var(--asme-gutter-w) * .25), rgb(0 0 0 / 20%) calc(var(--asme-gutter-w) * .5), transparent calc(var(--asme-gutter-w) * .75), transparent calc(100% - var(--asme-gutter-w) * .75), rgb(0 0 0 / 20%) calc(100% - var(--asme-gutter-w) * .5), rgb(0 0 0 / 55%) calc(100% - var(--asme-gutter-w) * .25), #000);
-            mask-image: linear-gradient(in oklab to right, #000, rgb(0 0 0 / 55%) calc(var(--asme-gutter-w) * .25), rgb(0 0 0 / 20%) calc(var(--asme-gutter-w) * .5), transparent calc(var(--asme-gutter-w) * .75), transparent calc(100% - var(--asme-gutter-w) * .75), rgb(0 0 0 / 20%) calc(100% - var(--asme-gutter-w) * .5), rgb(0 0 0 / 55%) calc(100% - var(--asme-gutter-w) * .25), #000);
+    -webkit-mask-image: linear-gradient(in oklab to right, #000, rgb(0 0 0 / 75%) calc(var(--asme-gutter-w) * .25), rgb(0 0 0 / 42%) calc(var(--asme-gutter-w) * .5), rgb(0 0 0 / 10%) calc(var(--asme-gutter-w) * .75), transparent calc(var(--asme-gutter-w) * .9), transparent calc(100% - var(--asme-gutter-w) * .9), rgb(0 0 0 / 10%) calc(100% - var(--asme-gutter-w) * .75), rgb(0 0 0 / 42%) calc(100% - var(--asme-gutter-w) * .5), rgb(0 0 0 / 75%) calc(100% - var(--asme-gutter-w) * .25), #000);
+            mask-image: linear-gradient(in oklab to right, #000, rgb(0 0 0 / 75%) calc(var(--asme-gutter-w) * .25), rgb(0 0 0 / 42%) calc(var(--asme-gutter-w) * .5), rgb(0 0 0 / 10%) calc(var(--asme-gutter-w) * .75), transparent calc(var(--asme-gutter-w) * .9), transparent calc(100% - var(--asme-gutter-w) * .9), rgb(0 0 0 / 10%) calc(100% - var(--asme-gutter-w) * .75), rgb(0 0 0 / 42%) calc(100% - var(--asme-gutter-w) * .5), rgb(0 0 0 / 75%) calc(100% - var(--asme-gutter-w) * .25), #000);
   }
 }
 @media screen and (min-width: 2300px) and (prefers-color-scheme: light) {
