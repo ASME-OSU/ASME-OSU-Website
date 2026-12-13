@@ -2244,6 +2244,25 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
     margin-top: 20px;
   }
 
+  /* The card is a column here, so the countdown row's flex-basis: 100%
+     (written for row layouts) meant 100% of the card's height: the row
+     wrapped into a second column past the right edge and was clipped,
+     taking the countdown and the event button with it. Keep one column and
+     give the row the card's width under the event details. */
+  html body #page#page .entry-content .asme-home .ah-featured-event {
+    flex-wrap: nowrap;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-side {
+    flex: 0 0 auto;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-side .ah-featured-button {
+    margin-top: 0;
+  }
+
   html body #page .entry-content .asme-home .acp-event-card {
     grid-template-columns: 68px minmax(0, 1fr) !important;
     gap: 18px !important;

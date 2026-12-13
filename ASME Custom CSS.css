@@ -9954,6 +9954,76 @@ html body #asme-site-header .asme-hd-join:is(:hover, :focus-visible, :visited) {
   }
 }
 
+
+/* Ultrawide margins (34" monitors and wider). Past 2300px the 2100px frame
+   leaves 600px+ of plain page color on each side. Shade those margins softly
+   toward the screen edges and add a faint dot grid (engineering paper) that
+   fades out before the content. Content, cards and shadows are never covered.
+   - Both layers are position: fixed with z-index auto, so they paint above
+     #page's background (which differs on some pages) and below every
+     positioned element after them (header, Gearly, lightbox, menus).
+     body::after is taken by the header's mobile menu overlay.
+   - The fine noise (dither) hides the 8-bit steps a dark gradient shows over
+     a 600px span; the smootherstep stops leave no visible start line.
+   - Browsers without gradient color spaces drop the whole background, so
+     they show the plain margin as before. */
+@media screen and (min-width: 2300px) {
+  html {
+    --asme-gutter-w: calc(50% - var(--asme-w-content) / 2);
+    --asme-gutter-shade: 0 0 0;
+    --asme-gutter-shade-a: .52;
+    --asme-gutter-dot: rgb(147 197 253 / 30%);
+    --asme-gutter-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .14 0 0 0 -.058'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body::before,
+  #page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+  body::before {
+    background: var(--asme-gutter-dither), linear-gradient(in oklab to right,
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 1.000)) calc(var(--asme-gutter-w) * 0),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.991)) calc(var(--asme-gutter-w) * 0.1),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.942)) calc(var(--asme-gutter-w) * 0.2),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.837)) calc(var(--asme-gutter-w) * 0.3),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.683)) calc(var(--asme-gutter-w) * 0.4),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.500)) calc(var(--asme-gutter-w) * 0.5),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.317)) calc(var(--asme-gutter-w) * 0.6),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.163)) calc(var(--asme-gutter-w) * 0.7),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.058)) calc(var(--asme-gutter-w) * 0.8),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.009)) calc(var(--asme-gutter-w) * 0.9),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.000)) calc(var(--asme-gutter-w) * 1),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.000)) calc(100% - var(--asme-gutter-w) * 1),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.009)) calc(100% - var(--asme-gutter-w) * 0.9),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.058)) calc(100% - var(--asme-gutter-w) * 0.8),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.163)) calc(100% - var(--asme-gutter-w) * 0.7),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.317)) calc(100% - var(--asme-gutter-w) * 0.6),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.500)) calc(100% - var(--asme-gutter-w) * 0.5),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.683)) calc(100% - var(--asme-gutter-w) * 0.4),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.837)) calc(100% - var(--asme-gutter-w) * 0.3),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.942)) calc(100% - var(--asme-gutter-w) * 0.2),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.991)) calc(100% - var(--asme-gutter-w) * 0.1),
+      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 1.000)) calc(100% - var(--asme-gutter-w) * 0));
+    -webkit-mask-image: linear-gradient(to right, #000 calc(var(--asme-gutter-w) - 140px), transparent calc(var(--asme-gutter-w) - 10px), transparent calc(100% - var(--asme-gutter-w) + 10px), #000 calc(100% - var(--asme-gutter-w) + 140px));
+            mask-image: linear-gradient(to right, #000 calc(var(--asme-gutter-w) - 140px), transparent calc(var(--asme-gutter-w) - 10px), transparent calc(100% - var(--asme-gutter-w) + 10px), #000 calc(100% - var(--asme-gutter-w) + 140px));
+  }
+  #page::before {
+    background: radial-gradient(circle, var(--asme-gutter-dot) 1.2px, transparent 1.8px) center top / 28px 28px;
+    -webkit-mask-image: linear-gradient(in oklab to right, #000, transparent var(--asme-gutter-w), transparent calc(100% - var(--asme-gutter-w)), #000);
+            mask-image: linear-gradient(in oklab to right, #000, transparent var(--asme-gutter-w), transparent calc(100% - var(--asme-gutter-w)), #000);
+  }
+}
+@media screen and (min-width: 2300px) and (prefers-color-scheme: light) {
+  html {
+    --asme-gutter-shade: 15 52 96;
+    --asme-gutter-shade-a: .07;
+    --asme-gutter-dot: rgb(15 52 96 / 18%);
+    --asme-gutter-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0 0 0 -.058'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
 /* Homepage refinement. The extra root class also outranks legacy critical CSS
    embedded in WordPress, without changing another page or either carousel. */
 
@@ -20263,6 +20333,25 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
 
   html body #page#page .entry-content .asme-home .ah-featured-button {
     margin-top: 20px;
+  }
+
+  /* The card is a column here, so the countdown row's flex-basis: 100%
+     (written for row layouts) meant 100% of the card's height: the row
+     wrapped into a second column past the right edge and was clipped,
+     taking the countdown and the event button with it. Keep one column and
+     give the row the card's width under the event details. */
+  html body #page#page .entry-content .asme-home .ah-featured-event {
+    flex-wrap: nowrap;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-side {
+    flex: 0 0 auto;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  html body #page#page .entry-content .asme-home .ah-featured-side .ah-featured-button {
+    margin-top: 0;
   }
 
   html body #page .entry-content .asme-home .acp-event-card {
