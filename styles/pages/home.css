@@ -1734,7 +1734,9 @@ html body #page .entry-content .asme-home .ah-featured-button {
     --event-badge:  rgb(16 30 51 / 56%);
     --event-accent:  #f02d50;
     --event-runner:  #ffe1e6;
-    box-shadow: 0 12px 36px rgb(2 8 23/22%);
+    /* No drop shadow in dark mode: no other dark card has one, and next to
+       the flat hero it lifted the card off the page. */
+    box-shadow: none;
   }
 
   .asme-home .ah-ribbon-corner-start {
