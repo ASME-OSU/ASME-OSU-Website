@@ -15868,6 +15868,10 @@ body #page .asme-sponsors-page .partners-belts br {
 body #page .asme-sponsors-page ul.partners-belt__track {
   display: flex;
   flex: 0 0 auto;
+  /* Size each strip from its plates' fixed widths. Safari on iPad could
+     measure a strip before its logos loaded, make it too narrow, and start
+     the copy strip on top of the last plates. */
+  width: max-content;
   gap: var(--plate-gap);
   /* On screens wider than one set of plates, stretch the set to the belt
      width and share the spare room evenly, so the loop never shows a gap
@@ -15881,6 +15885,8 @@ body #page .asme-sponsors-page ul.partners-belt__track {
 
 body #page .asme-sponsors-page li.partner-plate {
   flex: 0 0 var(--plate-w);
+  width: var(--plate-w);
+  min-width: var(--plate-w);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16089,6 +16095,12 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   .asme-sponsors-page .partners-belt,
   body #page .asme-sponsors-page ul.partners-belt__track {
     display: contents;
+  }
+
+  /* In the still grid the plates fill their cells instead of a fixed width. */
+  body #page .asme-sponsors-page li.partner-plate {
+    width: auto;
+    min-width: 0;
   }
 }
 
