@@ -108,6 +108,20 @@
     if (window.scrollY >= 300) loadGuide();
   }
 
+  // Gearly waves hello on hover or keyboard focus, but the wave lives in the
+  // full guide. Load it then too, so a visitor who points at him before
+  // scrolling still gets the wave; the guide reads gearlyHovered on takeover.
+  launcher.addEventListener('pointerenter', function (event) {
+    if (event.pointerType === 'touch') return;
+    host.dataset.gearlyHovered = 'true';
+    loadGuide();
+  });
+  launcher.addEventListener('pointerleave', function () {
+    host.dataset.gearlyHovered = 'false';
+  });
+  launcher.addEventListener('focus', function () {
+    if (launcher.matches(':focus-visible')) loadGuide();
+  });
   launcher.addEventListener('click', function () {
     openRequested = true;
     status.textContent = 'Opening Gearly…';
