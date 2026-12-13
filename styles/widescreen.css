@@ -173,27 +173,32 @@
 
 
 /* Ultrawide margins (34" monitors and wider). Past 2300px the 2100px frame
-   leaves 600px+ of plain page color on each side. Shade those margins softly
-   toward the screen edges and add a faint dot grid (engineering paper) that
-   fades out before the content. Content, cards and shadows are never covered.
+   leaves 600px+ of plain page color on each side. Shade the outer part of
+   those margins softly toward the screen edges and add a faint dot grid
+   (engineering paper) that fades out before the content. Content, cards and
+   shadows are never covered.
    - Both layers are position: fixed with z-index auto, so they paint above
-     #page's background (which differs on some pages) and below every
-     positioned element after them (header, Gearly, lightbox, menus).
-     body::after is taken by the header's mobile menu overlay.
-   - The shading eases in: it stays near the page color for most of the
-     margin and darkens only toward the screen edge, so the margin never reads
-     as a separate panel. The dots fade out by three quarters of the way in.
-   - A very faint noise (dither, one or two color levels) hides the 8-bit
-     steps a dark gradient shows over a 600px span without reading as grain.
-   - Browsers without gradient color spaces drop the whole background, so
-     they show the plain margin as before. */
+     #page's background and below every positioned element after them
+     (header, Gearly, lightbox, menus). body::after is taken by the header's
+     mobile menu overlay.
+   - The shading covers the outer 65% of each margin and eases in, so the
+     inner margin stays the page color and the shade never reads as a panel.
+   - It is painted with solid colors (the edge color mixed into the page
+     color), not translucent black: the browser smooths a solid gradient's
+     color between 8-bit levels, but only the opacity of a translucent one,
+     which over dark blue left visible steps. Past the shade the layer is
+     the page color itself (--asme-gutter-base; Member Points and Member Resources differ in light mode), and
+     the mask fades it out just before the frame, so it never covers content.
+     A mask fade inside the shade would bring the steps back.
+   - Browsers without color-mix() or gradient color spaces drop the whole
+     background, so they show the plain margin as before. */
 @media screen and (min-width: 2300px) {
   html {
     --asme-gutter-w: calc(50% - var(--asme-w-content) / 2);
-    --asme-gutter-shade: 0 0 0;
-    --asme-gutter-shade-a: .45;
+    --asme-gutter-fade: calc(var(--asme-gutter-w) * .65);
+    --asme-gutter-edge: rgb(5 10 18);
+    --asme-gutter-base: #07111f;
     --asme-gutter-dot: rgb(147 197 253 / 30%);
-    --asme-gutter-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .05 0 0 0 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   body::before,
   #page::before {
@@ -203,29 +208,29 @@
     pointer-events: none;
   }
   body::before {
-    background: var(--asme-gutter-dither), linear-gradient(in oklab to right,
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 1.000)) calc(var(--asme-gutter-w) * 0),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.777)) calc(var(--asme-gutter-w) * 0.1),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.585)) calc(var(--asme-gutter-w) * 0.2),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.425)) calc(var(--asme-gutter-w) * 0.3),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.293)) calc(var(--asme-gutter-w) * 0.4),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.189)) calc(var(--asme-gutter-w) * 0.5),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.111)) calc(var(--asme-gutter-w) * 0.6),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.056)) calc(var(--asme-gutter-w) * 0.7),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.021)) calc(var(--asme-gutter-w) * 0.8),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.004)) calc(var(--asme-gutter-w) * 0.9),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.000)) calc(var(--asme-gutter-w) * 1),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.000)) calc(100% - var(--asme-gutter-w) * 1),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.004)) calc(100% - var(--asme-gutter-w) * 0.9),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.021)) calc(100% - var(--asme-gutter-w) * 0.8),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.056)) calc(100% - var(--asme-gutter-w) * 0.7),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.111)) calc(100% - var(--asme-gutter-w) * 0.6),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.189)) calc(100% - var(--asme-gutter-w) * 0.5),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.293)) calc(100% - var(--asme-gutter-w) * 0.4),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.425)) calc(100% - var(--asme-gutter-w) * 0.3),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.585)) calc(100% - var(--asme-gutter-w) * 0.2),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 0.777)) calc(100% - var(--asme-gutter-w) * 0.1),
-      rgb(var(--asme-gutter-shade) / calc(var(--asme-gutter-shade-a) * 1.000)) calc(100% - var(--asme-gutter-w) * 0));
+    background: linear-gradient(in oklab to right,
+      color-mix(in oklab, var(--asme-gutter-edge) 100.0%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0),
+      color-mix(in oklab, var(--asme-gutter-edge) 77.7%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.1),
+      color-mix(in oklab, var(--asme-gutter-edge) 58.5%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.2),
+      color-mix(in oklab, var(--asme-gutter-edge) 42.5%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.3),
+      color-mix(in oklab, var(--asme-gutter-edge) 29.3%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.4),
+      color-mix(in oklab, var(--asme-gutter-edge) 18.9%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.5),
+      color-mix(in oklab, var(--asme-gutter-edge) 11.1%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.6),
+      color-mix(in oklab, var(--asme-gutter-edge) 5.6%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.7),
+      color-mix(in oklab, var(--asme-gutter-edge) 2.1%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.8),
+      color-mix(in oklab, var(--asme-gutter-edge) 0.4%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 0.9),
+      color-mix(in oklab, var(--asme-gutter-edge) 0.0%, var(--asme-gutter-base)) calc(var(--asme-gutter-fade) * 1),
+      color-mix(in oklab, var(--asme-gutter-edge) 0.0%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 1),
+      color-mix(in oklab, var(--asme-gutter-edge) 0.4%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.9),
+      color-mix(in oklab, var(--asme-gutter-edge) 2.1%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.8),
+      color-mix(in oklab, var(--asme-gutter-edge) 5.6%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.7),
+      color-mix(in oklab, var(--asme-gutter-edge) 11.1%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.6),
+      color-mix(in oklab, var(--asme-gutter-edge) 18.9%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.5),
+      color-mix(in oklab, var(--asme-gutter-edge) 29.3%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.4),
+      color-mix(in oklab, var(--asme-gutter-edge) 42.5%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.3),
+      color-mix(in oklab, var(--asme-gutter-edge) 58.5%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.2),
+      color-mix(in oklab, var(--asme-gutter-edge) 77.7%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0.1),
+      color-mix(in oklab, var(--asme-gutter-edge) 100.0%, var(--asme-gutter-base)) calc(100% - var(--asme-gutter-fade) * 0));
     -webkit-mask-image: linear-gradient(to right, #000 calc(var(--asme-gutter-w) - 140px), transparent calc(var(--asme-gutter-w) - 10px), transparent calc(100% - var(--asme-gutter-w) + 10px), #000 calc(100% - var(--asme-gutter-w) + 140px));
             mask-image: linear-gradient(to right, #000 calc(var(--asme-gutter-w) - 140px), transparent calc(var(--asme-gutter-w) - 10px), transparent calc(100% - var(--asme-gutter-w) + 10px), #000 calc(100% - var(--asme-gutter-w) + 140px));
   }
@@ -237,9 +242,10 @@
 }
 @media screen and (min-width: 2300px) and (prefers-color-scheme: light) {
   html {
-    --asme-gutter-shade: 15 52 96;
-    --asme-gutter-shade-a: .07;
+    --asme-gutter-edge: rgb(225 229 235);
+    --asme-gutter-base: #f4f5f7;
     --asme-gutter-dot: rgb(15 52 96 / 18%);
-    --asme-gutter-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0 0 0 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  html:has(.asme-points-page-v2) { --asme-gutter-base: #fff; }
+  html:has(.asme-member-resources-page) { --asme-gutter-base: #f5f7fa; }
 }
