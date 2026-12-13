@@ -85,7 +85,7 @@ for(const named of [false,true])test((named?'With name':'Without name')+' — Ca
    resume(){this.state='running'} suspend(){this.state='suspended'}
    createDynamicsCompressor(){return{threshold:param(),knee:param(),ratio:param(),attack:param(),release:param(),connect(){}}}
    createGain(){return{gain:param(),connect(){}}}
-   createBuffer(){return{getChannelData:()=>[]}}
+   createBuffer(channels,length){return{length,getChannelData:()=>[]}}
    createBiquadFilter(){return{frequency:param(),Q:param(),connect(){}}}
    createBufferSource(){const o={connect(){},disconnect(){},start(time){o.startTime=time},stop(time){if(time===undefined)o.cancelled=true}};calls.push(o);return o}
    createOscillator(){const o={frequency:{setValueAtTime(value){o.pitch=value},exponentialRampToValueAtTime(){}},connect(){},disconnect(){},start(time){o.startTime=time},stop(time){if(time===undefined)o.cancelled=true;else o.endTime=time}};oscillators.push(o);return o}
@@ -106,12 +106,16 @@ for(const named of [false,true])test((named?'With name':'Without name')+' — Ca
    const ms=Math.round(lead[onsets.indexOf(n)].startTime*1000);
    assert.ok(t.timers.some(x=>x.delay===ms),'Formation on beat '+n);
  }
- assert.deepEqual(calls.map(o=>Math.round(o.startTime*1000)),[4,4,5,5,6,6,7,7].map(n=>(n-offset)*690));
+ // The tap first plays a one-sample silent buffer, which is what lets iPad and iPhone make sound.
+ const unlock=calls.filter(o=>o.buffer?.length===1);
+ assert.equal(unlock.length,1,'Sound button unlocks audio inside the tap');assert.equal(unlock[0].startTime,0);
+ const noises=()=>calls.filter(o=>o.buffer?.length!==1);
+ assert.deepEqual(noises().map(o=>Math.round(o.startTime*1000)),[4,4,5,5,6,6,7,7].map(n=>(n-offset)*690));
  const ship=lead[onsets.indexOf(11)].startTime;
  assert.ok(Math.abs(ship-(script+2.07))<1e-9&&t.timers.some(x=>x.delay===Math.round(ship*1000)));
  assert.ok(oscillators.some(o=>o.pitch<150),'Independent bass/chord support is present');
  assert.ok(t.timers.some(x=>x.delay===(14-offset)*690-340),'Card arrives on the held O');
- button.click();assert.ok([...oscillators,...calls].every(o=>o.cancelled));
+ button.click();assert.ok([...oscillators,...noises()].every(o=>o.cancelled));
  clock=3100;const before=oscillators.length;button.click();const resumed=oscillators.slice(before);assert.ok(resumed.length<before);assert.ok(resumed.every(o=>o.startTime>=0)&&Math.min(...resumed.map(o=>o.startTime))<.6,'Unmuting joins the current musical position');
  const current=lead.find(o=>o.startTime<=3.1&&o.endTime>3.1);
  assert.equal(midi(resumed[0]),midi(current));assert.ok(Math.abs(resumed[0].endTime-current.endTime+3.1)<1e-9);
