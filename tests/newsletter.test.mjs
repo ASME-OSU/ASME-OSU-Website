@@ -138,3 +138,25 @@ test('confirmation keeps focus on another control when users leave the form whil
     assert.equal(s.w.document.activeElement, movedFocus);
   } finally { s.dom.window.close(); }
 });
+test('analytics records sign_up only for a confirmed signup, and GroupMe clicks', async () => {
+  let accept = false;
+  const s = setup(async () => ({ ok: true, json: async () => ({ success: accept }) }));
+  const events = [];
+  s.w.gaplusu = (...args) => events.push(args);
+  s.submit(); await tick();
+  assert.deepEqual(events, [], 'a rejected signup sends no event');
+  accept = true;
+  s.submit(); await tick();
+  assert.deepEqual(JSON.parse(JSON.stringify(events)), [['event', 'sign_up', { method: 'newsletter' }]]);
+  s.w.document.querySelector('#joinGroupMeButton').addEventListener('click', e => e.preventDefault());
+  s.w.document.querySelector('#joinGroupMeButton').click();
+  assert.deepEqual(JSON.parse(JSON.stringify(events[1])), ['event', 'join_groupme', { after_newsletter: true }]);
+  s.dom.window.close();
+});
+test('signup still completes when analytics is missing or throws', async () => {
+  const s = setup(async () => ({ ok: true, json: async () => ({ success: true }) }));
+  s.w.gaplusu = () => { throw new Error('blocked'); };
+  s.submit(); await tick();
+  assert.match(s.status.className, /--success/);
+  s.dom.window.close();
+});

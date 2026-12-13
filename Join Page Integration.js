@@ -1,6 +1,14 @@
 (function () {
   'use strict';
 
+  // Google Analytics is installed by the CampusPress Beehive plugin, which
+  // names its gtag function gaplusu. Skip quietly when it is absent or blocked.
+  function trackEvent(name, params) {
+    try {
+      if (typeof window.gaplusu === 'function') window.gaplusu('event', name, params || {});
+    } catch (error) { /* analytics must never break the form */ }
+  }
+
   function initNewsletterForm() {
     var form = document.getElementById('asmeNewsletterForm');
     var status = document.getElementById('asmeNewsletterStatus');
@@ -53,6 +61,7 @@
         var result = await response.json();
         if (response.ok && result && result.success === true) {
           complete = true;
+          trackEvent('sign_up', { method: 'newsletter' });
           finishSignup();
         } else if (result && result.success === false) {
           var errors = result.errors && typeof result.errors === 'object' ? result.errors : {};
@@ -116,6 +125,7 @@
     if (groupMeButton) {
       groupMeButton.addEventListener('click', function () {
         if (groupMeStep) groupMeStep.classList.add('is-visited');
+        trackEvent('join_groupme', { after_newsletter: complete });
       });
     }
   }

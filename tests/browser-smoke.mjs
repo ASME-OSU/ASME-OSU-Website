@@ -76,7 +76,10 @@ async function visit(t, path, {
   const pageUrl = pageOrigin + '/asme/' + path;
   const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme, reducedMotion });
   t.after(() => page.close());
-  if (!live) {
+  if (live) {
+    // Keep test runs against the live site out of Google Analytics.
+    await page.context().route(/googletagmanager\.com|google-analytics\.com|doubleclick\.net/, route => route.abort());
+  } else {
     // Context routing also intercepts the initial navigation of a new tab.
     await page.context().route('**/*', async route => {
       const url = new URL(route.request().url());
