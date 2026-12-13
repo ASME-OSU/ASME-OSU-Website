@@ -440,3 +440,12 @@ html body #asme-celebration-experience .final-actions .final-secondary .download
 @keyframes asme-lights-up{from{opacity:.18}to{opacity:1}}
 #asme-celebration-experience.lights-up #asme-celebration-sky{animation:asme-lights-up .62s cubic-bezier(.3,0,.2,1) both}
 @media(prefers-reduced-motion:reduce){#asme-celebration-experience.lights-up #asme-celebration-sky{animation:none}}
+
+/* Card watermark gear: drawn, not the gear character, which iPads show as a grey emoji. */
+#asme-celebration-experience .cardgear svg{display:block;width:1em;height:1em;fill:currentColor}
+
+/* Centre the welcome panel on the screen (iPad, laptop). When it is taller than the screen,
+   the auto margins drop to zero, so it starts below the top controls and scrolls. */
+html body #asme-celebration-experience .final.show{display:flex;flex-direction:column}
+html body #asme-celebration-experience .final .finalinner{margin:auto;flex-shrink:0}
+@media(min-width:521px) and (min-height:600px){html body #asme-celebration-experience .final{padding-top:76px;padding-bottom:max(76px,env(safe-area-inset-bottom))}}
