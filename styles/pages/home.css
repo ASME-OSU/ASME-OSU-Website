@@ -2259,6 +2259,8 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
     flex: 0 0 auto;
     align-self: stretch;
     width: 100%;
+    /* Sit at the bottom of the card, with the event details at the top. */
+    margin-top: auto;
   }
 
   html body #page#page .entry-content .asme-home .ah-featured-side .ah-featured-button {
