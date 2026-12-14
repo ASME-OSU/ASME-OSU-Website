@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-12T04:19:43.841Z",
-  "checkedAt": "2026-12-14T01:07:09.965Z",
+  "generatedAt": "2026-12-14T15:49:56.207Z",
+  "checkedAt": "2026-12-14T15:49:56.204Z",
   "windowStart": "2026-08-01T04:00:00.000Z",
-  "windowEnd": "2026-12-14T01:07:09.943Z",
+  "windowEnd": "2026-12-14T15:49:56.177Z",
   "calendarId": "c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba@group.calendar.google.com",
   "calendarName": "ASME Public",
   "timeZone": "America/New_York",
@@ -427,6 +427,16 @@
       "location": "",
       "url": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
       "updated": "2026-07-09T23:07:03.000Z"
+    },
+    {
+      "id": "15q2fhdjkltnmh94tu26h6i4te@google.com::2026-12-14T12:00:00.000Z",
+      "title": "Final exams for semester and second-session classes",
+      "start": "2026-12-14T12:00:00.000Z",
+      "end": "2026-12-18T12:00:00.000Z",
+      "allDay": true,
+      "location": "",
+      "url": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
+      "updated": "2026-07-09T23:07:33.000Z"
     }
   ]
 }
