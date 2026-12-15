@@ -339,13 +339,93 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     while(Date.now()-began<duration){if(generation!==conversationGeneration)return false;p.textContent=text.slice(0,Math.ceil(text.length*(Date.now()-began)/duration));await delay(30);}
     if(generation!==conversationGeneration)return false;complete();return true;
   }
-  function welcome(){
-    var greeting=message('Hi! I’m Gearly 👋 I can help you find events, join ASME, explore career resources, or take a tour.','bot');greeting.classList.add('gearly-welcome');
-    var shortcuts=el('div','gearly-shortcuts');(topicShortcuts().length?topicShortcuts():array(data.pages).slice(0,4).map(function(page){return {label:page.title,query:page.title};})).forEach(function(shortcut){var control=button(shortcut.label,function(){if(shortcut.tour)startTour();else ask(shortcut.query);});control.className='gearly-shortcut';var shortcutSprite=el('img','gearly-shortcut-sprite');var file=shortcut.tour?'gearly-peeking-thumbs-up.webp':shortcut.query==='Events'?'gearly-calendar-presenting.webp':shortcut.query==='join'?'gearly-double-thumbs-up.webp':'gearly-executive-briefcase.webp';shortcutSprite.src=new URL('sprites/'+file,base).href;shortcutSprite.alt='';shortcutSprite.width=40;shortcutSprite.height=40;var shortcutLabel=el('span','',shortcut.label);control.replaceChildren(shortcutSprite,shortcutLabel);control.setAttribute('aria-label',shortcut.label);reactPose(control,shortcutSprite,shortcut.tour?'gearly-peeking-banner.webp':shortcut.query==='join'?'gearly-celebrating-jump.webp':shortcut.query==='Events'?'gearly-calendar-presenting.webp':'gearly-laptop-presenting.webp');shortcuts.append(control);});list.append(shortcuts);
+  var goals = ['Build skills','Find internships','Meet people','Lead a team'];
+  function goalGrid(){
+    var grid=el('div','gear-goals');
+    goals.forEach(function(label,i){
+      var control=button(label,function(){ask(label);});
+      control.className='gear-goal';
+      control.prepend(el('span','gear-symbol gear-symbol-'+i));
+      grid.append(control);
+    });
+    return grid;
   }
-  function browseTopics(){list.querySelectorAll('.gearly-shortcuts').forEach(function(node){node.remove();});list.querySelectorAll('.gearly-welcome').forEach(function(node){node.classList.remove('gearly-welcome');});setChips(topicShortcuts().map(function(topic){return {label:topic.label,query:topic.query || 'tour'};}).concat(data.pages.filter(function(page){return !topicShortcuts().some(function(t){return t.pageId===page.id;});}).map(function(page){return {label:page.title,query:page.title};})));var first=chips.querySelector('button');if(first)first.focus();}
+  function refreshGoalSuggestions(){
+    var slot=list.querySelector('.gear-page-help'), page=currentPage();
+    if(!slot || !page)return;
+    slot.replaceChildren();
+    var section=array(page.sections).find(function(s){
+      if(!s.selector)return false;
+      var target=root.document.querySelector(s.selector);
+      if(!target)return false;
+      var box=target.getBoundingClientRect();
+      return box.top<root.innerHeight*.55 && box.bottom>root.innerHeight*.35;
+    });
+    var topic=section && section.title;
+    if(topic)slot.append(button('Explain '+topic,function(){ask(topic);}));
+    var options={home:['Guided tours','Earn points'],points:['Earn points','Point values'],resources:['Career tools','Earn points'],sponsorship:['Sponsor tour'],sponsors:['Sponsor tour'],join:['New member tour','GroupMe link']};
+    (options[page.id] || array(page.suggestions)).slice(0,2).forEach(function(label){
+      if(label!==topic)slot.append(button(label,function(){ask(label);}));
+    });
+  }
+  function goalAnswer(q){
+    var packet='https://asme-osu.github.io/ASME-Career-Packet/';
+    function tool(title,id){return {title:title,url:packet+'#'+id};}
+    function page(id){return data.pages.find(function(p){return p.id===id;});}
+    function answer(text,cards,options){return {text:text,cards:cards.filter(Boolean),options:options || ['Career tools','Guided tours','Earn points']};}
+    if(q==='build skills')return answer('Pick a project you can explain. Ask an officer how to contribute, then document your design choices and tests.',[page('about'),page('leadership'),tool('Build a project portfolio','portfolio')],['Competitions and projects','Member tour']);
+    if(q==='find internships')return answer('Start with one project or class assignment. Write a bullet, practice your introduction and track the roles you apply for.',[tool('Build a résumé bullet','bullets'),tool('Practice a pitch','pitch-builder'),tool('Application tracker','fair-tracker')],['Career tools','Handshake','Resume book']);
+    if(q==='meet people')return answer('Join the chapter conversation through GroupMe. Introduce yourself with your major and one thing you want to learn.',[page('join'),page('gallery')],['GroupMe link','New member tour','Earn points']);
+    if(q==='lead a team')return answer('Explore officer roles, then ask the officer closest to your interests what you can help organize.',[page('leadership'),{title:'Email the chapter',url:'mailto:asme@osu.edu'}],['Who are the officers?','Member tour']);
+    if(/^(earn points|member engagement|how (do|can) i (earn|get) (more |member )?points)$/.test(q))return answer('Check the point values for ways to participate. Ask the organizer how to check in, then verify your total on the leaderboard. If credit is missing, contact the chapter with the activity and date.',[page('points')],['Point values','Leaderboard rankings','Member tour','Email the chapter']);
+    if(/^(guided tours|goal tours|choose a tour)$/.test(q))return answer('Choose a tour. New members can explore joining and community, members can find resources and points, and sponsors can review partnership options.',[],['New member tour','Member tour','Sponsor tour','Take a tour']);
+    if(/^(career tools|career packet tools|open career packet)$/.test(q))return answer('Choose a tool in the Career Packet. Gearly can also walk you through practice there.',[tool('Résumé bullet builder','bullets'),tool('STAR story builder','star-story-builder'),tool('Pitch builder','pitch-builder'),tool('30-minute fair plan','fair-quick-plan'),tool('Application tracker','fair-tracker')]);
+    if(/\b(submit|upload|book|send|share)\b/.test(q))return;
+    var destinations=[
+      [/\b(resume bullets?|bullet builder|resume help)\b/,'Build a résumé bullet','bullets'],
+      [/\b(star (story|builder|method|answer)|behavioral interview)\b/,'Build a STAR story','star-story-builder'],
+      [/\b(elevator pitch|pitch builder)\b/,'Practice your introduction','pitch-builder'],
+      [/\bapplication tracker\b/,'Get the application tracker','fair-tracker'],
+      [/\b(career fair prep|prepare for a career fair)\b/,'Plan for a career fair','start'],
+      [/\b(mock interview|interview practice)\b/,'Open interview practice','interviews'],
+      [/\bcompare offers\b/,'Compare offers','offer-compare']
+    ];
+    var match=destinations.find(function(entry){return entry[0].test(q);});
+    if(match)return answer('Open this tool in the Career Packet. Your chat stays here.',[tool(match[1],match[2])]);
+  }
+  function welcome(){
+    var greeting=message('Hi! I’m Gearly. What would you like to get out of ASME?','bot');
+    greeting.classList.add('gearly-welcome');
+    var choices=el('div','gear-start');
+    choices.append(goalGrid());
+    list.append(choices);
+  }
+  function renderTopicShortcuts(){
+    var shortcuts=el('div','gearly-shortcuts');(topicShortcuts().length?topicShortcuts():array(data.pages).slice(0,4).map(function(page){return {label:page.title,query:page.title};})).forEach(function(shortcut){var control=button(shortcut.label,function(){if(shortcut.tour)startTour();else ask(shortcut.query);});control.className='gearly-shortcut gearly-chip';var shortcutSprite=el('img','gearly-shortcut-sprite');var file=shortcut.tour?'gearly-peeking-thumbs-up.webp':shortcut.query==='Events'?'gearly-calendar-presenting.webp':shortcut.query==='join'?'gearly-double-thumbs-up.webp':'gearly-executive-briefcase.webp';shortcutSprite.src=new URL('sprites/'+file,base).href;shortcutSprite.alt='';shortcutSprite.width=40;shortcutSprite.height=40;var shortcutLabel=el('span','',shortcut.label);control.replaceChildren(shortcutSprite,shortcutLabel);control.setAttribute('aria-label',shortcut.label);reactPose(control,shortcutSprite,shortcut.tour?'gearly-peeking-banner.webp':shortcut.query==='join'?'gearly-celebrating-jump.webp':shortcut.query==='Events'?'gearly-calendar-presenting.webp':'gearly-laptop-presenting.webp');shortcuts.append(control);});list.append(shortcuts);
+  }
+  function browseTopics(){
+    list.querySelectorAll('.gearly-shortcuts,.gear-start').forEach(function(node){node.remove();});
+    var greeting=list.querySelector('.gearly-welcome');
+    if(greeting)greeting.classList.remove('gearly-welcome');
+    setChips([]);
+    renderTopicShortcuts();
+    var options=el('div','gear-start'), help=el('div','gear-page-help');
+    options.append(help);
+    list.append(options);
+    refreshGoalSuggestions();
+    var back=button('My goals',function(){
+      list.querySelectorAll('.gearly-shortcuts,.gear-start').forEach(function(node){node.remove();});
+      var choices=el('div','gear-start');
+      choices.append(goalGrid());
+      list.append(choices);
+      choices.querySelector('button').focus();
+    });
+    help.append(back);
+    var first=list.querySelector('.gearly-shortcut') || back;
+    first.focus();
+  }
   function resetChat(){readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
-  function startTour(){if(root.GearlyTour){close();root.GearlyTour.start();}}
+  function startTour(goal){if(root.GearlyTour){close();root.GearlyTour.start(goal);}}
   function open(){if(!panel)return;var wasHidden=panel.hidden;if(root.GearlyTour && root.GearlyTour.clearSection)root.GearlyTour.clearSection();if(root.GearlyTour && root.GearlyTour.dismissOffer)root.GearlyTour.dismissOffer();panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');syncLauncherMotion();if(wasHidden && !readingEarlier)showLatestReply(false);input.focus({preventScroll:true});}
   function close(){if(!panel)return;panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');syncLauncherMotion();launcher.focus();}
   function placeSprite(action){var page=action.page || '';return /member-points/.test(page)?'gearly-growth-chart.webp':/calendar/.test(page)?'gearly-calendar-presenting.webp':/member-resources|sponsor/.test(page)?'gearly-executive-briefcase.webp':/join/.test(page)?'gearly-double-thumbs-up.webp':'gearly-pointing-right.webp';}
@@ -462,11 +542,23 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     if(/\b(?:earn|earning|point values|how.*get points)\b/.test(n))return {id:'student-point-help',text:'The published point values are listed below. To see your total and attendance, open Member Points and search your name.',cards:[{title:'Find your points',url:url}],liveSource:'points',explainLive:true};
     return null;
   }
-  async function ask(text){if(!data)return;if(!panel.hidden)trackFeedScroll();open();text=String(text || '').trim().slice(0,500);if(!text)return;var requestGeneration=++conversationGeneration,started=Date.now();if(finishTyping)finishTyping();list.querySelectorAll('.gearly-shortcuts').forEach(function(node){node.remove();});list.querySelectorAll('.gearly-welcome').forEach(function(node){node.classList.remove('gearly-welcome');});input.value='';
+  async function ask(text){if(!data)return;if(!panel.hidden)trackFeedScroll();open();text=String(text || '').trim().slice(0,500);if(!text)return;var requestGeneration=++conversationGeneration,started=Date.now();if(finishTyping)finishTyping();list.querySelectorAll('.gearly-shortcuts,.gear-start').forEach(function(node){node.remove();});list.querySelectorAll('.gearly-welcome').forEach(function(node){node.classList.remove('gearly-welcome');});input.value='';
     if(/^(?:cancel|never mind|nevermind|forget it|not now|no thanks|stop)(?: please)?$/.test(normalize(text))){
       privateTurn=false;pendingEventTime=null;message(text,'user');stopActivity();memberCandidates=[];clarifyQuestion=null;lastCards=[];
       state.pendingQuestion=null;delete state.pendingSlot;state.slots={};state.lastIntent=null;state.lastEntity=null;state.lastLiveSource=null;state.lastResult=[];delete state.eventContextId;
       if(await respond('No problem. What would you like help finding instead?',[],requestGeneration,started)){setChips(starterChips());persist();}return;
+    }
+    var qGoal=normalize(text);
+    if(['new member tour','member tour','sponsor tour'].includes(qGoal) && root.GearlyTour){
+      stopActivity(); startTour(qGoal); return;
+    }
+    var goal=goalAnswer(qGoal);
+    if(goal){
+      privateTurn=false;pendingEventTime=null;stopActivity();memberCandidates=[];clarifyQuestion=null;
+      state.pendingQuestion=null;delete state.pendingSlot;state.slots={};state.lastIntent=null;state.lastEntity=null;state.lastLiveSource=null;delete state.eventContextId;
+      lastCards=goal.cards;state.lastResult=historyCards(lastCards);message(text,'user');
+      if(await respond(goal.text,goal.cards,requestGeneration,started)){setChips(goal.options);persist();}
+      return;
     }
     if(normalize(text)==='browse topics'){privateTurn=false;message(text,'user');stopActivity();browseTopics();return;}
     var pageOverview=wantsPageHelp(text)?await pageHelp(text):null;

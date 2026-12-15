@@ -116,3 +116,13 @@ html[data-theme=light] .gearly-root { --gearly-bg:#fff; --gearly-fg:#242228; --g
   .gearly-root .gearly-launcher { width:48px; height:48px; }
   .gearly-root .gearly-launcher img.gearly-avatar-image { width:54px; height:54px; margin:-27px 0 0 -27px; }
 }
+
+
+.gear-goals {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+:is(.cg-root,.gearly-root) .gear-goal {display:flex;align-items:center;gap:6px;min-height:50px;padding:7px;border:1px solid var(--cg-line,var(--gearly-border));border-radius:12px;background:var(--cg-bg,var(--gearly-bg));color:var(--cg-fg,var(--gearly-fg));font-family:inherit;font-weight:600;font-size:12px;line-height:1.35;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+:is(.cg-root,.gearly-root) .gear-goal:is(:hover,:focus-visible) {border-color:#ba0c2f;background:var(--cg-soft,var(--gearly-soft))}
+.gear-symbol {flex:none;width:30px;height:30px;background:url(goals.webp) 0 0 / 200% 200% no-repeat}
+.gear-symbol-1 {background-position:100% 0}
+.gear-symbol-2 {background-position:0 100%}
+.gear-symbol-3 {background-position:100% 100%}
+.gear-page-help {display:flex;flex-wrap:wrap;gap:6px}

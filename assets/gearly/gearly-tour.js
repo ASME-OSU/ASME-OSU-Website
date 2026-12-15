@@ -53,7 +53,7 @@
   function current(url) { if(!url)return true;var a=new URL(url),b=new URL(root.location.href);return a.origin===b.origin && a.pathname===b.pathname && a.searchParams.get('page')===b.searchParams.get('page'); }
   function navigate(index,direction) {
     var url=destination(active.steps[index]);
-    try {root.sessionStorage.setItem(sessionKey(),JSON.stringify({index:index,direction:direction,to:url,expires:Date.now()+1800000}));}
+    try {root.sessionStorage.setItem(sessionKey(),JSON.stringify({goal:tourGoal,index:index,direction:direction,to:url,expires:Date.now()+1800000}));}
     catch(_) {return false;}
     transition(active.steps[index]);
     try {root.location.assign(url);}catch(_){clearPending();show(active.index,1);return false;}
@@ -88,8 +88,23 @@
     if(url && !current(url)){try{root.location.assign(url);}catch(_){}}
   }
   function validSteps() {var t=config.data && config.data.tour;return t && Array.isArray(t.steps) ? t.steps.filter(function(s){return s && typeof s.selector==='string' && typeof s.title==='string' && typeof s.text==='string' && (!s.page || destination(s));}).slice(0,Number(t.maxSteps)||8) : [];}
-  function begin(index,direction) {
-    stopGuide();finish();var steps=validSteps();if(!steps.length)return;var token=++generation,attempts=0;
+  var tourGoal;
+  function routeSteps(goal){
+    var steps=validSteps(), pages=config.data.pages || [];
+    var routes={'new member tour':['join','gallery','leadership'],'member tour':['resources','points','leadership'],'sponsor tour':['sponsorship','leadership']};
+    if(!Object.prototype.hasOwnProperty.call(routes,goal))return steps;
+    return routes[goal].map(function(id){
+      var page=pages.find(function(p){return p.id===id;});
+      if(!page)return;
+      if(id==='sponsorship'){
+        var tiers=page.sections.find(function(s){return s.id==='tiers';});
+        if(tiers)return {page:page.url,selector:tiers.selector,title:tiers.title,text:'Compare partnership levels and find the inquiry form below. Next, meet the chapter leadership.',sprite:'gearly-executive-briefcase.webp'};
+      }
+      return steps.find(function(s){return s.page===page.url;});
+    }).filter(Boolean);
+  }
+  function begin(index,direction,goal) {
+    stopGuide();finish();tourGoal=goal;var steps=routeSteps(goal);if(!steps.length)return;var token=++generation,attempts=0;
     function wait(){if(token!==generation)return;var step=steps[index];if(!step)return;launch(steps,index,direction);}
     wait();
   }
@@ -246,10 +261,10 @@
     root.addEventListener('resize',scheduleUpdate); root.addEventListener('scroll',scheduleUpdate,true); doc.addEventListener('keydown',active.keyboard,true); doc.addEventListener('click',active.blockClick,true); doc.addEventListener('focusin',active.blockFocus,true); show(index || 0,direction || 1);
   }
   root.GearlyTour = {
-    configure:function (options) { config = options || {};resumeSection();try {var saved=JSON.parse(root.sessionStorage.getItem(sessionKey()));if(saved && saved.expires>Date.now() && Number.isInteger(saved.index) && saved.index>=0 && saved.index<validSteps().length && saved.to===destination(validSteps()[saved.index]) && current(saved.to)){clearPending();begin(saved.index,saved.direction===-1?-1:1);}else clearPending();}catch(_){clearPending();} },
+    configure:function (options) { config = options || {};resumeSection();try {var saved=JSON.parse(root.sessionStorage.getItem(sessionKey()));if(saved && saved.expires>Date.now() && Number.isInteger(saved.index) && saved.index>=0 && saved.index<routeSteps(saved.goal).length && saved.to===destination(routeSteps(saved.goal)[saved.index]) && current(saved.to)){clearPending();begin(saved.index,saved.direction===-1?-1:1,saved.goal);}else clearPending();}catch(_){clearPending();} },
     showSection:showSection,
     clearSection:function(){clearSectionPending();stopGuide();},
-    start:function () {clearPending();begin(0,1);},
+    start:function (goal) {clearPending();begin(0,1,typeof goal==='string'?goal:null);},
     offer:function () {
       if (read() || offerNode || active || guide || !config.data || !config.data.tour) return;
       // Do not offer a second invitation beside an already-open conversation.

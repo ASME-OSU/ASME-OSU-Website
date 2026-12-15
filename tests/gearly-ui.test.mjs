@@ -23,9 +23,14 @@ test('fresh welcome shortcuts, context, tour, and topic browsing work without se
  const dom=await start({...raw,pages:[{id:'home',title:'Home',url:'https://org.osu.edu/asme/'}]});const w=dom.window;
  assert.match(w.document.querySelector('.gearly-context').textContent,/Helping with: Home/);
  assert.match(w.document.querySelector('.gearly-welcome').textContent,/Hi! I’m Gearly/);assert.equal(w.document.querySelector('.gearly-welcome-hero'),null);
+ assert.equal(w.document.querySelectorAll('.gear-goal').length,4);
+ assert.equal(w.document.querySelectorAll('.gearly-shortcut,.gear-page-help').length,0);
+ w.document.querySelector('.gearly-context .gearly-text-button').click();
  assert.equal(w.document.querySelectorAll('.gearly-shortcut').length,1);
  let toured=0;w.GearlyTour={start:()=>toured++};Array.from(w.document.querySelectorAll('.gearly-shortcut')).find(b=>b.textContent==='Take a tour').click();assert.equal(toured,1);assert.equal(w.document.querySelector('.gearly-panel').hidden,true);
- w.Gearly.open();Array.from(w.document.querySelectorAll('.gearly-text-button')).find(b=>b.textContent.includes('Browse')).click();assert.equal(w.document.querySelector('.gearly-welcome'),null);assert.match(w.document.querySelector('.gearly-chips').textContent,/Take a tour/);assert.equal(w.document.querySelectorAll('.gearly-user').length,0);dom.window.close();
+ w.Gearly.open();Array.from(w.document.querySelectorAll('.gearly-text-button')).find(b=>b.textContent.includes('Browse')).click();assert.equal(w.document.querySelector('.gearly-welcome'),null);assert.match(w.document.querySelector('.gearly-shortcuts').textContent,/Take a tour/);
+ Array.from(w.document.querySelectorAll('.gear-page-help button')).find(b=>b.textContent==='My goals').click();
+ assert.equal(w.document.querySelectorAll('.gear-goal').length,4);assert.equal(w.document.querySelectorAll('.gearly-user').length,0);dom.window.close();
 });
 test('thinking changes to typing and a complete accessible answer; reduced motion skips the reveal',async()=>{
  const seed={...raw,meta:{...raw.meta,sprites:{idle:'idle.webp',thinking:'think.webp',typing:'type.webp',happy:'happy.webp'}}};const dom=await start(seed);const w=dom.window;w.matchMedia=()=>({matches:false});
@@ -58,6 +63,7 @@ test('mascot reactions work with keyboard and pointer, and pending sprites clear
  let resolve;
  const dom=await start({...seed,intents:[{id:'events',examples:['events'],response:{text:'Current events'},liveSource:'events'}]},w=>{w.GearlyLive={configure:()=>{},load:()=>new Promise(r=>resolve=r)};});const w=dom.window;
  w.Gearly.open();
+ w.document.querySelector('.gearly-context .gearly-text-button').click();
  const join=Array.from(w.document.querySelectorAll('.gearly-shortcut')).find(el=>el.getAttribute('aria-label')==='Join ASME'),sprite=join.querySelector('img');
  assert.match(sprite.src,/double-thumbs-up/);join.focus();assert.match(sprite.src,/celebrating-jump/);
  w.document.querySelector('.gearly-input').focus();await new Promise(r=>setTimeout(r,10));assert.match(sprite.src,/double-thumbs-up/);
@@ -70,7 +76,7 @@ test('mascot reactions work with keyboard and pointer, and pending sprites clear
 test('conversation layout keeps suggestions in the feed and toggles launcher with focus',async()=>{
  const dom=await start();const w=dom.window,doc=w.document,launcher=doc.querySelector('.gearly-launcher');
  assert.equal(doc.querySelector('.gearly-chips').parentElement,doc.querySelector('.gearly-messages'));
- assert.equal(doc.querySelector('.gearly-welcome-hero'),null);assert.equal(doc.querySelectorAll('.gearly-shortcut').length,4);
+ assert.equal(doc.querySelector('.gearly-welcome-hero'),null);assert.equal(doc.querySelectorAll('.gear-goal').length,4);
  w.Gearly.open();assert.equal(launcher.hidden,true);assert.equal(doc.querySelector('.gearly-panel').hidden,false);assert.equal(doc.activeElement,doc.querySelector('.gearly-input'));
  w.Gearly.close();assert.equal(launcher.hidden,false);assert.equal(doc.activeElement,launcher);
  w.Gearly.open();await w.Gearly.ask('join');doc.querySelector('[aria-label="Clear chat"]').click();assert.ok(doc.querySelector('.gearly-welcome'));assert.equal(doc.querySelector('.gearly-chips').parentElement,doc.querySelector('.gearly-messages'));dom.window.close();
@@ -249,4 +255,23 @@ test('page help uses the current approved page and preserves the conversation',a
 });
 test('page help remains useful if the optional content index cannot load',async()=>{
  const dom=await start(config,w=>{w.GearlySearch={configure(){},records:async()=>{throw Error('offline');}};});await dom.window.Gearly.ask('explain this page');assert.match([...dom.window.document.querySelectorAll('.gearly-bot')].at(-1).textContent,/You’re on Home/);dom.window.close();
+});
+
+test('goal shortcuts lead to specific tools, point guidance and focused tours',async()=>{
+ const dom=await start(),w=dom.window;
+ try {
+   w.Gearly.open();
+   assert.equal(w.document.querySelectorAll('.gear-goal').length,4);
+   await w.Gearly.ask('Find internships');
+   assert.ok(w.document.querySelector('.gearly-card[href$="#bullets"]'));
+   assert.ok(w.document.querySelector('.gearly-card[href$="#pitch-builder"]'));
+   await w.Gearly.ask('Earn points');
+   assert.match(w.document.querySelector('.gearly-chips').textContent,/Point values/);
+   assert.ok(w.document.querySelector('.gearly-card[href$="/member-points-page/"]'));
+   let selected;
+   w.GearlyTour={start:goal=>{selected=goal;}};
+   await w.Gearly.ask('Guided tours');
+   await w.Gearly.ask('New member tour');
+   assert.equal(selected,'new member tour');
+ } finally {dom.window.close();}
 });
