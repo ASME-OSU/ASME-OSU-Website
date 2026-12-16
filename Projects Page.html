@@ -1,6 +1,6 @@
 <style id="asme-projects-codex-styles">
 #page .entry-content .asme-projects-page,
-body > .asme-projects-page[data-gearly="projects"]{--inset:clamp(20px,5vw,84px);--ink:var(--asme-c-heading);--red:var(--asme-c-link);width:100%;max-width:min(1520px,var(--asme-w-content));margin:var(--asme-gutter-page) auto var(--asme-s-6);box-sizing:border-box;background:var(--asme-c-surface);border:1px solid var(--asme-c-border);border-radius:var(--asme-r-card);color:var(--asme-c-text);font:400 clamp(16px,1.2vw,18px)/1.6 var(--asme-font-body);text-align:left;overflow-wrap:anywhere}
+body > .asme-projects-page[data-gearly="projects"]{--inset:clamp(20px,5vw,84px);--ink:var(--asme-c-heading);--red:var(--asme-c-link);width:100%;max-width:2100px;margin:var(--asme-gutter-page) auto var(--asme-s-6);box-sizing:border-box;background:var(--asme-c-surface);border:1px solid var(--asme-c-border);border-radius:var(--asme-r-card);color:var(--asme-c-text);font:400 clamp(16px,1.2vw,18px)/1.6 var(--asme-font-body);text-align:left;overflow-wrap:anywhere}
 #page .entry-content .asme-projects-page *,
 body > .asme-projects-page[data-gearly="projects"] *{box-sizing:border-box;min-width:0}
 #page .entry-content .asme-projects-page :is(h1,h2,p,section),
@@ -226,6 +226,9 @@ body > .asme-projects-page[data-gearly="projects"] a.pg-interest:hover{backgroun
 #page .entry-content .asme-projects-page{margin-top:-13px}
 @media(max-width:980px){
 #page .entry-content .asme-projects-page{margin-top:-12px}
+}
+@media(width:980px){
+#page .entry-content .asme-projects-page{width:calc(100% - 40px)}
 }
 @media(max-width:768px){
 #page .entry-content .asme-projects-page{width:calc(100% - 24px)}
