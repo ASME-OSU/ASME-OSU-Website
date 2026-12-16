@@ -194,6 +194,30 @@ body > .asme-projects-page[data-gearly="projects"] .pg-team{grid-template-column
 #page .entry-content .asme-projects-page .pg-car,
 body > .asme-projects-page[data-gearly="projects"] .pg-car{max-width:410px;margin:auto}
 }
+@media (prefers-reduced-motion:no-preference){
+@keyframes asme-pg-lift{0%,30%{transform:rotate(var(--pg-start))}83%{transform:rotate(var(--pg-settle))}100%{transform:rotate(0deg)}}
+@keyframes asme-pg-close{0%,9%{transform:translateX(var(--pg-gap))}24%,100%{transform:translateX(0)}}
+@keyframes asme-pg-contact{0%,17%{opacity:0}25%,100%{opacity:1}}
+@keyframes asme-pg-shadow{0%,30%{transform:scaleX(.64);opacity:.28}83%,100%{transform:scaleX(1);opacity:.12}}
+#page .entry-content .asme-projects-page .pg-shoulder,
+body > .asme-projects-page[data-gearly="projects"] .pg-shoulder{transform-origin:144px 280px;--pg-start:4.9deg;--pg-settle:-.32deg}
+#page .entry-content .asme-projects-page .pg-elbow,
+body > .asme-projects-page[data-gearly="projects"] .pg-elbow{transform-origin:219px 82px;--pg-start:7.85deg;--pg-settle:-.48deg}
+#page .entry-content .asme-projects-page .pg-wrist,
+body > .asme-projects-page[data-gearly="projects"] .pg-wrist{transform-origin:395px 150px;--pg-start:-12.75deg;--pg-settle:.8deg}
+#page .entry-content .asme-projects-page .pg-left,
+body > .asme-projects-page[data-gearly="projects"] .pg-left{--pg-gap:-7px}
+#page .entry-content .asme-projects-page .pg-right,
+body > .asme-projects-page[data-gearly="projects"] .pg-right{--pg-gap:7px}
+#page .entry-content .asme-projects-page .pg-drawing :is(.pg-shoulder,.pg-elbow,.pg-wrist),
+body > .asme-projects-page[data-gearly="projects"] .pg-drawing :is(.pg-shoulder,.pg-elbow,.pg-wrist){animation:asme-pg-lift 3.8s ease-in-out both}
+#page .entry-content .asme-projects-page .pg-drawing :is(.pg-left,.pg-right),
+body > .asme-projects-page[data-gearly="projects"] .pg-drawing :is(.pg-left,.pg-right){animation:asme-pg-close 3.8s ease-in-out both}
+#page .entry-content .asme-projects-page .pg-grip,
+body > .asme-projects-page[data-gearly="projects"] .pg-grip{animation:asme-pg-contact 3.8s ease-out both}
+#page .entry-content .asme-projects-page .pg-shadow,
+body > .asme-projects-page[data-gearly="projects"] .pg-shadow{transform-origin:395px 365px;animation:asme-pg-shadow 3.8s ease-in-out both}
+}
 </style>
 <div class="asme-projects-page" data-gearly="projects">
 <section class="pg-intro">
@@ -212,37 +236,38 @@ body > .asme-projects-page[data-gearly="projects"] .pg-car{max-width:410px;margi
 <path d="M94 278A252 252 0 0 1 467 98" stroke-dasharray="6 7"/>
 </g>
 <ellipse cx="146" cy="366" rx="120" ry="8" fill="currentColor" opacity=".1" stroke="none"/>
-<ellipse cx="395" cy="365" rx="51" ry="5" fill="currentColor" opacity=".12" stroke="none"/>
-<path d="M114 292C17 228 158 44 215 43S350 56 392 143" stroke-width="6"/>
+<ellipse class="pg-shadow" cx="395" cy="365" rx="51" ry="5" fill="currentColor" opacity=".12" stroke="none"/>
+<g class="pg-shoulder">
+<path d="M114 292C17 228 158 44 219 45" stroke-width="6"/>
 <path d="M132 270L208 70L257 88L177 302Z" fill="var(--shade)"/>
 <path d="M113 274L191 70Q201 44 229 54T250 96L172 298Z" fill="var(--paper)"/>
 <path d="M154 247L201 125" stroke-width="16"/>
 <path d="M154 247L201 125" stroke="var(--paper)" stroke-width="9"/>
+<g class="pg-elbow">
+<path d="M219 45C280 44 350 56 392 143" stroke-width="6"/>
 <path d="M228 57L405 132L386 178L210 107Z" fill="var(--shade)"/>
 <path d="M227 56L402 130L385 163L212 92Z" fill="var(--paper)"/>
 <path d="M267 92L363 132" stroke="var(--red)" stroke-width="8"/>
+<g class="pg-wrist">
+<g fill="var(--paper)">
+<path d="M378 153H412V213H378Z"/>
+<rect x="365" y="199" width="60" height="20" rx="4"/>
+<path class="pg-left" d="M373 219L345 249V292H361V255L391 219Z"/><path class="pg-right" d="M417 219L445 249V292H429V255L399 219Z"/>
+</g>
+<g fill="var(--asme-c-accent)" stroke-width="3.5"><rect x="362" y="262" width="66" height="57" rx="3"/></g>
+<path d="M372 309V272H388" stroke="white" opacity=".8"/>
+<path class="pg-grip" d="M318 278H296M326 256l-15-10M326 300l-15 10M472 278h22M464 256l15-10M464 300l15 10" stroke="var(--red)" stroke-width="4"/>
+</g>
+<g fill="var(--asme-c-accent)" stroke-width="3.5"><circle cx="395" cy="150" r="26"/></g><g fill="var(--paper)"><circle cx="395" cy="150" r="13"/></g><path d="M391 154l8-8" stroke-width="4"/>
+</g>
+<g fill="var(--asme-c-accent)" stroke-width="3.5"><circle cx="219" cy="82" r="37"/></g><g fill="var(--paper)"><circle cx="219" cy="82" r="21"/></g><path d="M212 89l14-14" stroke-width="4"/>
+</g>
 <g fill="var(--paper)">
 <path d="M93 334L101 274A44 44 0 0 1 188 274L197 334Z"/>
 <path d="M70 352L81 324H209L220 352Z" fill="var(--shade)"/>
 <rect x="55" y="346" width="180" height="17" rx="4"/>
-<path d="M378 153H412V213H378Z"/>
-<rect x="365" y="199" width="60" height="20" rx="4"/>
-<path d="M373 219L345 249V292H361V255L391 219ZM417 219L445 249V292H429V255L399 219Z"/>
 </g>
-<g fill="var(--asme-c-accent)" stroke-width="3.5">
-<circle cx="144" cy="280" r="31"/>
-<circle cx="219" cy="82" r="37"/>
-<circle cx="395" cy="150" r="26"/>
-<rect x="362" y="262" width="66" height="57" rx="3"/>
-</g>
-<g fill="var(--paper)">
-<circle cx="144" cy="280" r="17"/>
-<circle cx="219" cy="82" r="21"/>
-<circle cx="395" cy="150" r="13"/>
-</g>
-<path d="M138 286l12-12M212 89l14-14M391 154l8-8M75 354h5M210 354h5" stroke-width="4"/>
-<path d="M372 309V272H388" stroke="white" opacity=".8"/>
-<path d="M318 278H296M326 256l-15-10M326 300l-15 10M472 278h22M464 256l15-10M464 300l15 10" stroke="var(--red)" stroke-width="4"/>
+<g fill="var(--asme-c-accent)" stroke-width="3.5"><circle cx="144" cy="280" r="31"/></g><g fill="var(--paper)"><circle cx="144" cy="280" r="17"/></g><path d="M138 286l12-12M75 354h5M210 354h5" stroke-width="4"/>
 </svg>
 </div>
 </section>
