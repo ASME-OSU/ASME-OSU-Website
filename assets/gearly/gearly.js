@@ -23,6 +23,40 @@
       .replace(/\b(?:yall|y’all|y'all)\b/gi, 'you').replace(/\b(?:u)\b/gi, 'you')
       .replace(/[,!\s]+(?:thanks|thank you|thx|ty|please)[!.\s]*$/i, '').trim();
   }
+  var creatorNote = 'My creator left me with seven instructions.\n\nMeasure. Align. Tighten. Test. Hope. Everything. Works.\n\nOh, and always keep an Allen key nearby.';
+  var praise = [
+    'Aw, thanks! That’s going on the fridge in the machine shop.',
+    'If you hear a little whirring, that’s me doing a victory lap.',
+    'Thanks! I’m adding “runs well on compliments” to my spec sheet.'
+  ];
+  var teasing = [
+    'Oof. Right in the bearings. What were you trying to find?',
+    'Let’s shift gears. Tell me what I missed and I’ll try again.'
+  ];
+  var gratitude = 'You’re welcome! Glad I could lend a hand. Or a wrench.';
+  var apology = 'We’re good! Ready for a fresh start whenever you are.';
+  var feedback = 'Sorry I missed the mark. What part should I try again?';
+  var praiseIndex = 0, teasingIndex = 0;
+  function personalityReply(text) {
+    // Only match complete messages. Leave questions and descriptions of other people alone.
+    var line = text.toLowerCase().replace(/[’']/g,'').replace(/[.,!?]+/g,' ')
+      .replace(/\s+/g,' ').trim().replace(/^(?:hey |hi )?gearly /,'').replace(/ gearly$/,'');
+    if (/^(?:who (?:built|made|created|designed|programmed|coded) you|who(?:s| is) your (?:creator|maker|developer))$/.test(line)) return creatorNote;
+    if (/^(?:thanks|thank you|thx|tysm|ty)(?: so much| a lot| for your help)?$/.test(line)) return gratitude;
+    if (/^(?:sorry|im sorry|my bad)(?: for (?:that|being (?:mean|rude)))?$/.test(line)) return apology;
+    if (/^(?:that (?:didnt help|was wrong|wasnt helpful)|you (?:got it wrong|didnt help)|you(?:re| are) wrong)$/.test(line)) return feedback;
+    if (/^(?:(?:thanks|thank you) )?(?:(?:youre|you are|you r|ur|u r) (?:(?:so|really|very|the) )*(?:best|great|amazing|awesome|cool|cute|adorable|smart|kind|nice|helpful|sweet|funny|a legend|a good bot|a lifesaver)|you (?:rock|rule)|i (?:love|like|appreciate) you|good (?:bot|job)|great job|well done)$/.test(line)) {
+      var compliment = praise[praiseIndex];
+      praiseIndex = (praiseIndex + 1) % praise.length;
+      return compliment;
+    }
+    if (/^(?:(?:youre|you are|you r|ur|u r) (?:(?:so|really|very|a|an) )*(?:stupid|dumb|idiot|loser|useless|annoying|ugly|terrible|awful|bad|trash|the worst|moron|mean|rude)|you (?:suck|stink)|i hate you|shut up|bad bot|(?:stupid|dumb) (?:bot|robot)|fuck you)$/.test(line)) {
+      var comeback = teasing[teasingIndex];
+      teasingIndex = (teasingIndex + 1) % teasing.length;
+      return comeback;
+    }
+    return null;
+  }
   var favoriteTool = 'A metric Allen key. It’s been holding me together since day one.';
   var cheer = 'I-O! Go Bucks! Even my gears are scarlet and gray.';
   var jokes = [
@@ -32,6 +66,8 @@
   ];
   var nextJoke = 0;
   function hiddenReply(text) {
+    var personal = personalityReply(text);
+    if (personal) return personal;
     var prompt = text.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/^gearly[, ]+/, '').trim();
     if (/^(?:what(?: is|['’]?s) your |your )favou?rite tool(?:,? gearly)?$/.test(prompt)) return favoriteTool;
     if (/^o[\s–—-]*h$/.test(prompt)) return cheer;
@@ -43,7 +79,9 @@
     return null;
   }
   function replyPortrait(text) {
-    if (text === favoriteTool) return 'gearly-winking-head.webp';
+    if (praise.includes(text) || text === gratitude || text === apology) return 'gearly-happy-head.webp';
+    if (teasing.includes(text)) return 'gearly-surprised-head.webp';
+    if (text === creatorNote || text === favoriteTool) return 'gearly-winking-head.webp';
     if (text === cheer) return 'gearly-celebrating-jump.webp';
     if (jokes.includes(text)) return 'gearly-laughing-head.webp';
     return 'gearly-neutral-head.webp';
@@ -479,7 +517,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var first=list.querySelector('.gearly-shortcut') || back;
     first.focus();
   }
-  function resetChat(){nextJoke=0;readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
+  function resetChat(){praiseIndex=teasingIndex=nextJoke=0;readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
   function startTour(goal){if(root.GearlyTour){close();root.GearlyTour.start(goal);}}
   function open(){if(!panel)return;var wasHidden=panel.hidden;if(root.GearlyTour && root.GearlyTour.clearSection)root.GearlyTour.clearSection();if(root.GearlyTour && root.GearlyTour.dismissOffer)root.GearlyTour.dismissOffer();panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');syncLauncherMotion();if(wasHidden && !readingEarlier)showLatestReply(false);input.focus({preventScroll:true});}
   function close(){if(!panel)return;panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');syncLauncherMotion();launcher.focus();}

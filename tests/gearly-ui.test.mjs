@@ -302,3 +302,18 @@ test('hidden cheers and jokes are exact requests with distinct Gearly poses',asy
     assert.doesNotMatch(last().textContent,/I-O!/);
   } finally {dom.window.close();}
 });
+
+test('creator clue and friendly reactions only answer standalone remarks',async()=>{
+  const dom=await start(),w=dom.window;
+  try {
+    const last=()=>Array.from(w.document.querySelectorAll('.gearly-bot')).pop();
+    await w.Gearly.ask('Hey Gearly, who built you?');
+    assert.match(last().textContent,/Measure. Align. Tighten. Test. Hope. Everything. Works.[\s\S]*Allen key/);
+    for(const [text,pose] of [['You’re awesome!','happy'],['Gearly, you suck','surprised'],['Sorry, Gearly','happy'],['You are wrong','neutral']]){
+      await w.Gearly.ask(text);
+      assert.ok(last().querySelector('img').src.endsWith('gearly-'+pose+'-head.webp'));
+    }
+    await w.Gearly.ask('Thank you, how do I join?');
+    assert.doesNotMatch(last().textContent,/lend a hand/);
+  } finally {dom.window.close();}
+});
