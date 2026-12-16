@@ -23,8 +23,8 @@ test('fresh welcome shortcuts, context, tour, and topic browsing work without se
  const dom=await start({...raw,pages:[{id:'home',title:'Home',url:'https://org.osu.edu/asme/'}]});const w=dom.window;
  assert.match(w.document.querySelector('.gearly-context').textContent,/Helping with: Home/);
  assert.match(w.document.querySelector('.gearly-welcome').textContent,/Hi! I’m Gearly/);assert.equal(w.document.querySelector('.gearly-welcome-hero'),null);
- assert.equal(w.document.querySelectorAll('.gear-goal').length,4);
- assert.equal(w.document.querySelectorAll('.gearly-shortcut,.gear-page-help').length,0);
+ assert.equal(w.document.querySelectorAll('.gear-goal,.gear-page-help').length,0);
+ assert.equal(w.document.querySelectorAll('.gearly-shortcut').length,1);
  w.document.querySelector('.gearly-context .gearly-text-button').click();
  assert.equal(w.document.querySelectorAll('.gearly-shortcut').length,1);
  let toured=0;w.GearlyTour={start:()=>toured++};Array.from(w.document.querySelectorAll('.gearly-shortcut')).find(b=>b.textContent==='Take a tour').click();assert.equal(toured,1);assert.equal(w.document.querySelector('.gearly-panel').hidden,true);
@@ -76,7 +76,7 @@ test('mascot reactions work with keyboard and pointer, and pending sprites clear
 test('conversation layout keeps suggestions in the feed and toggles launcher with focus',async()=>{
  const dom=await start();const w=dom.window,doc=w.document,launcher=doc.querySelector('.gearly-launcher');
  assert.equal(doc.querySelector('.gearly-chips').parentElement,doc.querySelector('.gearly-messages'));
- assert.equal(doc.querySelector('.gearly-welcome-hero'),null);assert.equal(doc.querySelectorAll('.gear-goal').length,4);
+ assert.equal(doc.querySelector('.gearly-welcome-hero'),null);assert.equal(doc.querySelectorAll('.gearly-shortcut-sprite').length,4);
  w.Gearly.open();assert.equal(launcher.hidden,true);assert.equal(doc.querySelector('.gearly-panel').hidden,false);assert.equal(doc.activeElement,doc.querySelector('.gearly-input'));
  w.Gearly.close();assert.equal(launcher.hidden,false);assert.equal(doc.activeElement,launcher);
  w.Gearly.open();await w.Gearly.ask('join');doc.querySelector('[aria-label="Clear chat"]').click();assert.ok(doc.querySelector('.gearly-welcome'));assert.equal(doc.querySelector('.gearly-chips').parentElement,doc.querySelector('.gearly-messages'));dom.window.close();
@@ -261,6 +261,11 @@ test('goal shortcuts lead to specific tools, point guidance and focused tours',a
  const dom=await start(),w=dom.window;
  try {
    w.Gearly.open();
+   assert.deepEqual(Array.from(w.document.querySelectorAll('.gearly-shortcut'),node=>node.textContent),['Upcoming events','Join ASME','Career Packet','Take a tour']);
+   assert.equal(w.document.querySelector('a.gearly-shortcut').href,'https://asme-osu.github.io/ASME-Career-Packet/');
+   assert.equal(w.document.querySelectorAll('.gear-goal').length,0);
+   w.document.querySelector('.gear-start button').click();
+   assert.equal(w.document.querySelectorAll('.gearly-shortcut').length,0);
    assert.equal(w.document.querySelectorAll('.gear-goal').length,4);
    await w.Gearly.ask('Find internships');
    assert.ok(w.document.querySelector('.gearly-card[href$="#bullets"]'));

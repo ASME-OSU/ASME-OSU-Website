@@ -394,14 +394,49 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     if(match)return answer('Open this tool in the Career Packet. Your chat stays here.',[tool(match[1],match[2])]);
   }
   function welcome(){
-    var greeting=message('Hi! I’m Gearly. What would you like to get out of ASME?','bot');
+    var greeting=message('Hi! I’m Gearly. How can I help you today?','bot');
     greeting.classList.add('gearly-welcome');
+    renderTopicShortcuts();
+    var choices=el('div','gear-start');
+    var goalsButton=button('Explore my goals',showGoals);
+    goalsButton.className='gearly-text-button';
+    choices.append(goalsButton);
+    list.append(choices);
+  }
+  function showGoals(){
+    list.querySelectorAll('.gearly-shortcuts,.gear-start').forEach(function(node){node.remove();});
     var choices=el('div','gear-start');
     choices.append(goalGrid());
     list.append(choices);
+    choices.querySelector('button').focus();
   }
   function renderTopicShortcuts(){
-    var shortcuts=el('div','gearly-shortcuts');(topicShortcuts().length?topicShortcuts():array(data.pages).slice(0,4).map(function(page){return {label:page.title,query:page.title};})).forEach(function(shortcut){var control=button(shortcut.label,function(){if(shortcut.tour)startTour();else ask(shortcut.query);});control.className='gearly-shortcut gearly-chip';var shortcutSprite=el('img','gearly-shortcut-sprite');var file=shortcut.tour?'gearly-peeking-thumbs-up.webp':shortcut.query==='Events'?'gearly-calendar-presenting.webp':shortcut.query==='join'?'gearly-double-thumbs-up.webp':'gearly-executive-briefcase.webp';shortcutSprite.src=new URL('sprites/'+file,base).href;shortcutSprite.alt='';shortcutSprite.width=40;shortcutSprite.height=40;var shortcutLabel=el('span','',shortcut.label);control.replaceChildren(shortcutSprite,shortcutLabel);control.setAttribute('aria-label',shortcut.label);reactPose(control,shortcutSprite,shortcut.tour?'gearly-peeking-banner.webp':shortcut.query==='join'?'gearly-celebrating-jump.webp':shortcut.query==='Events'?'gearly-calendar-presenting.webp':'gearly-laptop-presenting.webp');shortcuts.append(control);});list.append(shortcuts);
+    var shortcuts=el('div','gearly-shortcuts');
+    var topics=topicShortcuts();
+    if(!topics.length)topics=array(data.pages).slice(0,4).map(function(page){return {label:page.title,query:page.title};});
+    topics.forEach(function(shortcut){
+      var packet=shortcut.pageId==='resources';
+      var label=packet?'Career Packet':shortcut.label;
+      var control=packet?el('a'):button(label,function(){
+        if(shortcut.tour)startTour();else ask(shortcut.query);
+      });
+      if(packet){
+        control.href='https://asme-osu.github.io/ASME-Career-Packet/';
+        control.target='_blank';
+        control.rel='noopener noreferrer';
+        control.style.textDecoration='none';
+      }
+      control.className='gearly-shortcut gearly-chip';
+      var sprite=el('img','gearly-shortcut-sprite');
+      var file=shortcut.tour?'gearly-peeking-thumbs-up.webp':shortcut.query==='Events'?'gearly-calendar-presenting.webp':shortcut.query==='join'?'gearly-double-thumbs-up.webp':'gearly-executive-briefcase.webp';
+      sprite.src=new URL('sprites/'+file,base).href;
+      sprite.alt='';sprite.width=40;sprite.height=40;
+      control.replaceChildren(sprite,el('span','',label));
+      control.setAttribute('aria-label',label);
+      reactPose(control,sprite,shortcut.tour?'gearly-peeking-banner.webp':shortcut.query==='join'?'gearly-celebrating-jump.webp':shortcut.query==='Events'?file:'gearly-laptop-presenting.webp');
+      shortcuts.append(control);
+    });
+    list.append(shortcuts);
   }
   function browseTopics(){
     list.querySelectorAll('.gearly-shortcuts,.gear-start').forEach(function(node){node.remove();});
@@ -413,13 +448,8 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     options.append(help);
     list.append(options);
     refreshGoalSuggestions();
-    var back=button('My goals',function(){
-      list.querySelectorAll('.gearly-shortcuts,.gear-start').forEach(function(node){node.remove();});
-      var choices=el('div','gear-start');
-      choices.append(goalGrid());
-      list.append(choices);
-      choices.querySelector('button').focus();
-    });
+    var back=button('My goals',showGoals);
+    help.append(button('Career resources',function(){ask('career resources');}));
     help.append(back);
     var first=list.querySelector('.gearly-shortcut') || back;
     first.focus();
