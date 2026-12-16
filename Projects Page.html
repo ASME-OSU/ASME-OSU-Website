@@ -1,0 +1,322 @@
+<style id="asme-projects-codex-styles">
+#page .entry-content .asme-projects-page,
+body > .asme-projects-page[data-gearly="projects"]{--inset:clamp(20px,5vw,84px);--ink:var(--asme-c-heading);--red:var(--asme-c-link);width:100%;max-width:min(1520px,var(--asme-w-content));margin:var(--asme-gutter-page) auto var(--asme-s-6);box-sizing:border-box;background:var(--asme-c-surface);border:1px solid var(--asme-c-border);border-radius:var(--asme-r-card);color:var(--asme-c-text);font:400 clamp(16px,1.2vw,18px)/1.6 var(--asme-font-body);text-align:left;overflow-wrap:anywhere}
+#page .entry-content .asme-projects-page *,
+body > .asme-projects-page[data-gearly="projects"] *{box-sizing:border-box;min-width:0}
+#page .entry-content .asme-projects-page :is(h1,h2,p,section),
+body > .asme-projects-page[data-gearly="projects"] :is(h1,h2,p,section){margin:0!important;padding:0;border:0;text-align:left}
+#page .entry-content .asme-projects-page :is(h1,h2),
+body > .asme-projects-page[data-gearly="projects"] :is(h1,h2){color:var(--ink)!important;letter-spacing:-.035em;text-transform:none;line-height:1.06!important;text-wrap:balance}
+#page .entry-content .asme-projects-page h1,
+body > .asme-projects-page[data-gearly="projects"] h1{font-size:clamp(41px,5.4vw,86px)!important;margin-block:20px!important}
+#page .entry-content .asme-projects-page h1 span,
+body > .asme-projects-page[data-gearly="projects"] h1 span{color:var(--red);white-space:nowrap}
+#page .entry-content .asme-projects-page h2,
+body > .asme-projects-page[data-gearly="projects"] h2{font-size:var(--asme-text-2xl)!important;margin-bottom:16px!important}
+#page .entry-content .asme-projects-page p,
+body > .asme-projects-page[data-gearly="projects"] p{color:inherit!important;font:inherit!important;max-width:62ch}
+#page .entry-content .asme-projects-page p+p,
+body > .asme-projects-page[data-gearly="projects"] p+p{margin-top:12px!important}
+#page .entry-content .asme-projects-page a,
+body > .asme-projects-page[data-gearly="projects"] a{color:var(--red)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:4px}
+#page .entry-content .asme-projects-page a:hover,
+body > .asme-projects-page[data-gearly="projects"] a:hover{text-decoration-thickness:3px!important}
+#page .entry-content .asme-projects-page a:focus-visible,
+body > .asme-projects-page[data-gearly="projects"] a:focus-visible{outline:3px solid var(--asme-c-focus);outline-offset:5px}
+#page .entry-content .asme-projects-page .pg-label,
+body > .asme-projects-page[data-gearly="projects"] .pg-label{font:800 var(--asme-text-xs)/1.5 var(--asme-font-body);letter-spacing:.15em;text-transform:uppercase;color:var(--asme-c-accent-text)}
+#page .entry-content .asme-projects-page .pg-intro,
+body > .asme-projects-page[data-gearly="projects"] .pg-intro{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:3%;padding:clamp(36px,4vw,72px) var(--inset);background:var(--asme-c-surface-alt);border-radius:var(--asme-r-card) var(--asme-r-card) 0 0}
+#page .entry-content .asme-projects-page .pg-intro p,
+body > .asme-projects-page[data-gearly="projects"] .pg-intro p{font-size:clamp(17px,1.5vw,22px)!important;max-width:43ch}
+#page .entry-content .asme-projects-page .pg-launch,
+body > .asme-projects-page[data-gearly="projects"] .pg-launch{display:flex;align-items:center;gap:12px;margin-top:28px;color:var(--ink);font-size:clamp(15px,1.25vw,18px);font-weight:750}
+#page .entry-content .asme-projects-page .pg-launch:before,
+body > .asme-projects-page[data-gearly="projects"] .pg-launch:before{content:"";width:32px;height:3px;flex:none;background:var(--red)}
+#page .entry-content .asme-projects-page .pg-drawing,
+body > .asme-projects-page[data-gearly="projects"] .pg-drawing{background:radial-gradient(circle,currentColor .85px,transparent 1px) center/22px 22px;color:color-mix(in srgb,var(--ink) 19%,transparent)}
+#page .entry-content .asme-projects-page .pg-drawing svg,
+body > .asme-projects-page[data-gearly="projects"] .pg-drawing svg{display:block;width:100%;height:auto;color:var(--ink);--paper:var(--asme-c-surface);--shade:var(--asme-c-border-strong)}
+#page .entry-content .asme-projects-page .pg-row,
+body > .asme-projects-page[data-gearly="projects"] .pg-row{display:grid;grid-template-columns: .86fr 1.14fr;gap:8%;padding:clamp(32px,4vw,64px) var(--inset);border-top:1px solid var(--asme-c-border)}
+#page .entry-content .asme-projects-page .pg-example,
+body > .asme-projects-page[data-gearly="projects"] .pg-example{border-left:2px solid var(--red);padding-left:clamp(18px,2.5vw,36px)}
+#page .entry-content .asme-projects-page .pg-example p,
+body > .asme-projects-page[data-gearly="projects"] .pg-example p{margin-block:10px 16px!important;color:var(--ink)!important;font-size:1.08em!important}
+#page .entry-content .asme-projects-page .pg-cost,
+body > .asme-projects-page[data-gearly="projects"] .pg-cost{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed var(--asme-c-border-strong);padding-block:6px;font-variant-numeric:tabular-nums;font-size:.94em}
+#page .entry-content .asme-projects-page .pg-cost:last-child,
+body > .asme-projects-page[data-gearly="projects"] .pg-cost:last-child{font-weight:800;color:var(--ink);border-top:2px solid currentColor}
+#page .entry-content .asme-projects-page strong,
+body > .asme-projects-page[data-gearly="projects"] strong{color:var(--ink);font-weight:750}
+#page .entry-content .asme-projects-page .pg-end,
+body > .asme-projects-page[data-gearly="projects"] .pg-end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;background:var(--asme-c-surface-alt);border-radius:0 0 var(--asme-r-card) var(--asme-r-card);padding:28px var(--inset);border-top:1px solid var(--asme-c-border)}
+#page .entry-content .asme-projects-page .pg-end h2,
+body > .asme-projects-page[data-gearly="projects"] .pg-end h2{margin:0!important}
+@media(max-width:900px){
+#page .entry-content .asme-projects-page .pg-row,
+body > .asme-projects-page[data-gearly="projects"] .pg-row{grid-template-columns:1fr;gap:24px}
+#page .entry-content .asme-projects-page p,
+body > .asme-projects-page[data-gearly="projects"] p{max-width:none}
+#page .entry-content .asme-projects-page .pg-intro,
+body > .asme-projects-page[data-gearly="projects"] .pg-intro{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:767px){
+#page .entry-content .asme-projects-page .pg-intro,
+body > .asme-projects-page[data-gearly="projects"] .pg-intro{grid-template-columns:1fr;gap:24px;padding-bottom:20px}
+#page .entry-content .asme-projects-page h1,
+body > .asme-projects-page[data-gearly="projects"] h1{font-size:clamp(38px,10.7vw,64px)!important}
+#page .entry-content .asme-projects-page .pg-drawing,
+body > .asme-projects-page[data-gearly="projects"] .pg-drawing{width:min(100%,420px);margin:auto}
+#page .entry-content .asme-projects-page .pg-launch,
+body > .asme-projects-page[data-gearly="projects"] .pg-launch{margin-top:20px;gap:8px}
+#page .entry-content .asme-projects-page .pg-launch:before,
+body > .asme-projects-page[data-gearly="projects"] .pg-launch:before{width:18px}
+}
+@media(prefers-reduced-motion:reduce){
+#page .entry-content .asme-projects-page *,
+body > .asme-projects-page[data-gearly="projects"] *{animation:none!important;transition:none!important}
+}
+/* Opening the fragment directly places its root under body. Supply the missing theme defaults only there. */
+body > .asme-projects-page[data-gearly="projects"]{
+--asme-c-text: #1a1a2e;
+--asme-c-heading: #0f3460;
+--asme-c-readable-muted: #536176;
+--asme-c-surface: #ffffff;
+--asme-c-surface-alt: #f8fafc;
+--asme-c-border: #e5e7eb;
+--asme-c-border-strong: #e2e8f0;
+--asme-c-accent: #bb0000;
+--asme-c-accent-text: #a00019;
+--asme-c-link: #bb0000;
+--asme-c-focus: #0067b1;
+--asme-font-body: 'DM Sans', system-ui, sans-serif;
+--asme-font-display: 'DM Serif Display', Georgia, serif;
+--asme-text-xs: 12px;
+--asme-text-2xl: clamp(28px, 2.5vw, 38px);
+--asme-s-6: 32px;
+--asme-r-card: 20px;
+--asme-w-content: 1700px;
+--asme-gutter-page: 12px;
+box-shadow:0 0 0 100vmax #f4f5f7;
+}
+body > .asme-projects-page[data-gearly="projects"] :is(h1,h2){font-family:var(--asme-font-display);font-weight:400}
+@media(prefers-color-scheme:dark){
+body > .asme-projects-page[data-gearly="projects"]{
+--asme-c-text: #f8fafc;
+--asme-c-heading: #f8fafc;
+--asme-c-readable-muted: #aebed0;
+--asme-c-surface: #0f1b2d;
+--asme-c-surface-alt: #111f33;
+--asme-c-border: #26364f;
+--asme-c-border-strong: #26364f;
+--asme-c-accent-text: #ff9aa7;
+--asme-c-link: #ff9aa7;
+--asme-c-focus: #79c5ff;
+box-shadow:0 0 0 100vmax #07111f;
+}
+}
+#page .entry-content .asme-projects-page .pg-path,
+body > .asme-projects-page[data-gearly="projects"] .pg-path{padding:clamp(32px,4vw,64px) var(--inset);border-top:1px solid var(--asme-c-border)}
+#page .entry-content .asme-projects-page .pg-steps,
+body > .asme-projects-page[data-gearly="projects"] .pg-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;position:relative}
+#page .entry-content .asme-projects-page .pg-step,
+body > .asme-projects-page[data-gearly="projects"] .pg-step{position:relative}
+#page .entry-content .asme-projects-page .pg-step:not(:last-child):after,
+body > .asme-projects-page[data-gearly="projects"] .pg-step:not(:last-child):after{content:"";position:absolute;top:54px;left:145px;right:0;border-top:2px dashed var(--asme-c-border-strong)}
+#page .entry-content .asme-projects-page .pg-step svg,
+body > .asme-projects-page[data-gearly="projects"] .pg-step svg{width:132px;height:auto;display:block;color:var(--ink);margin-bottom:18px;--paper:var(--asme-c-surface);--shade:var(--asme-c-border-strong)}
+#page .entry-content .asme-projects-page .pg-step h2,
+body > .asme-projects-page[data-gearly="projects"] .pg-step h2{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2.1vw,34px)!important;margin-bottom:10px!important}
+#page .entry-content .asme-projects-page .pg-step b,
+body > .asme-projects-page[data-gearly="projects"] .pg-step b{font:750 14px var(--asme-font-body);color:var(--red);letter-spacing:.04em}
+#page .entry-content .asme-projects-page .pg-step p,
+body > .asme-projects-page[data-gearly="projects"] .pg-step p{color:var(--asme-c-readable-muted)!important;font-size:clamp(16px,1.18vw,18px)!important}
+#page .entry-content .asme-projects-page .pg-team,
+body > .asme-projects-page[data-gearly="projects"] .pg-team{background:#0f3460;color:white;align-items:center;gap:5%;grid-template-columns:1fr 1.1fr}
+#page .entry-content .asme-projects-page .pg-team h2,
+body > .asme-projects-page[data-gearly="projects"] .pg-team h2{color:white!important;font-size:clamp(32px,3.2vw,48px)!important}
+#page .entry-content .asme-projects-page .pg-team strong,
+body > .asme-projects-page[data-gearly="projects"] .pg-team strong{color:white}
+#page .entry-content .asme-projects-page .pg-team p,
+body > .asme-projects-page[data-gearly="projects"] .pg-team p{color:#e1edfa!important}
+#page .entry-content .asme-projects-page .pg-car,
+body > .asme-projects-page[data-gearly="projects"] .pg-car{width:100%;display:block;height:auto;color:#eff6ff}
+#page .entry-content .asme-projects-page .pg-faq,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq{grid-template-columns:.75fr 1.6fr;gap:6%}
+#page .entry-content .asme-projects-page .pg-faq details,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq details{border-bottom:1px solid var(--asme-c-border-strong);margin:0;padding:0}
+#page .entry-content .asme-projects-page .pg-faq summary,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;color:var(--ink);font-weight:700;font-size:clamp(17px,1.35vw,21px);line-height:1.35;padding:19px 0}
+#page .entry-content .asme-projects-page .pg-faq details:first-child summary,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq details:first-child summary{padding-top:6px}
+#page .entry-content .asme-projects-page .pg-faq summary::-webkit-details-marker,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq summary::-webkit-details-marker{display:none}
+#page .entry-content .asme-projects-page .pg-faq summary:after,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq summary:after{content:"+";font:400 28px/1 var(--asme-font-body);color:var(--red)}
+#page .entry-content .asme-projects-page .pg-faq details[open] summary:after,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq details[open] summary:after{content:"−"}
+#page .entry-content .asme-projects-page .pg-faq summary:hover,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq summary:hover{color:var(--red)}
+#page .entry-content .asme-projects-page .pg-faq summary:focus-visible,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq summary:focus-visible{outline:3px solid var(--asme-c-focus);outline-offset:4px}
+#page .entry-content .asme-projects-page .pg-faq details>div,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq details>div{padding:0 12px 22px 0}
+#page .entry-content .asme-projects-page .pg-faq .pg-example,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq .pg-example{padding-left:18px;border:0}
+#page .entry-content .asme-projects-page .pg-faq a,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq a{display:inline-block;margin-top:10px;font-size:16px}
+@media(prefers-color-scheme:dark){
+#page .entry-content .asme-projects-page .pg-team,
+body > .asme-projects-page[data-gearly="projects"] .pg-team{background:#102b4b}
+}
+@media(max-width:900px){
+#page .entry-content .asme-projects-page .pg-team,
+body > .asme-projects-page[data-gearly="projects"] .pg-team{grid-template-columns:1fr 1.2fr;gap:4%}
+#page .entry-content .asme-projects-page .pg-faq,
+body > .asme-projects-page[data-gearly="projects"] .pg-faq{grid-template-columns:1fr;gap:10px}
+#page .entry-content .asme-projects-page .pg-steps,
+body > .asme-projects-page[data-gearly="projects"] .pg-steps{gap:4%}
+}
+@media(max-width:767px){
+#page .entry-content .asme-projects-page .pg-steps,
+body > .asme-projects-page[data-gearly="projects"] .pg-steps{grid-template-columns:1fr;gap:28px}
+#page .entry-content .asme-projects-page .pg-step,
+body > .asme-projects-page[data-gearly="projects"] .pg-step{display:grid;grid-template-columns:clamp(70px,19vw,110px) 1fr;align-items:start;gap:16px}
+#page .entry-content .asme-projects-page .pg-step svg,
+body > .asme-projects-page[data-gearly="projects"] .pg-step svg{width:100%;margin:0}
+#page .entry-content .asme-projects-page .pg-step:not(:last-child):after,
+body > .asme-projects-page[data-gearly="projects"] .pg-step:not(:last-child):after{display:none}
+#page .entry-content .asme-projects-page .pg-step h2,
+body > .asme-projects-page[data-gearly="projects"] .pg-step h2{gap:8px;margin-bottom:6px!important}
+#page .entry-content .asme-projects-page .pg-team,
+body > .asme-projects-page[data-gearly="projects"] .pg-team{grid-template-columns:1fr;gap:10px}
+#page .entry-content .asme-projects-page .pg-car,
+body > .asme-projects-page[data-gearly="projects"] .pg-car{max-width:410px;margin:auto}
+}
+</style>
+<div class="asme-projects-page" data-gearly="projects">
+<section class="pg-intro">
+<div>
+<div class="pg-label">ASME student project grants</div>
+<h1>What would you build with <span>$300?</span></h1>
+<p>Got a sketch you’ve been meaning to try? ASME can cover up to <strong>$300 per project</strong> for parts and materials. You pick the problem, run the build and own what you make.</p>
+<!-- At launch, replace the notice below with a link to the application form labeled “Apply for a project grant”. -->
+<div class="pg-launch">Applications open spring 2027</div>
+</div>
+<div class="pg-drawing" aria-hidden="true">
+<svg viewBox="0 0 520 410" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-width="1.4" opacity=".55">
+<path d="M24 364H496M144 34V380M395 92V379" stroke-dasharray="12 5 2 5"/>
+<path d="M34 321V88M26 98l16-20M26 331l16-20M19 321H85M19 88H138"/>
+<path d="M94 278A252 252 0 0 1 467 98" stroke-dasharray="6 7"/>
+</g>
+<ellipse cx="146" cy="366" rx="120" ry="8" fill="currentColor" opacity=".1" stroke="none"/>
+<ellipse cx="395" cy="365" rx="51" ry="5" fill="currentColor" opacity=".12" stroke="none"/>
+<path d="M114 292C17 228 158 44 215 43S350 56 392 143" stroke-width="6"/>
+<path d="M132 270L208 70L257 88L177 302Z" fill="var(--shade)"/>
+<path d="M113 274L191 70Q201 44 229 54T250 96L172 298Z" fill="var(--paper)"/>
+<path d="M154 247L201 125" stroke-width="16"/>
+<path d="M154 247L201 125" stroke="var(--paper)" stroke-width="9"/>
+<path d="M228 57L405 132L386 178L210 107Z" fill="var(--shade)"/>
+<path d="M227 56L402 130L385 163L212 92Z" fill="var(--paper)"/>
+<path d="M267 92L363 132" stroke="var(--red)" stroke-width="8"/>
+<g fill="var(--paper)">
+<path d="M93 334L101 274A44 44 0 0 1 188 274L197 334Z"/>
+<path d="M70 352L81 324H209L220 352Z" fill="var(--shade)"/>
+<rect x="55" y="346" width="180" height="17" rx="4"/>
+<path d="M378 153H412V213H378Z"/>
+<rect x="365" y="199" width="60" height="20" rx="4"/>
+<path d="M373 219L345 249V292H361V255L391 219ZM417 219L445 249V292H429V255L399 219Z"/>
+</g>
+<g fill="var(--asme-c-accent)" stroke-width="3.5">
+<circle cx="144" cy="280" r="31"/>
+<circle cx="219" cy="82" r="37"/>
+<circle cx="395" cy="150" r="26"/>
+<rect x="362" y="262" width="66" height="57" rx="3"/>
+</g>
+<g fill="var(--paper)">
+<circle cx="144" cy="280" r="17"/>
+<circle cx="219" cy="82" r="21"/>
+<circle cx="395" cy="150" r="13"/>
+</g>
+<path d="M138 286l12-12M212 89l14-14M391 154l8-8M75 354h5M210 354h5" stroke-width="4"/>
+<path d="M372 309V272H388" stroke="white" opacity=".8"/>
+<path d="M318 278H296M326 256l-15-10M326 300l-15 10M472 278h22M464 256l15-10M464 300l15 10" stroke="var(--red)" stroke-width="4"/>
+</svg>
+</div>
+</section>
+<section class="pg-path" aria-label="How the grant works">
+<div class="pg-steps">
+<div class="pg-step">
+<svg aria-hidden="true" viewBox="0 0 132 110" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-9 65 57)"><rect x="25" y="12" width="72" height="88" rx="5" fill="var(--shade)"/><rect x="25" y="8" width="72" height="86" rx="5" fill="var(--paper)"/><path d="M20 22h12M20 38h12M20 54h12M20 70h12M20 86h12M44 67h31M44 77h19"/><path d="M44 54h11l8-23 14 9" stroke-width="5"/><circle cx="63" cy="31" r="5" fill="#bb0000"/><path d="M76 37l6 1 1 7-7 4-5-4"/></g><g transform="rotate(31 99 63)"><rect x="94" y="22" width="13" height="63" rx="2" fill="#bb0000"/><path d="M94 85l6 14 7-14zM94 30h13v7H94z" fill="var(--paper)"/></g></svg>
+<div><h2><b aria-hidden="true">01</b>Pitch your idea</h2><p>Tell us who’s building, what you’ll test and roughly what the parts cost.</p></div>
+</div>
+<div class="pg-step">
+<svg aria-hidden="true" viewBox="0 0 132 110" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(9 66 54)"><path d="M29 9h65v86l-8-6-8 6-8-6-8 6-8-6-8 6-8-6-9 6z" fill="var(--paper)"/><path d="M41 25h17M41 40h23M74 40h8M41 51h23M74 51h8M41 62h41M41 74h16"/></g><circle cx="91" cy="76" r="25" fill="#bb0000"/><path d="M79 76l8 8 16-18" stroke="white" stroke-width="5"/><path d="M106 38l7-9m0 18 11-4M17 51H6"/></svg>
+<div><h2><b aria-hidden="true">02</b>Get approval</h2><p>Wait for written approval and payment instructions before buying parts. Save your receipts.</p></div>
+</div>
+<div class="pg-step">
+<svg aria-hidden="true" viewBox="0 0 132 110" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 38h91v49H21z" fill="var(--shade)"/><path d="M19 32h25l8-13h28l8 13h26a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V38a6 6 0 0 1 6-6z" fill="var(--paper)"/><path d="M14 47h105v29H14z" fill="var(--shade)"/><circle cx="66" cy="60" r="26" fill="var(--paper)"/><circle cx="66" cy="60" r="18" fill="#bb0000"/><path d="M56 59q1-8 9-9" stroke="white"/><path d="M23 31v-6h12v6M101 40h8M100 21l5-11m4 14 10-6" /></svg>
+<div><h2><b aria-hidden="true">03</b>Share the build</h2><p>Send a midpoint memo and a final summary. A paragraph or two with photos is plenty for each.</p></div>
+</div>
+</div>
+</section>
+<section class="pg-row pg-team">
+<svg class="pg-car" aria-hidden="true" viewBox="0 0 540 250" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g opacity=".48" stroke-width="1.4"><path d="M12 207H528M22 52H520M126 65V238M409 65V238" stroke-dasharray="10 6 2 6"/><path d="M126 226H409m-290 6 14-12m269 12 14-12M12 52h15m-8 0v155"/></g>
+<path d="M42 63h79v44H42zM48 72h66M48 88h66M65 107l24 46 21-46M122 136l94-81 52 101M175 147l40-92q6-14 13 0l20 72M224 51l-21 93M232 75l59 63"/>
+<path d="M74 147l64-32 61-20 43 27h47l27-18 60 16 111 58 21 2v12H140z" fill="#0f3460"/>
+<path d="M151 138l55-17 43 17h75l-26 40H169z" fill="#bb0000"/>
+<path d="M164 185h216M327 143l39 36m-53-13 65-30M449 175l34 13M463 189v-18l43 10 12 17h-71z" fill="#0f3460"/>
+<path d="M194 145l-7 22m16-22-7 22m16-22-7 22M38 157h25M32 173h36M84 116H49"/>
+<g transform="translate(126 161)"><circle r="45" fill="#0f3460"/><circle r="34" stroke-width="1.5"/><circle r="26"/><path d="M0-25V25M-22-13l44 26m0-26-44 26" stroke-width="5"/><circle r="9" fill="#bb0000"/></g><g transform="translate(409 161)"><circle r="45" fill="#0f3460"/><circle r="34" stroke-width="1.5"/><circle r="26"/><path d="M0-25V25M-22-13l44 26m0-26-44 26" stroke-width="5"/><circle r="9" fill="#bb0000"/></g>
+</svg>
+<div>
+<h2>Bring your team or start solo</h2>
+<p>Apply on your own, with friends or with a competition team like Formula SAE. Teams can be any size.</p>
+<p><strong>Keep the build open to all ASME members.</strong> Everyone who participates must join our chapter. It’s free.</p>
+<p><strong>Only Ohio State mechanical engineering majors can be on the funded roster.</strong></p>
+</div>
+</section>
+<section class="pg-row pg-faq">
+<div><h2>Grant questions</h2></div>
+<div>
+<details>
+<summary>Can I see a sample proposal?</summary>
+<div class="pg-example">
+<div class="pg-label">Desktop robot arm</div>
+<p>“My roommate and I want to build a robot arm that sorts blocks by color. Our first test is getting it to pick up the same block five times in a row without dropping it.”</p>
+<div class="pg-cost"><span>Servos and power supply</span><span>$95</span></div>
+<div class="pg-cost"><span>Controller and color sensor</span><span>$40</span></div>
+<div class="pg-cost"><span>Filament and hardware</span><span>$35</span></div>
+<div class="pg-cost"><span>Grant request</span><span>$170</span></div>
+</div>
+</details>
+<details>
+<summary>Can teammates apply separately?</summary>
+<div><p>Submit one proposal per project per academic year. The whole team shares the $300 cap. Each student can be on one funded roster per academic year. Continuing projects can reapply the next academic year.</p></div>
+</details>
+<details>
+<summary>When will I hear back?</summary>
+<div><p>We plan to accept proposals on a rolling basis and review them at the first officer meeting each month. We’re aiming for a decision within about 14 days of review. <!-- Update the award count here each year if set. -->Our annual budget determines how many projects we can fund.</p></div>
+</details>
+<details>
+<summary>What can the grant cover?</summary>
+<div><p>Parts, materials, electronics, sensors, machining, fabrication and 3D printing all qualify. Other sponsors can help, too. Only charge each expense once.</p><p>Leave out personal purchases, general-purpose personal equipment, food, drinks, travel, lodging, wages and competition fees.</p></div>
+</details>
+<details>
+<summary>How will ASME share my project?</summary>
+<div><p>We’ll feature funded builds here. You must let ASME photograph the project and share project photos on our website and social media. Credit ASME in competition mentions and sponsor lists. Our name is enough.</p><p>We may ask for extra updates. Presenting at a meeting is optional.</p></div>
+</details>
+<details>
+<summary>What if I need more time or the build fails?</summary>
+<div><p>Aim for one academic year, but take longer if needed. If your prototype drops the block every time, tell us what you learned. You won’t have to repay approved costs for a good-faith attempt.</p><p>If you abandon the project, tell us, stop spending and return unused funds to ASME. You own your project and are responsible for safety and compliance with laws and university rules.</p></div>
+</details>
+</div>
+</section>
+<div class="pg-end">
+<h2>Want to talk through an idea?</h2>
+<p>Email us at <a href="mailto:asme@osu.edu">asme@osu.edu</a></p>
+</div>
+</div>
