@@ -222,6 +222,14 @@ body > .asme-projects-page[data-gearly="projects"] .pg-shadow{transform-origin:3
 body > .asme-projects-page[data-gearly="projects"] a.pg-interest{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-top:16px;padding:13px 20px;border-radius:var(--asme-r-control,12px);background:var(--asme-c-accent);color:var(--asme-c-on-accent,#fff)!important;text-decoration:none!important;font:700 16px/1.4 var(--asme-font-body)}
 #page .entry-content .asme-projects-page a.pg-interest:hover,
 body > .asme-projects-page[data-gearly="projects"] a.pg-interest:hover{background:var(--asme-c-accent-strong,#900);text-decoration:underline!important}
+/* WordPress: disable Content Title in the page layout. Match Member Resources inside the theme's article padding. */
+#page .entry-content .asme-projects-page{margin-top:-13px}
+@media(max-width:980px){
+#page .entry-content .asme-projects-page{margin-top:-12px}
+}
+@media(max-width:768px){
+#page .entry-content .asme-projects-page{width:calc(100% - 24px)}
+}
 </style>
 <div class="asme-projects-page" data-gearly="projects">
 <section class="pg-intro">
