@@ -23,6 +23,28 @@
       .replace(/\b(?:yall|y’all|y'all)\b/gi, 'you').replace(/\b(?:u)\b/gi, 'you')
       .replace(/[,!\s]+(?:thanks|thank you|thx|ty|please)[!.\s]*$/i, '').trim();
   }
+  var cheer = 'I-O! Go Bucks! Even my gears are scarlet and gray.';
+  var jokes = [
+    'Why did the gear bring a résumé to the machine shop? It was looking for a position with more engagement.',
+    'My CAD professor asked if I had any constraints. I said, “Just the deadline.”',
+    'Why did the beam take a vacation? Too much stress and very little support.'
+  ];
+  var nextJoke = 0;
+  function hiddenReply(text) {
+    var prompt = text.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/^gearly[, ]+/, '').trim();
+    if (/^o[\s–—-]*h$/.test(prompt)) return cheer;
+    if (/^(?:tell me (?:a joke|an engineering joke|a gear joke)|engineering joke|gear joke)$/.test(prompt)) {
+      var joke = jokes[nextJoke];
+      nextJoke = (nextJoke + 1) % jokes.length;
+      return joke;
+    }
+    return null;
+  }
+  function replyPortrait(text) {
+    if (text === cheer) return 'gearly-celebrating-jump.webp';
+    if (jokes.includes(text)) return 'gearly-laughing-head.webp';
+    return 'gearly-neutral-head.webp';
+  }
   function socialReply(value) {
     var n=normalize(value).replace(/\b(?:gearly|gearley)\b/g,'').replace(/\s+/g,' ').trim();
     if(isGreeting(value))return 'Hey! 👋 Good to see you. What can I help you find—events, joining ASME, career tools, or something else on the website?';
@@ -292,7 +314,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     if(expectedScrollTop!==null && Math.abs(top-expectedScrollTop)<=2){updateLatestReply();return;}
     expectedScrollTop=null;readingEarlier=list.scrollHeight-list.clientHeight-top>24;updateLatestReply();
   }
-  function message(text,who,cards){trackFeedScroll();var imageCount=0;var item=el('div','gearly-message gearly-'+who);if(who==='bot'){var head=el('img','gearly-message-avatar');head.src=new URL('sprites/gearly-neutral-head.webp',base).href;head.alt='';head.width=28;head.height=28;item.prepend(head);}item.append(el('p','',text));array(cards).slice(0,5).forEach(function(card){if(!card || typeof card!=='object')return;var url=safeURL(card.url);if(!url)return;var a=el('a','gearly-card');a.href=url;
+  function message(text,who,cards){trackFeedScroll();var imageCount=0;var item=el('div','gearly-message gearly-'+who);if(who==='bot'){var head=el('img','gearly-message-avatar');head.src=new URL('sprites/'+replyPortrait(text),base).href;head.alt='';head.width=28;head.height=28;item.prepend(head);}item.append(el('p','',text));array(cards).slice(0,5).forEach(function(card){if(!card || typeof card!=='object')return;var url=safeURL(card.url);if(!url)return;var a=el('a','gearly-card');a.href=url;
       if(card.image && imageCount < 3){
         var src=safeURL(card.image.src);
         if(src && new URL(src).protocol === 'https:'){
@@ -454,7 +476,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var first=list.querySelector('.gearly-shortcut') || back;
     first.focus();
   }
-  function resetChat(){readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
+  function resetChat(){nextJoke=0;readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
   function startTour(goal){if(root.GearlyTour){close();root.GearlyTour.start(goal);}}
   function open(){if(!panel)return;var wasHidden=panel.hidden;if(root.GearlyTour && root.GearlyTour.clearSection)root.GearlyTour.clearSection();if(root.GearlyTour && root.GearlyTour.dismissOffer)root.GearlyTour.dismissOffer();panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');syncLauncherMotion();if(wasHidden && !readingEarlier)showLatestReply(false);input.focus({preventScroll:true});}
   function close(){if(!panel)return;panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');syncLauncherMotion();launcher.focus();}
@@ -594,7 +616,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var pageOverview=wantsPageHelp(text)?await pageHelp(text):null;
     if(requestGeneration!==conversationGeneration)return;
     if(pageOverview){privateTurn=false;message(text,'user');setAvatar('happy');if(await respond(pageOverview.text,pageOverview.cards,requestGeneration,started)){if(!state.pendingQuestion && !state.pendingSlot)setChips(pageOverview.chips);persist();}return;}
-    var casual=socialReply(text);
+    var casual=hiddenReply(text) || socialReply(text);
     if(casual){privateTurn=false;message(text,'user');setAvatar('happy');if(await respond(casual,[],requestGeneration,started)){if(!state.pendingQuestion && !state.pendingSlot)setChips(starterChips());persist();}return;}
     var plans=!state.pendingQuestion && !state.pendingSlot && !array(data.handoffTopics).some(function(topic){return contains(normalize(text),topic);})?planQuestions(data,text):[];
     if(plans.length){pendingEventTime=null;await answerQuestions(plans,text,requestGeneration,started);return;}

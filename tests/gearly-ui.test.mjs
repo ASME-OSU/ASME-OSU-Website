@@ -280,3 +280,20 @@ test('goal shortcuts lead to specific tools, point guidance and focused tours',a
    assert.equal(selected,'new member tour');
  } finally {dom.window.close();}
 });
+
+test('hidden cheers and jokes are exact requests with distinct Gearly poses',async()=>{
+  const dom=await start(),w=dom.window;
+  try {
+    const last=()=>Array.from(w.document.querySelectorAll('.gearly-bot')).pop();
+    await w.Gearly.ask('O-H!');
+    assert.match(last().textContent,/I-O!/);
+    assert.match(last().querySelector('img').src,/celebrating-jump/);
+    await w.Gearly.ask('Tell me a joke');
+    const first=last().textContent;
+    assert.match(last().querySelector('img').src,/laughing-head/);
+    await w.Gearly.ask('Gearly, tell me an engineering joke!');
+    assert.notEqual(last().textContent,first);
+    await w.Gearly.ask('O-H club meeting dates');
+    assert.doesNotMatch(last().textContent,/I-O!/);
+  } finally {dom.window.close();}
+});
