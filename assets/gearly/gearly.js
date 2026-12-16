@@ -256,7 +256,9 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var config=data.meta.launcherAnimation || {},timer,objectURL,blob,epoch=0,lastPlayed=0,playing=false,loading=false;
     var motion=root.matchMedia('(prefers-reduced-motion: reduce)');
     var face=el('img','gearly-avatar-image');face.alt='';face.width=72;face.height=72;face.src=still;launcher.prepend(face);
-    function eligible(){var connection=root.navigator.connection;return panel.hidden && !root.document.hidden && !motion.matches && !(connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType))) && !!config.path;}
+    var seasons=root.GearlySeasonController;
+    if(seasons)seasons.attach(launcher);
+    function eligible(){if(seasons && seasons.seasonal())return false;var connection=root.navigator.connection;return panel.hidden && !root.document.hidden && !motion.matches && !(connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType))) && !!config.path;}
     function stop(){epoch++;root.clearTimeout(timer);playing=false;loading=false;face.src=still;launcher.dataset.animating='false';launcher.dataset.motion=motion.matches?'reduced-motion':'idle';if(objectURL){root.URL.revokeObjectURL(objectURL);objectURL=null;}}
     async function play(){
       if(!eligible() || playing || loading)return;
@@ -276,7 +278,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     function greet(){if(!lastPlayed || Date.now()-lastPlayed>=60000)play();}
     launcher.addEventListener('mouseenter',greet);
     launcher.addEventListener('focusin',function(){if(launcher.matches(':focus-visible'))greet();});
-    syncLauncherMotion=stop;
+    syncLauncherMotion=function(){stop();if(seasons)seasons.paint();};
     root.document.addEventListener('visibilitychange',syncLauncherMotion);
     if(motion.addEventListener)motion.addEventListener('change',syncLauncherMotion);
     syncLauncherMotion();

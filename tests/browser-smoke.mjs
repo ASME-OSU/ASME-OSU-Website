@@ -462,17 +462,13 @@ test('Calendar feed outage offers a fallback and retry restores the upcoming lis
   assert.equal(await grid.getAttribute('aria-busy'), 'false');
 });
 
-test('Gearly resumes a saved tour on page load and waits for interaction on a fresh visit', { skip: live, timeout: 30_000 }, async t => {
-  const data = JSON.parse(read('assets/gearly/gearly-data.json'));
-  const index = data.tour.steps.findIndex(step => step.page === campusPressOrigin + '/asme/join/');
-  assert.ok(index > 0 && index < data.tour.steps.length - 1, 'Join is a tour stop with Back and Next');
-  const step = data.tour.steps[index];
+function gearlyFixture() {
   const contentTypes = new Map([
     ['js', 'application/javascript'], ['json', 'application/json'],
     ['css', 'text/css'], ['webp', 'image/webp']
   ]);
   const prefix = publishedPath + 'assets/gearly/';
-  const options = {
+  return {
     // The production tour validates the CampusPress origin. All requests are intercepted.
     pageOrigin: campusPressOrigin,
     mutate: markup => read('Gearly Embed.html') + markup,
@@ -480,13 +476,21 @@ test('Gearly resumes a saved tour on page load and waits for interaction on a fr
       if (url.origin !== pagesOrigin || !url.pathname.startsWith(prefix)) return false;
       const file = url.pathname.slice(prefix.length);
       const contentType = contentTypes.get(file.split('.').at(-1));
-      if (!contentType || !/^(?:sprites\/)?[\w.-]+$/.test(file)) return false;
+      if (!contentType || !/^(?:(?:sprites|seasonal)\/)?[\w.-]+$/.test(file)) return false;
       const asset = new URL('../assets/gearly/' + file, import.meta.url);
       if (!fs.existsSync(asset)) return false;
       await route.fulfill({ contentType, body: fs.readFileSync(asset), headers: { 'access-control-allow-origin': '*' } });
       return true;
     }
   };
+}
+
+test('Gearly resumes a saved tour on page load and waits for interaction on a fresh visit', { skip: live, timeout: 30_000 }, async t => {
+  const data = JSON.parse(read('assets/gearly/gearly-data.json'));
+  const index = data.tour.steps.findIndex(step => step.page === campusPressOrigin + '/asme/join/');
+  assert.ok(index > 0 && index < data.tour.steps.length - 1, 'Join is a tour stop with Back and Next');
+  const step = data.tour.steps[index];
+  const options = gearlyFixture();
   const resumed = await visit(t, 'join/', {
     ...options,
     sessionStorage: {
@@ -509,4 +513,34 @@ test('Gearly resumes a saved tour on page load and waits for interaction on a fr
   assert.equal(await fresh.locator('.gearly-tour-tip').count(), 0);
   await launcher.click();
   await fresh.getByRole('dialog', { name: 'Gearly website guide' }).waitFor();
+});
+
+test('Seasonal launcher survives guide takeover and limits winter greetings to once a day', {skip:live,timeout:30000}, async t=>{
+  const page=await visit(t,'',{...gearlyFixture(),clock:true,reducedMotion:'no-preference'});
+  await page.clock.fastForward(17*86400000);
+  const costume=page.locator('.gearly-costume');
+  await costume.waitFor({timeout:5000});
+  assert.match(await costume.getAttribute('src'),/Winter.webp/);
+  assert.equal(await page.locator('.gearly-season-note').isVisible(),true);
+  assert.equal(await page.locator('.gearly-snow').count(),1);
+  await page.clock.runFor(6500);
+  assert.equal(await page.locator('.gearly-season-note').isVisible(),false);
+  await page.clock.runFor(2800);
+  assert.equal(await costume.isVisible(),false);
+  await page.clock.runFor(1000);
+  assert.equal(await page.locator('.gearly-snow').count(),0);
+  await page.reload();
+  await page.waitForSelector('.gearly-costume[src*="Winter"]',{state:'attached',timeout:5000});
+  assert.equal(await costume.isVisible(),false);
+  await page.locator('.gearly-launcher').hover();
+  await page.waitForSelector('#gearly-panel',{state:'attached',timeout:5000});
+  assert.equal(await costume.isVisible(),true);
+  await page.mouse.move(1,1);
+  assert.equal(await costume.isVisible(),false);
+  await page.clock.fastForward(9*86400000);
+  await page.reload();
+  await costume.waitFor({timeout:5000});
+  assert.match(await costume.getAttribute('src'),/Finals.webp/);
+  await page.clock.runFor(11000);
+  assert.equal(await costume.isVisible(),true);
 });

@@ -126,3 +126,22 @@ html[data-theme=light] .gearly-root { --gearly-bg:#fff; --gearly-fg:#242228; --g
 .gear-symbol-2 {background-position:0 100%}
 .gear-symbol-3 {background-position:100% 100%}
 .gear-page-help {display:flex;flex-wrap:wrap;gap:6px}
+
+/* Keep the same button and focus target when switching costumes. */
+.gearly-dressed .gearly-avatar-image:not(.gearly-costume),
+.gearly-launcher .gearly-costume[hidden],
+.gearly-launcher .gearly-season-note[hidden],
+.gearly-launcher:has(.gearly-season-note:not([hidden])) .gearly-launcher-greeting { display:none; }
+.gearly-season-note { position:absolute; bottom:calc(100% + 10px); right:0; width:max-content; max-width:min(250px,75vw); padding:10px 14px; color:var(--gearly-fg); background:var(--gearly-bg); border:1px solid var(--gearly-border); border-radius:16px; font:600 14px/1.4 system-ui; box-shadow:0 5px 20px #0002; pointer-events:none; }
+.gearly-snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; mask-image:linear-gradient(90deg,transparent,#000); }
+.gearly-snow i { position:absolute; width:4px; height:4px; border-radius:50%; background:#fffc; animation:gearly-flake 9s linear infinite; }
+@keyframes gearly-flake { from { top:-5%; } to { top:105%; transform:translateX(25px); } }
+@media (prefers-reduced-motion: reduce) { .gearly-snow { display:none; } }
+body:has(> .gearly-tour-offer) .gearly-season-note { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .gearly-launcher.gearly-dressed .gearly-costume,
+  .gearly-launcher:not(.gearly-dressed) .gearly-avatar-image:not(.gearly-costume) {
+    animation:gearly-season-in .22s ease-out;
+  }
+}
+@keyframes gearly-season-in { from { opacity:.25; } to { opacity:1; } }

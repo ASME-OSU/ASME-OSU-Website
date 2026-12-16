@@ -32,6 +32,11 @@
   // The launcher floats in the lower-right corner on every screen size.
   document.body.append(host);
 
+  if (window.GearlySeason) {
+    window.GearlySeasonController = window.GearlySeason.create(asset);
+    window.GearlySeasonController.attach(launcher);
+  }
+
   var scriptLoads = new Map();
   var loading = null;
   var openRequested = false;
