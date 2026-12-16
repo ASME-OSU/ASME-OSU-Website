@@ -29,31 +29,50 @@
     'If you hear a little whirring, that’s me doing a victory lap.',
     'Thanks! I’m adding “runs well on compliments” to my spec sheet.'
   ];
-  var teasing = [
-    'Oof. Right in the bearings. What were you trying to find?',
-    'Let’s shift gears. Tell me what I missed and I’ll try again.'
-  ];
+  var reactions = {
+    useless: 'Ouch. What were you hoping I’d help with?',
+    mistake: 'I can get things wrong. Which part should I take another look at?',
+    suck: 'I’m a gear. You might be thinking of a vacuum pump. What went wrong?',
+    hate: 'Sounds like this has been frustrating. What happened?',
+    looks: 'I was designed for torque. The headshot was an afterthought.',
+    quiet: 'Got it. I’ll be here if you need me.',
+    boundary: 'Let’s keep it respectful. I’m happy to help if you tell me what you need.'
+  };
+  var lastWasInsult = false;
+  function directedReaction(line) {
+    // Only respond to a complete remark aimed at Gearly.
+    var insult = line.replace(/^(?:youre|you are|you r|ur|u r) (?:(?:so|really|very|a|an|such|pretty|freaking|fucking) )*/, '');
+    var directed = insult !== line;
+    var reply = null;
+    if (/^(?:shut up|shut the fuck up|stfu|go away|leave me alone)$/.test(line)) reply = reactions.quiet;
+    else if (/^(?:fuck you|screw you|f you)$/.test(line)) reply = reactions.boundary;
+    else if (/^(?:you|u) (?:really |fucking )?(?:suck|stink)$/.test(line)) reply = reactions.suck;
+    else if (/^i (?:really |fucking )?hate (?:you|u)$/.test(line)) reply = reactions.hate;
+    else if (directed && /^(?:ugly|hideous)$/.test(insult)) reply = reactions.looks;
+    else if ((directed && /^(?:stupid|dumb|idiot|moron|clueless)$/.test(insult)) || /^(?:stupid|dumb) (?:bot|robot)$/.test(line)) reply = reactions.mistake;
+    else if ((directed && /^(?:useless|worthless|loser|annoying|terrible|awful|bad|trash|garbage|the worst)$/.test(insult)) || line === 'bad bot') reply = reactions.useless;
+    if (lastWasInsult && reply && reply !== reactions.quiet) reply = reactions.boundary;
+    lastWasInsult = !!reply && reply !== reactions.quiet;
+    return reply;
+  }
   var gratitude = 'You’re welcome! Glad I could lend a hand. Or a wrench.';
   var apology = 'We’re good! Ready for a fresh start whenever you are.';
   var feedback = 'Sorry I missed the mark. What part should I try again?';
-  var praiseIndex = 0, teasingIndex = 0;
+  var praiseIndex = 0;
   function personalityReply(text) {
     // Only match complete messages. Leave questions and descriptions of other people alone.
     var line = text.toLowerCase().replace(/[’']/g,'').replace(/[.,!?]+/g,' ')
       .replace(/\s+/g,' ').trim().replace(/^(?:hey |hi )?gearly /,'').replace(/ gearly$/,'');
+    var reaction = directedReaction(line);
+    if (reaction) return reaction;
     if (/^(?:who (?:built|made|created|designed|programmed|coded) you|who(?:s| is) your (?:creator|maker|developer))$/.test(line)) return creatorNote;
     if (/^(?:thanks|thank you|thx|tysm|ty)(?: so much| a lot| for your help)?$/.test(line)) return gratitude;
     if (/^(?:sorry|im sorry|my bad)(?: for (?:that|being (?:mean|rude)))?$/.test(line)) return apology;
-    if (/^(?:that (?:didnt help|was wrong|wasnt helpful)|you (?:got it wrong|didnt help)|you(?:re| are) wrong)$/.test(line)) return feedback;
+    if (/^(?:that (?:didnt help|was wrong|wasnt helpful)|you (?:got it wrong|didnt help)|you(?:re| are) (?:wrong|rude|mean))$/.test(line)) return feedback;
     if (/^(?:(?:thanks|thank you) )?(?:(?:youre|you are|you r|ur|u r) (?:(?:so|really|very|the) )*(?:best|great|amazing|awesome|cool|cute|adorable|smart|kind|nice|helpful|sweet|funny|a legend|a good bot|a lifesaver)|you (?:rock|rule)|i (?:love|like|appreciate) you|good (?:bot|job)|great job|well done)$/.test(line)) {
       var compliment = praise[praiseIndex];
       praiseIndex = (praiseIndex + 1) % praise.length;
       return compliment;
-    }
-    if (/^(?:(?:youre|you are|you r|ur|u r) (?:(?:so|really|very|a|an) )*(?:stupid|dumb|idiot|loser|useless|annoying|ugly|terrible|awful|bad|trash|the worst|moron|mean|rude)|you (?:suck|stink)|i hate you|shut up|bad bot|(?:stupid|dumb) (?:bot|robot)|fuck you)$/.test(line)) {
-      var comeback = teasing[teasingIndex];
-      teasingIndex = (teasingIndex + 1) % teasing.length;
-      return comeback;
     }
     return null;
   }
@@ -80,7 +99,7 @@
   }
   function replyPortrait(text) {
     if (praise.includes(text) || text === gratitude || text === apology) return 'gearly-happy-head.webp';
-    if (teasing.includes(text)) return 'gearly-surprised-head.webp';
+    if (Object.values(reactions).includes(text)) return 'gearly-surprised-head.webp';
     if (text === creatorNote || text === favoriteTool) return 'gearly-winking-head.webp';
     if (text === cheer) return 'gearly-celebrating-jump.webp';
     if (jokes.includes(text)) return 'gearly-laughing-head.webp';
@@ -517,7 +536,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var first=list.querySelector('.gearly-shortcut') || back;
     first.focus();
   }
-  function resetChat(){praiseIndex=teasingIndex=nextJoke=0;readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
+  function resetChat(){lastWasInsult=false;praiseIndex=nextJoke=0;readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
   function startTour(goal){if(root.GearlyTour){close();root.GearlyTour.start(goal);}}
   function open(){if(!panel)return;var wasHidden=panel.hidden;if(root.GearlyTour && root.GearlyTour.clearSection)root.GearlyTour.clearSection();if(root.GearlyTour && root.GearlyTour.dismissOffer)root.GearlyTour.dismissOffer();panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');syncLauncherMotion();if(wasHidden && !readingEarlier)showLatestReply(false);input.focus({preventScroll:true});}
   function close(){if(!panel)return;panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');syncLauncherMotion();launcher.focus();}
@@ -636,6 +655,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     return null;
   }
   async function ask(text){if(!data)return;if(!panel.hidden)trackFeedScroll();open();text=String(text || '').trim().slice(0,500);if(!text)return;var requestGeneration=++conversationGeneration,started=Date.now();if(finishTyping)finishTyping();list.querySelectorAll('.gearly-shortcuts,.gear-start').forEach(function(node){node.remove();});list.querySelectorAll('.gearly-welcome').forEach(function(node){node.classList.remove('gearly-welcome');});input.value='';
+    var specialReply=hiddenReply(text);
     if(/^(?:cancel|never mind|nevermind|forget it|not now|no thanks|stop)(?: please)?$/.test(normalize(text))){
       privateTurn=false;pendingEventTime=null;message(text,'user');stopActivity();memberCandidates=[];clarifyQuestion=null;lastCards=[];
       state.pendingQuestion=null;delete state.pendingSlot;state.slots={};state.lastIntent=null;state.lastEntity=null;state.lastLiveSource=null;state.lastResult=[];delete state.eventContextId;
@@ -657,8 +677,8 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var pageOverview=wantsPageHelp(text)?await pageHelp(text):null;
     if(requestGeneration!==conversationGeneration)return;
     if(pageOverview){privateTurn=false;message(text,'user');setAvatar('happy');if(await respond(pageOverview.text,pageOverview.cards,requestGeneration,started)){if(!state.pendingQuestion && !state.pendingSlot)setChips(pageOverview.chips);persist();}return;}
-    var casual=hiddenReply(text) || socialReply(text);
-    if(casual){privateTurn=false;message(text,'user');setAvatar('happy');if(await respond(casual,[],requestGeneration,started)){if(!state.pendingQuestion && !state.pendingSlot)setChips(starterChips());persist();}return;}
+    var casual=specialReply || socialReply(text);
+    if(casual){privateTurn=false;message(text,'user');setAvatar(Object.values(reactions).includes(casual)?'idle':'happy');if(await respond(casual,[],requestGeneration,started)){if(casual===reactions.quiet)setChips([]);else if(!state.pendingQuestion && !state.pendingSlot)setChips(starterChips());persist();}return;}
     var plans=!state.pendingQuestion && !state.pendingSlot && !array(data.handoffTopics).some(function(topic){return contains(normalize(text),topic);})?planQuestions(data,text):[];
     if(plans.length){pendingEventTime=null;await answerQuestions(plans,text,requestGeneration,started);return;}
     var refinementText=text;if(pendingEventTime && pendingEventTime.expires>Date.now() && /^(?:am|pm)$/i.test(text.trim()))refinementText=pendingEventTime.direction+' '+pendingEventTime.clock+' '+text.trim();else if(pendingEventTime && pendingEventTime.expires>Date.now() && /^\d{1,2}(?::\d{2})?\s*(?:am|pm)$/i.test(text.trim()))refinementText=pendingEventTime.direction+' '+text.trim();pendingEventTime=null;

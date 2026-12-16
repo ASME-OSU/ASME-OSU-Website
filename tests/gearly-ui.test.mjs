@@ -317,3 +317,19 @@ test('creator clue and friendly reactions only answer standalone remarks',async(
     assert.doesNotMatch(last().textContent,/lend a hand/);
   } finally {dom.window.close();}
 });
+
+test('direct insults match their wording and a normal turn clears the boundary',async()=>{
+  const dom=await start(),w=dom.window;
+  try {
+    const ask=async text=>{await w.Gearly.ask(text);return [...w.document.querySelectorAll('.gearly-bot')].pop().textContent;};
+    assert.match(await ask('You suck, Gearly!'),/vacuum pump/);
+    assert.match(await ask('You are stupid'),/keep it respectful/);
+    assert.match(await ask('Shut up'),/here if you need me/);
+    assert.equal(w.document.querySelector('.gearly-chips').childElementCount,0);
+    assert.match(await ask('You are useless'),/hoping/);
+    await ask('Career tools');
+    assert.match(await ask('You are ugly'),/torque/);
+    assert.match(await ask('You are wrong'),/missed the mark/);
+    assert.doesNotMatch(await ask('I feel stupid'),/respectful|take another look/);
+  } finally {dom.window.close();}
+});
