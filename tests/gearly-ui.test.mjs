@@ -285,6 +285,11 @@ test('hidden cheers and jokes are exact requests with distinct Gearly poses',asy
   const dom=await start(),w=dom.window;
   try {
     const last=()=>Array.from(w.document.querySelectorAll('.gearly-bot')).pop();
+    await w.Gearly.ask('Gearly, what’s your favorite tool?');
+    assert.match(last().textContent,/metric Allen key/);
+    assert.match(last().querySelector('img').src,/winking-head/);
+    await w.Gearly.ask('What is your favorite tool for resume writing?');
+    assert.doesNotMatch(last().textContent,/metric Allen key/);
     await w.Gearly.ask('O-H!');
     assert.match(last().textContent,/I-O!/);
     assert.match(last().querySelector('img').src,/celebrating-jump/);

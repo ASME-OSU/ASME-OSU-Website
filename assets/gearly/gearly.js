@@ -23,6 +23,7 @@
       .replace(/\b(?:yall|y’all|y'all)\b/gi, 'you').replace(/\b(?:u)\b/gi, 'you')
       .replace(/[,!\s]+(?:thanks|thank you|thx|ty|please)[!.\s]*$/i, '').trim();
   }
+  var favoriteTool = 'A metric Allen key. It’s been holding me together since day one.';
   var cheer = 'I-O! Go Bucks! Even my gears are scarlet and gray.';
   var jokes = [
     'Why did the gear bring a résumé to the machine shop? It was looking for a position with more engagement.',
@@ -32,6 +33,7 @@
   var nextJoke = 0;
   function hiddenReply(text) {
     var prompt = text.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/^gearly[, ]+/, '').trim();
+    if (/^(?:what(?: is|['’]?s) your |your )favou?rite tool(?:,? gearly)?$/.test(prompt)) return favoriteTool;
     if (/^o[\s–—-]*h$/.test(prompt)) return cheer;
     if (/^(?:tell me (?:a joke|an engineering joke|a gear joke)|engineering joke|gear joke)$/.test(prompt)) {
       var joke = jokes[nextJoke];
@@ -41,6 +43,7 @@
     return null;
   }
   function replyPortrait(text) {
+    if (text === favoriteTool) return 'gearly-winking-head.webp';
     if (text === cheer) return 'gearly-celebrating-jump.webp';
     if (jokes.includes(text)) return 'gearly-laughing-head.webp';
     return 'gearly-neutral-head.webp';
