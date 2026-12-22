@@ -306,7 +306,7 @@ test('Inline sponsor form builds its own email draft from all five fields', { sk
 });
 
 for (const example of [
-  { name: 'light Join form label', path: 'join/', scheme: 'light', selector: '.join-form-heading .join-eyebrow' },
+  { name: 'light Join form label', path: 'join/', scheme: 'light', selector: '.join-field label, .join-field-hint, .join-step-toggle' },
   { name: 'dark About steps', path: 'aboutus/', scheme: 'dark', selector: '.about-semester-step > span' }
 ]) {
   test(example.name + ' passes text contrast', { timeout: 30_000 }, async t => {
@@ -390,7 +390,8 @@ test('newsletter preserves rejected input and advances focus only on confirmed s
   await status.filter({ hasText: 'could not be confirmed' }).waitFor();
   assert.equal(await email.inputValue(), 'browser.test@buckeyemail.osu.edu');
   await page.locator('.join-submit-button').click();
-  await status.filter({ hasText: 'successfully added' }).waitFor();
+  await page.locator('#joinNewsletterStep').filter({ hasText: 'Signed up' }).waitFor();
+  assert.match(await status.textContent(), /successfully added/);
   assert.equal(requests, 2);
   assert.equal(await page.locator('#joinGroupMeButton').evaluate(link => document.activeElement === link), true);
 });
@@ -422,13 +423,21 @@ test('Join marks the newsletter complete and unlocks the welcome card after Grou
   const newsletter = page.locator('#joinNewsletterStep');
   const groupMe = page.locator('#joinGroupMeStep');
   const welcome = page.locator('#asme-groupme-return .asme-return-confirm');
+  const welcomeStep = page.locator('#asme-groupme-return');
+  await welcomeStep.locator('.join-step-toggle').click();
   assert.equal(await welcome.innerText(), 'Join GroupMe first');
   assert.equal(await welcome.isDisabled(), true);
+  assert.match(await welcomeStep.locator('.join-step-toggle').innerText(), /Unlocks after GroupMe/);
+  await page.locator('#newsletter-signup .join-step-toggle').click();
 
   await fillNewsletter(page);
   await page.locator('.join-submit-button').click();
-  await page.locator('#asmeNewsletterStatus').filter({ hasText: 'successfully added' }).waitFor();
+  await newsletter.filter({ hasText: 'Signed up' }).waitFor();
+  assert.equal(await page.locator('#asmeNewsletterForm').isVisible(), false, 'step 1 closes');
   assert.equal(newsletterRequests, 1);
+  // The celebration script loads now and re-inserts the link that has focus.
+  await page.locator('#asme-celebration-experience').waitFor({ state: 'attached' });
+  await page.waitForFunction(() => document.activeElement?.id === 'joinGroupMeButton');
   assert.equal(await newsletter.evaluate(step => step.classList.contains('is-complete')), true);
   assert.equal(await groupMe.evaluate(step => step.classList.contains('is-ready')), true);
   assert.equal(await groupMe.evaluate(step => step.classList.contains('is-visited')), false);
@@ -444,6 +453,31 @@ test('Join marks the newsletter complete and unlocks the welcome card after Grou
   await popup.close();
   assert.equal(await groupMe.evaluate(step => step.classList.contains('is-visited')), true, 'GroupMe step is marked visited');
   await page.locator('#asme-groupme-return .asme-return-confirm:enabled').waitFor();
+  assert.equal(await page.locator('#joinGroupMeButton').isVisible(), false, 'step 2 closes');
+  assert.match(await welcomeStep.locator('.join-step-toggle').innerText(), /Ready for you/);
+});
+
+test('Join opens one step at a time, from the keyboard and from a link', { skip: live, timeout: 30_000 }, async t => {
+  for (const width of [375, 1440]) {
+    const page = await visit(t, 'join/', { width });
+    const rows = page.locator('.join-step-toggle');
+    const expanded = () => rows.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-expanded')).join());
+    assert.equal(await expanded(), 'true,false,false');
+    assert.equal(await page.locator('#joinGroupMeButton').isVisible(), false);
+    await rows.nth(1).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await expanded(), 'false,true,false');
+    assert.equal(await page.locator('#joinGroupMeButton').isVisible(), true, 'GroupMe is one press away before signing up');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'joinGroupMeButton');
+    await page.evaluate(() => { location.hash = '#asme-groupme-return'; });
+    await page.locator('.asme-return-confirm').waitFor();
+    assert.equal(await expanded(), 'false,false,true');
+    await page.evaluate(() => { location.hash = '#newsletter-signup'; });
+    await page.locator('#FIRSTNAME').waitFor();
+    assert.equal(await expanded(), 'true,false,false');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
 });
 
 test('Join uses a full-width submit and Calendar includes Subscribe in its header', { timeout: 30_000 }, async t => {

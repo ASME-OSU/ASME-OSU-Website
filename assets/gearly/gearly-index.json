@@ -145,60 +145,34 @@
         "dues"
       ],
       "headings": [
-        "Get connected with Ohio State's engineering community.",
+        "Join ASME at Ohio State.",
         "Join the newsletter.",
         "Quick updates.",
         "Get your welcome card.",
-        "Frequently Asked Questions"
+        "Frequently asked questions"
       ],
-      "text": "466+ Members 25+ Events / Year 2026 Chapter Achievement AwardASME recognition Join ASME OSU Get connected with Ohio State's engineering community. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways to get involved beyond attending events. 1 Email newsletterFull announcements 2 GroupMeFast updates 3Welcome cardYour Buckeye keepsake Step 1 · Email Newsletter Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help. Step 2 · GroupMe Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe Step 3 · Welcome cardGet your welcome card.Return after joining GroupMe to get your card and celebrate. Questions Frequently Asked Questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design, manufacturing, robotics, energy, aerospace, automotive, or professional development are welcome. Is there a membership fee? Joining the ASME OSU newsletter and GroupMe is free. ASME National membership is separate: freshmen and first-year students receive their first year free when they enter their expected graduation date during signup. Other students can use code SECTION at checkout for 25% off. Any costs for special events, trips, or optional activities will be shared ahead of time. What kinds of events does ASME OSU host? We host company info sessions, technical talks, networking events, socials, resume and career development events, leadership opportunities, and occasional collaborations with other student organizations. Can first-year students join? Yes. First-year students are encouraged to join early. ASME is a great way to meet other students, learn about engineering careers, and start building connections before internship recruiting begins. How will I hear about upcoming events? Sign up for the email newsletter for full announcements and join the ASME OSU GroupMe for quick reminders and day-of updates. You can also check the events calendar and follow ASME OSU on social media. How can I get more involved beyond attending events? Come to meetings, talk with current officers, volunteer at events, and watch for leadership applications or committee opportunities. We are always looking for students who want to help shape the chapter.",
+      "text": "466+ Members 25+ Events / Year 2026 Chapter Achievement AwardASME recognition Join ASME at Ohio State. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways to get involved beyond attending events. Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help. Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe Get your welcome card.Return after joining GroupMe to get your card and celebrate. Frequently asked questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design, manufacturing, robotics, energy, aerospace, automotive, or professional development are welcome. Is there a membership fee? Joining the ASME OSU newsletter and GroupMe is free. ASME National membership is separate: freshmen and first-year students receive their first year free when they enter their expected graduation date during signup. Other students can use code SECTION at checkout for 25% off. Any costs for special events, trips, or optional activities will be shared ahead of time. What kinds of events does ASME OSU host? We host company info sessions, technical talks, networking events, socials, resume and career development events, leadership opportunities, and occasional collaborations with other student organizations. Can first-year students join? Yes. First-year students are encouraged to join early. ASME is a great way to meet other students, learn about engineering careers, and start building connections before internship recruiting begins. How will I hear about upcoming events? Sign up for the email newsletter for full announcements and join the ASME OSU GroupMe for quick reminders and day-of updates. You can also check the events calendar and follow ASME OSU on social media. How can I get more involved beyond attending events? Come to meetings, talk with current officers, volunteer at events, and watch for leadership applications or committee opportunities. We are always looking for students who want to help shape the chapter.",
       "sections": [
         {
           "id": "join:[data-gearly='join-community']",
           "pageId": "join",
           "selector": "[data-gearly='join-community']",
-          "title": "Get connected with Ohio State's engineering community.",
-          "snippet": "Join ASME OSU Get connected with Ohio State's engineering community. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways t…",
+          "title": "Join ASME at Ohio State.",
+          "snippet": "Join ASME at Ohio State. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways to get involved beyond attending events.",
           "keywords": [
-            "get",
-            "connected",
-            "with",
+            "join",
+            "asme",
+            "at",
             "ohio",
-            "state",
-            "engineering",
-            "community"
+            "state"
           ]
         },
         {
-          "id": "join:#joinNewsletterStep",
+          "id": "join:#joinStepsStatus",
           "pageId": "join",
-          "selector": "#joinNewsletterStep",
+          "selector": "#joinStepsStatus",
           "title": "Join the newsletter.",
-          "snippet": "1 Email newsletterFull announcements",
-          "keywords": [
-            "join",
-            "the",
-            "newsletter"
-          ]
-        },
-        {
-          "id": "join:#joinGroupMeProgress",
-          "pageId": "join",
-          "selector": "#joinGroupMeProgress",
-          "title": "Join the newsletter.",
-          "snippet": "2 GroupMeFast updates",
-          "keywords": [
-            "join",
-            "the",
-            "newsletter"
-          ]
-        },
-        {
-          "id": "join:#joinWelcomeProgress",
-          "pageId": "join",
-          "selector": "#joinWelcomeProgress",
-          "title": "Join the newsletter.",
-          "snippet": "3Welcome cardYour Buckeye keepsake",
+          "snippet": "",
           "keywords": [
             "join",
             "the",
@@ -210,7 +184,7 @@
           "pageId": "join",
           "selector": "#newsletter-signup",
           "title": "Join the newsletter.",
-          "snippet": "Step 1 · Email Newsletter Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help.",
+          "snippet": "Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help.",
           "keywords": [
             "join",
             "the",
@@ -222,7 +196,7 @@
           "pageId": "join",
           "selector": "#joinGroupMeStep",
           "title": "Quick updates.",
-          "snippet": "Step 2 · GroupMe Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe",
+          "snippet": "Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe",
           "keywords": [
             "quick",
             "updates"
@@ -245,7 +219,7 @@
           "pageId": "join",
           "selector": "#asme-groupme-return",
           "title": "Get your welcome card.",
-          "snippet": "Step 3 · Welcome cardGet your welcome card.Return after joining GroupMe to get your card and celebrate.",
+          "snippet": "Get your welcome card.Return after joining GroupMe to get your card and celebrate.",
           "keywords": [
             "get",
             "your",
@@ -258,7 +232,7 @@
           "pageId": "join",
           "selector": "#asme-groupme-return-title",
           "title": "Get your welcome card.",
-          "snippet": "Step 3 · Welcome cardGet your welcome card.Return after joining GroupMe to get your card and celebrate.",
+          "snippet": "Get your welcome card.Return after joining GroupMe to get your card and celebrate.",
           "keywords": [
             "get",
             "your",
@@ -283,8 +257,8 @@
           "id": "join:[data-gearly='join-faq']",
           "pageId": "join",
           "selector": "[data-gearly='join-faq']",
-          "title": "Frequently Asked Questions",
-          "snippet": "Questions Frequently Asked Questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design,…",
+          "title": "Frequently asked questions",
+          "snippet": "Frequently asked questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design, manufacturing…",
           "keywords": [
             "frequently",
             "asked",

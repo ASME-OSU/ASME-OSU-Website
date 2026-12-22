@@ -21145,8 +21145,7 @@ html body #page .entry-content .asme-home .ah-hero {
   box-shadow: none;
 }
 
-.asme-join-page>section:nth-child(1)>div:nth-child(1),
-.asme-join-page>section:nth-child(1)>div:nth-child(2) {
+.asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat {
   position: relative;
   display: flex;
   text-align: center;
@@ -21170,9 +21169,9 @@ html body #page .entry-content .asme-home .ah-hero {
   text-transform: uppercase;
 }
 
-.asme-join-page>section:nth-child(1)>div:nth-child(2)::before,
-.asme-join-page>section:nth-child(1)>div:nth-child(2):hover::before,
-.asme-join-page>section:nth-child(1)>div:nth-child(2):focus-visible::before,
+.asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat~.join-proof-stat::before,
+.asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat~.join-proof-stat:hover::before,
+.asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat~.join-proof-stat:focus-visible::before,
 .asme-join-page .join-proof-award::before,
 .asme-join-page .join-proof-award:hover::before,
 .asme-join-page .join-proof-award:focus-visible::before {
@@ -21431,9 +21430,9 @@ html body #page .entry-content .asme-home .ah-hero {
 
 .asme-join-page .join-field>input {
   display: block;
-  height: 42px;
-  min-height: 42px;
-  max-height: 42px;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
   margin: 0;
   border-radius: 10px;
   font-family: "DM Sans",sans-serif;
@@ -21549,13 +21548,13 @@ html body #page .entry-content .asme-home .ah-hero {
   margin: 0 0 9px;
 }
 
-.asme-join-page>div:nth-child(2)>section:nth-child(2)>div:nth-child(2)>aside:nth-child(2)>div:nth-child(2)>p:nth-child(3) {
+.asme-join-page .join-process-area .join-groupme-step.join-groupme-card>.join-groupme-step-copy>h3+p {
   min-height: 0;
   max-height: none;
   margin: 0 0 18px;
 }
 
-.asme-join-page>div:nth-child(2)>section:nth-child(2)>div:nth-child(2)>aside:nth-child(2)>div:nth-child(2)>p:nth-child(4) {
+.asme-join-page .join-process-area .join-groupme-step.join-groupme-card>.join-groupme-step-copy>h3+p~p {
   min-height: 0;
   max-height: none;
   flex-direction: column;
@@ -21645,7 +21644,7 @@ html body #page .entry-content .asme-home .ah-hero {
   min-height: 0;
   max-height: none;
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
 }
 
@@ -21673,8 +21672,8 @@ html body #page .entry-content .asme-home .ah-hero {
   list-style: none;
   padding: 17px 50px 17px 18px;
   font-family: "DM Sans",sans-serif;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.35;
   transition: background-color 180ms ease,color 180ms ease;
 }
@@ -21687,7 +21686,7 @@ html body #page .entry-content .asme-home .ah-hero {
   right: 18px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--asme-c-accent);
+  color: var(--asme-c-link);
   font-size: 25px;
   font-weight: 800;
   line-height: 1;
@@ -21698,8 +21697,9 @@ html body #page .entry-content .asme-home .ah-hero {
   min-height: 0;
   max-height: none;
   margin: 0;
+  max-width: 75ch;
   padding: 0 18px 18px;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.65;
 }
 
@@ -21754,8 +21754,7 @@ html body #page .entry-content .asme-join-page .join-submit-button {
   text-align: center;
 }
 
-html body #page .entry-content .asme-join-page>section:nth-child(1)>div:nth-child(1),
-html body #page .entry-content .asme-join-page>section:nth-child(1)>div:nth-child(2) {
+html body #page .entry-content .asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat {
   min-width: 0!important;
   align-items: center!important;
   justify-content: center!important;
@@ -21828,8 +21827,7 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
 }
 
 @media (max-width: 699px) {
-  .asme-join-page>section:nth-child(1)>div:nth-child(1),
-  .asme-join-page>section:nth-child(1)>div:nth-child(2),
+  .asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat,
   .asme-join-page .join-proof-award {
     width: auto;
   }
@@ -21892,8 +21890,7 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
 }
 
 @media (max-width: 900px) {
-  .asme-join-page>section:nth-child(1)>div:nth-child(1),
-  .asme-join-page>section:nth-child(1)>div:nth-child(2),
+  .asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat,
   .asme-join-page .join-proof-award {
     flex: 0 1 auto;
   }
@@ -21912,7 +21909,7 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
   }
 
   .asme-join-page .join-faq-heading>h2 {
-    font-size: 30px;
+    font-size: var(--asme-text-2xl);
   }
 
 }
@@ -21995,8 +21992,7 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
 }
 
 @media (min-width: 901px) {
-  .asme-join-page>section:nth-child(1)>div:nth-child(1),
-  .asme-join-page>section:nth-child(1)>div:nth-child(2) {
+  .asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat {
     flex: 1 1 0;
   }
 
@@ -22018,7 +22014,7 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
   }
 
   .asme-join-page .join-faq-heading>h2 {
-    font-size: 38px;
+    font-size: var(--asme-text-2xl);
   }
 
 }
@@ -22108,7 +22104,7 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
     grid-template-columns: 34px 46px minmax(0,1fr);
   }
 
-  .asme-join-page>div:nth-child(2)>section:nth-child(2)>div:nth-child(2)>aside:nth-child(2)>div:nth-child(2)>p:nth-child(4) {
+  .asme-join-page .join-process-area .join-groupme-step.join-groupme-card>.join-groupme-step-copy>h3+p~p {
     transform: translateY(14px);
   }
 
@@ -22231,8 +22227,8 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
     color: #526277;
   }
 
-  .asme-join-page>div:nth-child(2)>section:nth-child(2)>div:nth-child(2)>aside:nth-child(2)>div:nth-child(2)>p:nth-child(3),
-  .asme-join-page>div:nth-child(2)>section:nth-child(2)>div:nth-child(2)>aside:nth-child(2)>div:nth-child(2)>p:nth-child(4) {
+  .asme-join-page .join-process-area .join-groupme-step.join-groupme-card>.join-groupme-step-copy>h3+p,
+  .asme-join-page .join-process-area .join-groupme-step.join-groupme-card>.join-groupme-step-copy>h3+p~p {
     color: #53677e;
   }
 
@@ -22269,9 +22265,9 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
     color: var(--asme-c-heading)!important;
   }
 
-  html body #page .entry-content .asme-join-page>section:nth-child(1)>div:nth-child(2):hover::before,
-  html body #page .entry-content .asme-join-page>section:nth-child(1)>div:nth-child(2):focus-visible::before,
-  html body #page#page .entry-content .asme-join-page>section:nth-child(1)>div:nth-child(2)::before,
+  html body #page .entry-content .asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat~.join-proof-stat:hover::before,
+  html body #page .entry-content .asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat~.join-proof-stat:focus-visible::before,
+  html body #page#page .entry-content .asme-join-page>.join-stats-bar.join-stats-bar>.join-proof-stat~.join-proof-stat::before,
   html body #page#page .entry-content .asme-join-page .join-proof-award::before,
   html body #page#page .entry-content .asme-join-page .join-proof-award:hover::before,
   html body #page#page .entry-content .asme-join-page .join-proof-award:focus-visible::before {
@@ -22460,8 +22456,8 @@ html body #page#page .entry-content .asme-join-page .join-groupme-button {
     color: #dbe9f8!important;
   }
 
-  .asme-join-page>div:nth-child(2)>section:nth-child(2)>div:nth-child(2)>aside:nth-child(2)>div:nth-child(2)>p:nth-child(3),
-  .asme-join-page>div:nth-child(2)>section:nth-child(2)>div:nth-child(2)>aside:nth-child(2)>div:nth-child(2)>p:nth-child(4) {
+  .asme-join-page .join-process-area .join-groupme-step.join-groupme-card>.join-groupme-step-copy>h3+p,
+  .asme-join-page .join-process-area .join-groupme-step.join-groupme-card>.join-groupme-step-copy>h3+p~p {
     color: #bdcada!important;
   }
 
@@ -22640,8 +22636,21 @@ body #page .asme-join-page .join-faq-item[open] summary::after {
 
 }
 
-body #page .asme-join-page .join-field:focus-within label {
-  color: #ef4444!important;
+/* A field in use gets the standard ring; red is kept for a field to correct. */
+#page .asme-join-page .join-field>input:focus-visible {
+  outline: 3px solid var(--asme-c-focus)!important;
+  outline-offset: 3px!important;
+  box-shadow: none!important;
+}
+
+#page .asme-join-page .join-field>input:user-invalid {
+  border-color: #c8102e!important;
+}
+
+@media (prefers-color-scheme: dark) {
+  #page .asme-join-page .join-field>input:user-invalid {
+    border-color: #ff8090!important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22798,7 +22807,7 @@ html body #page .entry-content .asme-join-page .join-submit-button:disabled:hove
    readable size at every width; phones get a slightly smaller step and keep
    each label on one line. */
 html body #page#page .entry-content .asme-join-page .join-stats-bar .join-proof-label {
-  font-size: 11.5px !important;
+  font-size: 12px !important;
 }
 
 html body #page#page .entry-content .asme-join-page .join-stats-bar .join-award-copy > strong {
@@ -22806,7 +22815,7 @@ html body #page#page .entry-content .asme-join-page .join-stats-bar .join-award-
 }
 
 html body #page#page .entry-content .asme-join-page .join-stats-bar .join-award-copy > small {
-  font-size: 11px !important;
+  font-size: 12px !important;
 }
 
 @media (max-width: 767px) {

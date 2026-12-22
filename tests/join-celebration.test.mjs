@@ -28,14 +28,12 @@ for (const formatted of [false, true]) {
       const paragraph = window.document.createElement('p');
       link.before(paragraph);
       paragraph.append(link, window.document.createElement('br'), helper);
-      const progress = window.document.querySelector('.join-flow-progress');
-      const progressWrap = window.document.createElement('p');
-      progress.appendChild(progressWrap);
-      progressWrap.append(progress.querySelector('.join-flow-progress-line'), progress.querySelector('#joinGroupMeProgress'));
     }
     assert.doesNotThrow(() => window.eval(source));
     assert.ok(window.document.querySelector('#joinWelcomeProgress'));
-    assert.equal(window.document.querySelector('#joinGroupMeProgress').parentElement.className, 'join-flow-progress');
+    for (const id of ['joinNewsletterStep', 'joinGroupMeProgress', 'joinWelcomeProgress']) {
+      assert.equal(window.document.getElementById(id).parentElement.className, 'join-step-toggle', id + ' stays in its row');
+    }
     assert.ok(window.document.querySelector('.asme-return-confirm').disabled);
     assert.equal(link.parentElement, copy);
     assert.equal(link.href, destination);
