@@ -260,7 +260,12 @@ test('Sponsor tier modal preselects the tier, builds a draft, and traps and rest
   const company = form.locator('#sif-modal-company');
   const draft = form.locator('.sponsor-form-submit');
 
+  // On a phone each tier is a closed row: its button shows once the row is opened.
+  const openRow = tier => page.locator(`.sponsor-tier-card--${tier} .sponsor-tier-toggle`).click();
+
   assert.equal(await modal.isHidden(), true);
+  assert.equal(await opener.isHidden(), true);
+  await openRow('scarlet');
   await opener.click();
   assert.equal(await modal.isVisible(), true);
   assert.equal(await html.evaluate(node => node.classList.contains('sponsor-modal-open')), true);
@@ -282,6 +287,7 @@ test('Sponsor tier modal preselects the tier, builds a draft, and traps and rest
   assert.equal(await html.evaluate(node => node.classList.contains('sponsor-modal-open')), false);
   assert.equal(await opener.evaluate(button => document.activeElement === button), true);
 
+  await openRow('gray');
   await otherOpener.click();
   assert.equal(await form.locator('#sif-modal-tier').inputValue(), await otherOpener.getAttribute('data-sponsor-tier'));
   await page.keyboard.press('Escape');

@@ -24,16 +24,6 @@
       "tier": "Brutus"
     },
     {
-      "id": "hrst",
-      "name": "HRST, Inc.",
-      "aliases": [
-        "HRST, Inc.",
-        "HRST",
-        "hrst"
-      ],
-      "tier": "Gray"
-    },
-    {
       "id": "osu-college-of-engineering",
       "name": "OSU College of Engineering",
       "aliases": [
@@ -57,15 +47,6 @@
       "aliases": [
         "LyondellBasell",
         "lyondellbasell"
-      ],
-      "tier": "Buckeye"
-    },
-    {
-      "id": "cmta",
-      "name": "CMTA",
-      "aliases": [
-        "CMTA",
-        "cmta"
       ],
       "tier": "Buckeye"
     },
@@ -95,6 +76,25 @@
         "r r i c associates"
       ],
       "tier": "Scarlet"
+    },
+    {
+      "id": "hrst",
+      "name": "HRST, Inc.",
+      "aliases": [
+        "HRST, Inc.",
+        "HRST",
+        "hrst"
+      ],
+      "tier": "Gray"
+    },
+    {
+      "id": "cmta",
+      "name": "CMTA",
+      "aliases": [
+        "CMTA",
+        "cmta"
+      ],
+      "tier": "Gray"
     },
     {
       "id": "nasa",
@@ -289,21 +289,6 @@
       ]
     },
     {
-      "name": "Gray",
-      "companies": [
-        {
-          "id": "hrst",
-          "name": "HRST, Inc.",
-          "aliases": [
-            "HRST, Inc.",
-            "HRST",
-            "hrst"
-          ],
-          "tier": "Gray"
-        }
-      ]
-    },
-    {
       "name": "Block O",
       "companies": [
         {
@@ -335,15 +320,6 @@
           "aliases": [
             "LyondellBasell",
             "lyondellbasell"
-          ],
-          "tier": "Buckeye"
-        },
-        {
-          "id": "cmta",
-          "name": "CMTA",
-          "aliases": [
-            "CMTA",
-            "cmta"
           ],
           "tier": "Buckeye"
         }
@@ -378,6 +354,30 @@
             "r r i c associates"
           ],
           "tier": "Scarlet"
+        }
+      ]
+    },
+    {
+      "name": "Gray",
+      "companies": [
+        {
+          "id": "hrst",
+          "name": "HRST, Inc.",
+          "aliases": [
+            "HRST, Inc.",
+            "HRST",
+            "hrst"
+          ],
+          "tier": "Gray"
+        },
+        {
+          "id": "cmta",
+          "name": "CMTA",
+          "aliases": [
+            "CMTA",
+            "cmta"
+          ],
+          "tier": "Gray"
         }
       ]
     },

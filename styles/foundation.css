@@ -368,6 +368,12 @@ h3 {
   content: "\2009\2197" / "";
 }
 
+.entry-content :is(h2, h3, h4) a[target="_blank"]:not([class])::after {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7em;
+  font-weight: 500;
+}
+
 /* Room below the last content on phones, so the round Gearly button never
    covers a control that cannot be scrolled clear of it. */
 @media (max-width: 768px) {

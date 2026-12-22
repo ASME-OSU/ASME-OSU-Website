@@ -33,3 +33,15 @@ test('Company Partners run on three belts: outer rows one way, middle row the ot
   assert.equal(all.length, 18);
   assert.equal(new Set(all).size, all.length, 'each partner appears once in the real lists');
 });
+
+test('featured sponsors print the same tier in words as on their badge, with descriptions written open', () => {
+  const document = load();
+  const cards = [...document.querySelectorAll('.sponsors-lower-tier-row > .sponsor-card')];
+  assert.equal(cards.length, 8);
+  for (const card of cards) {
+    const badge = card.querySelector('.sponsor-card-tier-badge').getAttribute('alt').replace(' tier badge', '');
+    assert.equal(card.querySelector('.sponsor-card__tier').textContent, `${badge} sponsor`);
+    assert.ok(card.querySelector('details.sponsor-card__about').open);
+  }
+  assert.equal(document.querySelector('h2#featured-sponsors').textContent, 'Featured Sponsors');
+});

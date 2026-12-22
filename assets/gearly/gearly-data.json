@@ -1903,15 +1903,6 @@
         ]
       },
       {
-        "id": "hrst",
-        "name": "HRST, Inc.",
-        "aliases": [
-          "HRST, Inc.",
-          "HRST",
-          "hrst"
-        ]
-      },
-      {
         "id": "osu-college-of-engineering",
         "name": "OSU College of Engineering",
         "aliases": [
@@ -1936,14 +1927,6 @@
         ]
       },
       {
-        "id": "cmta",
-        "name": "CMTA",
-        "aliases": [
-          "CMTA",
-          "cmta"
-        ]
-      },
-      {
         "id": "caterpillar",
         "name": "Caterpillar",
         "aliases": [
@@ -1965,6 +1948,23 @@
         "aliases": [
           "R.R.I.C. Associates",
           "r r i c associates"
+        ]
+      },
+      {
+        "id": "hrst",
+        "name": "HRST, Inc.",
+        "aliases": [
+          "HRST, Inc.",
+          "HRST",
+          "hrst"
+        ]
+      },
+      {
+        "id": "cmta",
+        "name": "CMTA",
+        "aliases": [
+          "CMTA",
+          "cmta"
         ]
       },
       {
