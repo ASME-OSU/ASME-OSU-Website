@@ -164,3 +164,51 @@ for (const outcome of ['empty', 'paused', 'error']) {
      assert.equal(w.document.querySelector('#asmeLeaderboardRows').getAttribute('aria-busy'),'false');
    } finally {dom.window.close();}
  });
+
+test('choosing a row marks it, moves focus to the dashboard, and rows are named by their visible text', async () => {
+  const { dom, w, reply } = setup();
+  try {
+    await tick();
+    reply('System_Status', [['system_status', 'LIVE']]);
+    reply('Point_Values_Public', []);
+    await tick();
+    reply('Leaderboard_Public', [
+      [1, 'Alex A.', 'Fall 2026', 50, 2, 'Active', '2026-10-14'],
+      [2, 'Alex B.', 'Fall 2026', 40, 3, 'Active', '2026-10-15']
+    ]);
+    await tick();
+    const d = w.document;
+    const [first, second] = d.querySelectorAll('.asme-leaderboard-row');
+    assert.equal(first.hasAttribute('aria-label'), false);
+    assert.match(first.textContent, /Rank 1.*Alex A\..*2 events.*50 pts.*View member dashboard/);
+    assert.equal(first.querySelector('.asme-leaderboard-chevron').getAttribute('aria-hidden'), 'true');
+    first.click();
+    second.focus();
+    second.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    assert.equal(first.hasAttribute('aria-current'), false);
+    assert.equal(second.getAttribute('aria-current'), 'true');
+    assert.equal(d.activeElement, d.querySelector('#member-dashboard h2'));
+    const search = d.querySelector('#asmeMemberSearch');
+    search.value = ''; search.dispatchEvent(new w.Event('input'));
+    assert.equal(d.querySelector('.asme-leaderboard-row[aria-current]'), null);
+  } finally { dom.window.close(); }
+});
+
+test('one status badge remains, beside the leaderboard, with old or new page markup', async () => {
+  const { dom, w, reply } = setup();
+  try {
+    await tick();
+    reply('System_Status', [['system_status', 'LIVE']]);
+    assert.equal(w.document.querySelector('#asmePointsStatusBadge'), null);
+  } finally { dom.window.close(); }
+  const old = new JSDOM(page.replace('</h1>', '</h1><span id="asmePointsStatusBadge">Testing</span>'), { runScripts: 'outside-only', url: 'https://example.com/' });
+  try {
+    old.window.matchMedia = () => ({ matches: true });
+    old.window.requestAnimationFrame = () => 0;
+    old.window.fetch = () => new Promise(() => {});
+    old.window.eval(script);
+    old.window.document.dispatchEvent(new old.window.Event('DOMContentLoaded'));
+    assert.equal(old.window.document.querySelector('#asmePointsStatusBadge'), null);
+    assert.ok(old.window.document.querySelector('#asmeLeaderboardStatus'));
+  } finally { old.window.close(); }
+});

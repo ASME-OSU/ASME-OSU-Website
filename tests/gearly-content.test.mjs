@@ -94,3 +94,13 @@ test('officer builder shares parser and check mode rejects a stale snapshot', as
     assert.match(stale.stderr, /snapshot is stale/);
   } finally { await fs.rm(directory, { recursive: true, force: true }); }
 });
+
+test('the page markup may use names as h3 headings with class-marked roles, or the older h3 role and h4 name', async () => {
+  const card = inner => `<section class="lb-current-year"><h2>2026–2027 Executive Board</h2><div class="team-grid"><article class="team-person">${inner}</article></div></section>`;
+  const read = inner => api.parseLeadership(new JSDOM(card(inner)).window.document, []).current.officers[0];
+  const next = read('<p class="team-role role-combined">Vice President<span class="role-separator"> / </span><span class="role-subtitle">Corporate Liaison</span></p><h3 class="officer-name">Alex A.</h3>');
+  const old = read('<h3 aria-label="Vice President / Corporate Liaison">Vice President<span>Corporate Liaison</span></h3><h4>Alex A.</h4>');
+  assert.deepEqual(next, old);
+  assert.equal(next.role, 'Vice President / Corporate Liaison');
+  assert.equal(next.name, 'Alex A.');
+});

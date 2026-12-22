@@ -3,7 +3,7 @@
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
    by hand from here on and verify with npm run visual:compare. */
 .asme-leadership .lb-past-years {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--asme-c-border);
   padding-top: 32px;
 }
 
@@ -203,6 +203,10 @@ body.archive #page article .entry-content figure {
   html body #page .entry-content .asme-leadership > .role-guide {
     margin-top: 32px !important;
     margin-bottom: 32px !important;
+  }
+
+  html body #page .entry-content .asme-leadership > details.role-guide {
+    margin-bottom: 0 !important;
   }
 
   html body #page .entry-content .asme-leadership > .archive {

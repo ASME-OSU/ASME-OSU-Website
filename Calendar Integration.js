@@ -100,14 +100,6 @@
     return dateText + ' · ' + startTime + (endTime ? '–' + endTime : '');
   }
 
-  // True when a description only says the title's words again ("Ice Skating"
-  // under "ASME ice skating event").
-  function repeatsTitle(description, title) {
-    function words(value) { return value.toLowerCase().match(/[a-z0-9]+/g) || []; }
-    var inTitle = words(title);
-    return words(description).every(function (word) { return inTitle.indexOf(word) !== -1; });
-  }
-
   function renderHome(events) {
     var title = document.getElementById('asmeFeaturedTitle');
     var description = document.getElementById('asmeFeaturedDescription');
@@ -144,7 +136,7 @@
     var event = events[0];
     title.textContent = cleanText(event.title) || 'Upcoming ASME Event';
     description.textContent = cleanText(event.description);
-    description.hidden = !description.textContent || repeatsTitle(description.textContent, title.textContent);
+    description.hidden = !description.textContent;
     date.textContent = formatEventDate(event);
     location.textContent = cleanText(event.location);
     location.hidden = !location.textContent;

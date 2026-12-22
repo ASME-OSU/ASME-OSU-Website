@@ -26788,18 +26788,18 @@ html body:is(.error404, .search-no-results) #page .asme-not-found .asme-not-foun
 html body.search #page .page-header {
   box-sizing: border-box;
   margin: 0 0 16px;
-  padding: 24px !important;
+  padding: 24px;
   border: 1px solid var(--asme-c-border);
   border-radius: var(--asme-r-card);
   background: var(--asme-c-surface) !important;
-  color: var(--asme-c-heading) !important;
+  color: var(--asme-c-heading);
 }
 
 html body.search #page .page-header .page-title {
   margin: 0;
   color: var(--asme-c-heading) !important;
-  font-size: var(--asme-text-2xl) !important;
-  line-height: var(--asme-leading-tight) !important;
+  font-size: var(--asme-text-2xl);
+  line-height: var(--asme-leading-tight);
   overflow-wrap: anywhere;
 }
 
@@ -26818,16 +26818,16 @@ html body.search #page article .entry-title a {
 }
 
 html body.search #page article .entry-summary {
-  margin: 8px 0 0 !important;
-  padding: 0 !important;
+  margin: 8px 0 0;
+  padding: 0;
   color: var(--asme-c-readable-muted);
-  font-size: 16px !important;
-  line-height: 1.6 !important;
+  font-size: 16px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
 html body.search #page article .entry-summary p {
-  margin: 0 !important;
+  margin: 0;
 }
 
 html body:is(.search, .single-post) #page article .entry-header {
@@ -26837,8 +26837,8 @@ html body:is(.search, .single-post) #page article .entry-header {
 /* Keep cards off the screen edge on phones, and off the sidebar beside them. */
 @media (max-width: 768px) {
   html body:is(.search, .single-post) #page .site-main {
-    box-sizing: border-box !important;
-    width: 100% !important;
+    box-sizing: border-box;
+    width: 100%;
     margin: 16px 0 0 !important;
     padding: 0 12px !important;
   }
@@ -26852,13 +26852,13 @@ html body:is(.search, .single-post) #page article .entry-header {
 
 @media (min-width: 769px) {
   html body.search #page .sidebar .inside-right-sidebar {
-    margin-left: 20px !important;
+    margin-left: 20px;
   }
 
   html body.single-post #page .site-main {
-    box-sizing: border-box !important;
+    box-sizing: border-box;
     margin: 32px 0 0 !important;
-    padding: 0 20px !important;
+    padding: 0 20px;
   }
 }
 
@@ -26909,25 +26909,25 @@ html body #page#page article .tags-links a {
 
 /* Page numbers: one size in light and dark, wrapping on narrow phones. */
 html body #page .paging-navigation {
-  background: transparent !important;
+  background: transparent;
 }
 
 html body #page .paging-navigation .nav-links {
-  display: flex !important;
-  justify-content: center !important;
+  display: flex;
+  justify-content: center;
   gap: 8px !important;
   margin: 0 auto;
-  flex-wrap: wrap !important;
+  flex-wrap: wrap;
   max-width: 100%;
   box-sizing: border-box;
 }
 
 html body #page .paging-navigation .nav-links .page-numbers {
-  justify-content: center !important;
+  justify-content: center;
   gap: 6px;
   box-sizing: border-box;
   min-width: 44px !important;
-  height: 44px !important;
+  height: 44px;
   padding: 0 10px !important;
   font-size: 16px !important;
 }
@@ -26967,8 +26967,8 @@ html body.single-post #page article .featured-image,
 html body.single-post #page article .featured-image img {
   width: auto !important;
   height: auto !important;
-  max-width: 100% !important;
-  max-height: 640px !important;
+  max-width: 100%;
+  max-height: 640px;
   background: transparent !important;
   object-fit: contain !important;
 }
@@ -26983,8 +26983,8 @@ html body.single-post #page article .entry-content img {
 }
 
 html body.single-post #page article .entry-content img {
-  max-width: 100% !important;
-  height: auto !important;
+  max-width: 100%;
+  height: auto;
 }
 
 /* The script marks a header image that the post's text shows again. */
