@@ -99,19 +99,19 @@ Both hosts returned matching content types and `Access-Control-Allow-Origin: *` 
 
    | Field and line | Current value | New value |
    | --- | --- | --- |
-   | Header Tag (high priority), main stylesheet `href` | `P + ASME%20Custom%20CSS.min.css?v=20261213-belt1` | `J + ASME%20Custom%20CSS.min.css` |
-   | Header Tag, footer integration `src` | `P + Footer%20Integration.js?v=20261210-testimonials1` | `J + Footer%20Integration.js` |
-   | Header Tag, header stylesheet preload `href` and Footer, header stylesheet `href` | `P + Header.css?v=20261212-polish1` | `J + Header.css` |
-   | Header Tag, header script preload `href` and Footer, header script `src` | `P + Header%20Integration.js?v=20261208-wide1` | `J + Header%20Integration.js` |
-   | Footer, points loader `pointsScript.src` | `P + Member%20Points%20Integration.js?v=20261117-audit1` | `J + Member%20Points%20Integration.js` |
-   | Footer, calendar loader `calendarScript.src` | `P + Calendar%20Integration.js?v=20261212-countdown1` | `J + Calendar%20Integration.js` |
-   | Footer, Gearly stylesheet `href` | `P + assets/gearly/gearly.css?v=20261212-wave1` | `J + assets/gearly/gearly.css` |
-   | Footer, Gearly bootstrap `src` | `P + assets/gearly/gearly-bootstrap.js?v=20261212-wave1` | `J + assets/gearly/gearly-bootstrap.js` |
+   | Header Tag (high priority), main stylesheet `href` | `P + ASME%20Custom%20CSS.min.css?v=20261222-audit1` | `J + ASME%20Custom%20CSS.min.css` |
+   | Header Tag, footer integration `src` | `P + Footer%20Integration.js?v=20261222-audit1` | `J + Footer%20Integration.js` |
+   | Header Tag, header stylesheet preload `href` and Footer, header stylesheet `href` | `P + Header.css?v=20261222-audit1` | `J + Header.css` |
+   | Header Tag, header script preload `href` and Footer, header script `src` | `P + Header%20Integration.js?v=20261222-audit1` | `J + Header%20Integration.js` |
+   | Footer, points loader `pointsScript.src` | `P + Member%20Points%20Integration.js?v=20261222-audit1` | `J + Member%20Points%20Integration.js` |
+   | Footer, calendar loader `calendarScript.src` | `P + Calendar%20Integration.js?v=20261222-audit1` | `J + Calendar%20Integration.js` |
+   | Footer, Gearly stylesheet `href` | `P + assets/gearly/gearly.css?v=20261222-audit1` | `J + assets/gearly/gearly.css` |
+   | Footer, Gearly bootstrap `src` | `P + assets/gearly/gearly-bootstrap.js?v=20261222-audit1` | `J + assets/gearly/gearly-bootstrap.js` |
 
    The two prefixes are concatenated directly with each path. For example, at the measured commit the stylesheet URL is `https://cdn.jsdelivr.net/gh/ASME-OSU/ASME-OSU-Website@6443775cbb83132f816b1ff34bdd2642001c55cf/ASME%20Custom%20CSS.min.css`.
 
 3. If moving the responsive footer photos in the same release, change only `photoBase` in the Footer box from `P + assets/optimized/home/` to `J + assets/optimized/home/`. Leave the filename and width lists in place. The first hero image already in the Home page HTML stays on its existing URL unless the page block is updated separately.
-4. Join and Gallery scripts live in page HTML. A later migration of those entrypoints uses the matching page editor, following the [CampusPress publishing guide](campuspress-publishing.md). The three URL replacements are `P + Join%20Page%20Integration.js?v=20261117-audit1` → `J + Join%20Page%20Integration.js`, `P + celebration.js?v=20261213-ipad1` → `J + celebration.js`, and `P + Gallery%20Integration.js?v=20260912-date-taken1` → `J + Gallery%20Integration.js`. Keep the calendar, gallery and points feed endpoints on GitHub Pages.
+4. Join and Gallery scripts live in page HTML. A later migration of those entrypoints uses the matching page editor, following the [CampusPress publishing guide](campuspress-publishing.md). The three URL replacements are `P + Join%20Page%20Integration.js?v=20261222-steps1` → `J + Join%20Page%20Integration.js`, `P + celebration.js?v=20261222-steps1` → `J + celebration.js`, and `P + Gallery%20Integration.js?v=20261222-gallery1` → `J + Gallery%20Integration.js`. Keep the calendar, gallery and points feed endpoints on GitHub Pages.
 5. Use **Save Changes** for shared settings. Confirm the saved URLs, then check the public Home, Calendar, Member Points, Join and Gallery pages in a fresh browser tab. Verify the desktop and mobile header, Gearly launcher and tour, feed freshness, and the Join welcome-card asset requests if its loader moved. Verify that network requests resolve to the intended release SHA or live host. Record the installed SHA and mirror the changed lines in the repository in the release that switches them.
 
 ## Later releases and rollback
