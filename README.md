@@ -8,7 +8,7 @@ Working on this repository with an AI tool (Codex, Claude Code) or by hand? Star
 
 The header shows Home, About, Join, Events, Gallery, Leadership, and Members in that order. It reads their destinations from the CMS menu and preserves Members' submenu links. Events points to the CMS Calendar child. Corporate is omitted from the new top bar to follow this seven-item layout; existing sponsor pages and footer links remain available. Keep these primary menu labels when managing links in WordPress. Missing source markup or unavailable component CSS leaves the original theme header visible.
 
-Desktop navigation fits on one row; below 980px it becomes a disclosure menu. Search matches the chapter's public pages, events, and resources without exposing legacy WordPress posts. Keyboard controls support Tab, Enter, Arrow Down for Members, and Escape with focus return. Current-page states use WordPress metadata and the actual page URL.
+Desktop navigation fits on one row; below 1200px it becomes a disclosure menu. Search matches the chapter's public pages, events, and resources without exposing legacy WordPress posts. Keyboard controls support Tab, Enter, Arrow Down for Members, and Escape with focus return. Current-page states use WordPress metadata and the actual page URL.
 
 The component uses a fixed bar plus a measured header spacer because the theme's existing overflow containers prevent native sticky positioning. It accounts for the signed-in WordPress toolbar and resizes its reserved space without changing page content or global overflow rules.
 
@@ -119,7 +119,7 @@ git push origin main
 
 ## Mobile Gutters
 
-Custom pages should use one consistent mobile page gutter: `16px` on each side.
+Custom pages use one consistent page gutter, the token `--asme-gutter-page`: 12px on each side, and 8px at 768px and below.
 
 The final CSS block labeled `MOBILE GUTTER STANDARD` enforces this with:
 

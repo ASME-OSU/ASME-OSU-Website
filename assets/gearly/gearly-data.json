@@ -2169,7 +2169,7 @@
       {
         "selector": ".acp-cal-card",
         "title": "Your chapter calendar",
-        "text": "Check the chapter calendar for dates and details. After the tour, use Upcoming or Month to change the view, or subscribe from the top of the page.",
+        "text": "Check the chapter calendar for dates and details. After the tour, open the calendar to change its view, or subscribe from the top of the page.",
         "page": "https://org.osu.edu/asme/calendar/",
         "sprite": "gearly-calendar-presenting.webp"
       },
@@ -2190,7 +2190,7 @@
       {
         "selector": ".gallery-instagram-feature, #galleryInstagramFeaturedLink",
         "title": "Chapter moments",
-        "text": "This section shows the published Instagram feed. The photo archive below has more chapter pictures.",
+        "text": "This section shows the published Instagram feed. The photo archive above has more chapter pictures.",
         "page": "https://org.osu.edu/asme/pictures/",
         "sprite": "gearly-laughing-head.webp"
       },

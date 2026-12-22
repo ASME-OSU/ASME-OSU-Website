@@ -831,7 +831,7 @@
   }
 
   .asme-footer-inner.asme-footer-inner .asme-footer-login {
-    right: calc((100vw - 100%)/-2 + 4px)!important;
+    right: calc((100vw - 100%)/-2 + 96px)!important;
     bottom: 4px!important;
   }
 
@@ -1178,4 +1178,22 @@
   html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact>p:not(.asme-footer-address) {justify-content:flex-start!important;text-align:left!important;}
   html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-bottom {justify-content:flex-start!important;text-align:left!important;padding-left:0!important;padding-right:0!important;}
   html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-bottom>span {text-align:left!important;}
+}
+
+/* Hand-written: column titles are quieter than the page's own section titles,
+   and the email link is a full-size touch target. (The admin padlock above
+   sits 96px in from the corner so the Gearly button never covers it.) */
+html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-col>h3 {
+  font-size: 20px!important;
+}
+
+html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact>p:not(.asme-footer-address)>svg {
+  align-self: center;
+  margin-top: 0;
+}
+
+html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact>p>a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

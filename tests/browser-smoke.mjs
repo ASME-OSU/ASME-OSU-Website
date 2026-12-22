@@ -16,7 +16,12 @@ const fragments = new Map([
   ['calendar/', 'Calendar Page.html'],
   ['current-sponsors/', 'Current Sponsors Page.html'],
   ['sponsor-asme/', 'Sponsor ASME Page.html'],
-  ['join/', 'Join Page.html']
+  ['join/', 'Join Page.html'],
+  ['member-resources/', 'Member Resources Page.html'],
+  ['member-points-page/', 'Member Points Page.html'],
+  ['leadership/', 'Leadership Page.html'],
+  ['pictures/', 'Gallery Page.html'],
+  ['privacy-policy/', 'Privacy Policy Page.html']
 ]);
 // Serve committed page fragments inside the wrappers their selectors expect on CampusPress.
 // Mock all other requests so tests never depend on a public service.
@@ -27,7 +32,9 @@ const localAssets = new Map([
   ['/_fixture/footer.js', ['application/javascript', read('Footer Integration.js')]],
   ['/_fixture/calendar.js', ['application/javascript', read('Calendar Integration.js')]],
   ['/_fixture/sponsor.js', ['application/javascript', read('Sponsor Integration.js')]],
-  ['/ASME-OSU-Website/Join Page Integration.js', ['application/javascript', read('Join Page Integration.js')]]
+  ['/ASME-OSU-Website/Join Page Integration.js', ['application/javascript', read('Join Page Integration.js')]],
+  ['/ASME-OSU-Website/Gallery Integration.js', ['application/javascript', read('Gallery Integration.js')]],
+  ['/ASME-OSU-Website/Member Points Integration.js', ['application/javascript', read('Member Points Integration.js')]]
 ]);
 
 let browser;
@@ -135,6 +142,7 @@ const fixtureAxeRules = [
   'autocomplete-valid',
   'avoid-inline-spacing',
   'bypass',
+  'color-contrast',
   'document-title',
   'duplicate-id-aria',
   'empty-heading',
@@ -147,6 +155,7 @@ const fixtureAxeRules = [
   'image-alt',
   'image-redundant-alt',
   'label',
+  'label-content-name-mismatch',
   'label-title-only',
   'landmark-banner-is-top-level',
   'landmark-main-is-top-level',
@@ -165,6 +174,7 @@ const fixtureAxeRules = [
   'select-name',
   'summary-name',
   'tabindex',
+  'target-size',
 ];
 
 for (const [path, fragment] of fragments) {
@@ -178,7 +188,14 @@ for (const [path, fragment] of fragments) {
         await page.addScriptTag({ content: axe.source });
         const violations = await page.evaluate(async rules => {
           const scan = await window.axe.run(document, { iframes: false, runOnly: rules });
-          return scan.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) }));
+          // The theme's own menu buttons are unstyled in this fixture; on the site
+          // our header replaces them, so skip them for size and name matching.
+          const themeOnly = new Set(['target-size', 'label-content-name-mismatch']);
+          return scan.violations.map(({ id, nodes }) => ({
+            id,
+            targets: nodes.map(node => node.target)
+              .filter(target => !(themeOnly.has(id) && document.querySelector(target)?.closest('#masthead, #site-navigation, #mobile-header')))
+          })).filter(({ targets }) => targets.length);
         }, fixtureAxeRules);
         assert.deepEqual(violations, []);
       });
