@@ -5,6 +5,10 @@
    dark-mode value, so "--asme-navy" style names that turn white in dark mode are
    not repeated here. Legacy variables stay until the rules using them are rebuilt.
 
+   In light mode subtle equals muted on purpose: on the page background any
+   grey paler than about #69707e falls below the 4.5:1 text contrast minimum,
+   so there is no room for a third, paler text grey.
+
    Breakpoints (media queries cannot use variables), mobile-first. Rebuilt
    page files use these ten, one per width the compiler samples, so layouts
    between phone, tablet and desktop (iPads, small laptops) stay as they were:
@@ -13,14 +17,17 @@
      1100        tablets in landscape, small laptops
      1280, 1440  laptops
      1700, 1920  widescreen
-   The header switches to its full menu at 980px (Header.css). Legacy rules
+   The header switches to its full menu at 1200px (Header.css). Legacy rules
    used 43 different widths. */
 :root {
+  /* Scrollbars and form controls follow the visitor's scheme too. */
+  color-scheme: light dark;
+
   /* Color: text */
   --asme-c-text: #1a1a2e;
   --asme-c-heading: #0f3460;
-  --asme-c-muted: #6b7280;
-  --asme-c-subtle: #9ca3af;
+  --asme-c-muted: #606a79;
+  --asme-c-subtle: var(--asme-c-muted);
   --asme-c-readable-muted: #536176;
   /* Color: surfaces and lines */
   --asme-c-page: #f4f5f7;
@@ -104,6 +111,7 @@
     --asme-c-accent-text: #ff9aa7;
     --asme-c-link: #ff9aa7;
     --asme-c-info: #93c5fd;
+    --asme-c-success: #34d399;
     --asme-c-focus: #79c5ff;
     --asme-elev-card: 0 6px 24px rgb(0 0 0 / 20%);
   }

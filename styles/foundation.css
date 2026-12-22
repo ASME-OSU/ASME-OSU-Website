@@ -12,8 +12,8 @@
   --asme-navy: #0f3460;
   --asme-blue: #1a6cb8;
   --asme-text: #1a1a2e;
-  --asme-muted: #6b7280;
-  --asme-soft: #9ca3af;
+  --asme-muted: var(--asme-c-muted);
+  --asme-soft: var(--asme-c-subtle);
   --asme-bg: #f4f5f7;
   --asme-card: #ffffff;
   --asme-line: #e5e7eb;
@@ -343,4 +343,35 @@ main#main {
   clip-path: inset(50%) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+/* Links with no class of their own take the theme's scarlet, which is too dark
+   to read on dark surfaces (2.5:1). Kept this plain so any rule that styles a
+   link through a class still wins. */
+@media (prefers-color-scheme: dark) {
+  a:not([class]),
+  a.read-more {
+    color: var(--asme-c-link);
+  }
+}
+
+/* Even line lengths, so a heading does not leave one word on its last line. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Plain text links that open a new tab show a small arrow. The words "(opens
+   in a new tab)" are added for screen readers by Footer Integration.js. */
+.entry-content a[target="_blank"]:not([class]):not(:has(img, svg, span:not(.asme-sr-only)))::after {
+  content: "\2009\2197" / "";
+}
+
+/* Room below the last content on phones, so the round Gearly button never
+   covers a control that cannot be scrolled clear of it. */
+@media (max-width: 768px) {
+  body .asme-footer-inner.asme-footer-v2 {
+    padding-bottom: 80px !important;
+  }
 }
