@@ -100,6 +100,14 @@
     return dateText + ' · ' + startTime + (endTime ? '–' + endTime : '');
   }
 
+  // Some calendar entries repeat their title as the description ("ASME ice
+  // skating event" / "Ice Skating"). Such a line is not worth showing.
+  function addsToTitle(description, title) {
+    function words(value) { return value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; }
+    var titleWords = words(title);
+    return words(description).some(function (word) { return titleWords.indexOf(word) === -1; });
+  }
+
   function renderHome(events) {
     var title = document.getElementById('asmeFeaturedTitle');
     var description = document.getElementById('asmeFeaturedDescription');
@@ -135,7 +143,8 @@
 
     var event = events[0];
     title.textContent = cleanText(event.title) || 'Upcoming ASME Event';
-    description.textContent = cleanText(event.description);
+    var summary = cleanText(event.description);
+    description.textContent = addsToTitle(summary, title.textContent) ? summary : '';
     description.hidden = !description.textContent;
     date.textContent = formatEventDate(event);
     location.textContent = cleanText(event.location);
@@ -472,6 +481,13 @@
       }
     });
 
+    // Tabbing out of the menu closes it. A null relatedTarget means the window
+    // lost focus or (Safari) a button was clicked; the click handler covers that.
+    wrap.addEventListener('focusout', function (focusEvent) {
+      var next = focusEvent.relatedTarget;
+      if (next && !wrap.contains(next)) closeCalendarMenus(next.closest('.acp-add-cal'));
+    });
+
     wrap.appendChild(toggle);
     wrap.appendChild(menu);
     return wrap;
@@ -507,7 +523,12 @@
     copy.className = 'acp-event-copy';
     title.textContent = cleanText(event.title) || 'Upcoming ASME event';
     meta.className = 'acp-event-meta';
-    meta.textContent = formatEventDate(event);
+    var dateParts = formatEventDate(event).split(' · ');
+    var time = document.createElement('span');
+    time.className = 'acp-event-time';
+    time.textContent = dateParts[1] || '';
+    meta.textContent = dateParts[0] + (dateParts[1] ? ' · ' : '');
+    meta.appendChild(time);
     location.className = 'acp-event-location';
     location.textContent = cleanText(event.location) || 'Location TBA';
     copy.appendChild(title);
@@ -622,7 +643,7 @@
     alt.className = 'acp-subscribe-alt';
     alt.href = WEBCAL_URL;
     alt.textContent = 'Apple Calendar / Outlook';
-    alt.setAttribute('aria-label', 'Subscribe in Apple Calendar or Outlook');
+    alt.setAttribute('aria-label', 'Apple Calendar / Outlook, subscribe');
     google.insertAdjacentElement('afterend', alt);
     var note = document.querySelector('.asme-cal-page .acp-subscribe-note');
     if (note) note.textContent = 'Google opens in your browser. Apple and Outlook open your calendar app.';
@@ -1072,6 +1093,48 @@
     });
   }
 
+  // Phones start with the embedded calendar closed, because the event cards
+  // above it already list what is next. The script adds the button, so without
+  // scripts the calendar simply stays open; calendar.css applies the closed
+  // state only at phone widths. The button goes before the view switch: it must
+  // be the card's first control, which is where Gearly's tour puts focus.
+  function initCalendarDisclosure() {
+    var card = document.querySelector('.asme-cal-page .acp-cal-card');
+    var frame = document.getElementById('asmeCalendarFrame');
+    var views = card && card.querySelector('.acp-view-switch');
+    if (!frame || !views || card.querySelector('.acp-cal-open')) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'acp-cal-open';
+    button.setAttribute('aria-controls', frame.id);
+    function setOpen(open) {
+      card.classList.toggle('is-calendar-closed', !open);
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      button.textContent = open ? 'Close the full calendar' : 'Open the full calendar';
+    }
+    button.addEventListener('click', function () { setOpen(card.classList.contains('is-calendar-closed')); });
+    setOpen(false);
+    views.insertAdjacentElement('beforebegin', button);
+  }
+
+  // Browsers do not report keyboard focus inside another site's frame to CSS
+  // (:focus and :focus-within stay false), so the ring around the calendar card
+  // is a class: added when Tab moves focus into the frame, removed on return.
+  function initCalendarFocusRing() {
+    var frame = document.getElementById('asmeCalendarFrame');
+    var card = frame && frame.closest('.acp-cal-card');
+    if (!card) return;
+    var lastTab = 0;
+    document.addEventListener('keydown', function (event) { if (event.key === 'Tab') lastTab = Date.now(); });
+    window.addEventListener('blur', function () {
+      window.setTimeout(function () {
+        if (document.activeElement === frame && Date.now() - lastTab < 500) card.classList.add('is-calendar-focused');
+      }, 0);
+    });
+    window.addEventListener('focus', function () { card.classList.remove('is-calendar-focused'); });
+    document.addEventListener('focusin', function (event) { if (event.target !== frame) card.classList.remove('is-calendar-focused'); });
+  }
+
   function removeBlogFromNavigation() {
     Array.prototype.slice.call(document.querySelectorAll('.main-navigation a[href]')).forEach(function (link) {
       try {
@@ -1104,6 +1167,8 @@
     removeBlogFromNavigation();
     removeWordPressInfoArtifacts();
     initViewSwitch();
+    initCalendarDisclosure();
+    initCalendarFocusRing();
     removePreviewInterface();
     addAppleSubscribe();
     if (document.getElementById('asmeCalendarUpcoming') || document.getElementById('asmeFeaturedAction') || document.getElementById('asmeHomeUpcoming')) loadCampaigns();

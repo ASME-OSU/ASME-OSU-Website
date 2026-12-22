@@ -650,17 +650,6 @@
   "student": {
     "resources": [
       {
-        "title": "Join ASME National",
-        "text": "Freshmen and first-year students receive their first year free. Enter your expected graduation date accurately during signup. All other students can use code SECTION at checkout for 25% off.",
-        "url": "https://www.asme.org/membership/student-membership",
-        "links": [
-          {
-            "title": "Join ASME National",
-            "url": "https://www.asme.org/membership/student-membership"
-          }
-        ]
-      },
-      {
         "title": "Join OSU Chapter",
         "text": "Sign up for ASME OSU's mailing list and chapter roster to get event invites, newsletters, and announcements.",
         "url": "https://org.osu.edu/asme/join/",
@@ -673,7 +662,7 @@
       },
       {
         "title": "Career Packet",
-        "text": "ASME OSU's interactive career development guide — resume tips, interview prep, and internship strategy built for ME students.",
+        "text": "ASME OSU's interactive career guide: resume tips, interview prep, and internship strategy built for ME students.",
         "url": "https://asme-osu.github.io/ASME-Career-Packet/",
         "links": [
           {
@@ -684,7 +673,7 @@
       },
       {
         "title": "Member Points",
-        "text": "Earn points for attending events, volunteering, and contributing to the chapter — then track your standing on the semester leaderboard.",
+        "text": "Earn points for attending events, volunteering, and contributing, then track your standing on the semester leaderboard.",
         "url": "https://org.osu.edu/asme/member-points-page/",
         "links": [
           {
@@ -694,8 +683,19 @@
         ]
       },
       {
+        "title": "Join ASME National",
+        "text": "Free for first-year students, or 25% off with code SECTION.",
+        "url": "https://www.asme.org/membership/student-membership",
+        "links": [
+          {
+            "title": "Join ASME National",
+            "url": "https://www.asme.org/membership/student-membership"
+          }
+        ]
+      },
+      {
         "title": "Chapter Leadership",
-        "text": "Meet the 2026–2027 executive board and committee chairs — your point of contact for events, projects, and questions.",
+        "text": "Meet the 2026–2027 executive board and find who to contact.",
         "url": "https://org.osu.edu/asme/leadership/",
         "links": [
           {
@@ -706,22 +706,22 @@
       },
       {
         "title": "Event Calendar",
-        "text": "All upcoming ASME OSU events. Add to your Google Calendar with one click so you never miss an info session or GBM.",
+        "text": "All upcoming ASME OSU events, info sessions, and GBMs.",
         "url": "https://org.osu.edu/asme/calendar/",
         "links": [
           {
-            "title": "Open Calendar",
+            "title": "Event Calendar",
             "url": "https://org.osu.edu/asme/calendar/"
           },
           {
-            "title": "Subscribe ↗",
+            "title": "Subscribe in Google Calendar ↗",
             "url": "https://calendar.google.com/calendar/r?cid=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba@group.calendar.google.com"
           }
         ]
       },
       {
         "title": "Event Photos & Recaps",
-        "text": "See current Instagram updates and photos from ASME OSU events, company sessions, competitions, and community activities.",
+        "text": "Instagram updates and photos from ASME OSU events.",
         "url": "https://org.osu.edu/asme/pictures/",
         "links": [
           {
@@ -732,7 +732,7 @@
       },
       {
         "title": "OSU MAE Events",
-        "text": "Department seminars, research talks, career events, workshops, and other Mechanical and Aerospace Engineering programs at Ohio State.",
+        "text": "Department seminars, research talks, career events, and workshops.",
         "url": "https://mae.osu.edu/events",
         "links": [
           {
@@ -743,7 +743,7 @@
       },
       {
         "title": "Submit to the Résumé Book",
-        "text": "Share your résumé with ASME OSU for inclusion in the chapter résumé book provided to participating sponsors and recruiting partners.",
+        "text": "Share your résumé with participating sponsors and recruiting partners.",
         "url": "https://forms.cloud.microsoft/r/vY6XuhxK1n",
         "links": [
           {
@@ -754,7 +754,7 @@
       },
       {
         "title": "ECS Career Advising",
-        "text": "Engineering Career Services advising for resumes, cover letters, LinkedIn, Handshake, interviews, and career fair prep.",
+        "text": "Engineering Career Services advising on resumes, interviews, and career fairs.",
         "url": "https://ecs.osu.edu/students/meet-career-advisor",
         "links": [
           {
@@ -765,7 +765,7 @@
       },
       {
         "title": "Handshake",
-        "text": "Ohio State's job and career-fair platform for internship postings, on-campus interviews, employer events, and recruiting updates.",
+        "text": "Ohio State's platform for internship postings, interviews, and career fairs.",
         "url": "https://osu.joinhandshake.com/",
         "links": [
           {
@@ -776,7 +776,7 @@
       },
       {
         "title": "Co-ops & Internships",
-        "text": "ECS resources for engineering co-ops, internships, research experience, and the Professional Experience Program.",
+        "text": "ECS resources for co-ops, internships, and research experience.",
         "url": "https://ecs.osu.edu/students/co-ops-and-internships",
         "links": [
           {
@@ -787,7 +787,7 @@
       },
       {
         "title": "ASME Student Resources",
-        "text": "National ASME student opportunities — career resources, competitions, scholarships, and early career programs.",
+        "text": "National ASME student opportunities, scholarships, and competitions.",
         "url": "https://www.asme.org/get-involved/student-opportunities-and-resources",
         "links": [
           {
@@ -798,7 +798,7 @@
       },
       {
         "title": "ASME OSU LinkedIn",
-        "text": "Follow the chapter LinkedIn for event announcements, member spotlights, and to show your ASME affiliation to recruiters.",
+        "text": "Follow for news and to show recruiters your ASME affiliation.",
         "url": "https://www.linkedin.com/company/asme-osu/",
         "links": [
           {
@@ -809,7 +809,7 @@
       },
       {
         "title": "Career Employment & Starting Salaries",
-        "text": "College of Engineering career outcomes and starting salary dashboard, provided by OSU Career Services.",
+        "text": "College of Engineering career outcomes and starting salaries.",
         "url": "https://dataviz.rae.osu.edu/t/public/views/CoEAnnualReport-CareerEmploymentStartingSalaries/CoE-CareerEmploymentStartingSalaries",
         "links": [
           {
@@ -820,7 +820,7 @@
       },
       {
         "title": "Co-op & Internship Hourly Wages",
-        "text": "Hourly wage data for engineering co-ops and internships, provided by OSU Career Services.",
+        "text": "Hourly wage data for engineering co-ops and internships.",
         "url": "https://dataviz.rae.osu.edu/t/public/views/CoEAnnualReport-CooperativeEducationandInternshipHourlyWages/CoE-Co-opInternHourlyWages",
         "links": [
           {
@@ -831,7 +831,7 @@
       },
       {
         "title": "Contact the Board",
-        "text": "Questions about membership, events, or partnerships? Email the executive board directly at asme@osu.edu.",
+        "text": "Email asme@osu.edu about membership, events, or partnerships.",
         "url": "mailto:asme@osu.edu",
         "links": [
           {
@@ -842,7 +842,7 @@
       },
       {
         "title": "Chapter Newsletter",
-        "text": "ASME OSU's bi-weekly newsletter — recaps, upcoming events, and chapter updates delivered to your inbox every other week.",
+        "text": "Recaps and upcoming events, emailed every other week.",
         "url": "https://org.osu.edu/asme/join/",
         "links": [
           {

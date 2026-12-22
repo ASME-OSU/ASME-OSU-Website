@@ -38,7 +38,7 @@
 
 .asme-gallery-page .gallery-archive-copy>h2 {
   margin: 0 0 8px;
-  font-size: clamp(28px,3.2vw,40px);
+  font-size: var(--asme-text-2xl);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
@@ -46,7 +46,7 @@
 .asme-gallery-page .gallery-archive-copy>p {
   max-width: 650px;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--asme-text-md);
   line-height: 1.6;
 }
 
@@ -76,7 +76,7 @@
   border: 1px solid var(--asme-c-border);
   border-radius: 999px;
   background: var(--asme-card-soft, #f8fafc);
-  font-size: 10px;
+  font-size: var(--asme-text-xs);
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -106,7 +106,7 @@
 
   .asme-gallery-page .gallery-hero>p {
     max-width: 680px;
-    font-size: 15px;
+    font-size: var(--asme-text-md);
   }
 
   .asme-gallery-page .gallery-archive-header {
@@ -136,11 +136,7 @@
 
   .asme-gallery-page .gallery-archive-filters {
     justify-content: flex-start;
-    flex-wrap: nowrap;
-    margin-right: -2px;
-    padding: 0 2px 6px 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
   }
 
 }
@@ -279,14 +275,6 @@
    DevTools does not report (::placeholder), overlays outside the page content
    such as the gallery lightbox, and state-dependent selectors ([hidden], :empty,
    [aria-*]) whose values change while the page is used. */
-@media (max-width: 760px) {
-  body #page .asme-gallery-page .gallery-archive-filters::-webkit-scrollbar,
-  html body #page .entry-content .asme-gallery-page .gallery-archive-filters::-webkit-scrollbar {
-    display: none!important;
-  }
-
-}
-
 .asme-gallery-page .gallery br {
   display: none!important;
 }
@@ -344,7 +332,7 @@
   min-width: 0!important;
   overflow: hidden!important;
   color: #e5e7eb!important;
-  font-size: 13px!important;
+  font-size: var(--asme-text-sm)!important;
   font-weight: 700!important;
   line-height: 1.35!important;
   text-overflow: ellipsis!important;
@@ -373,10 +361,10 @@
 }
 
 .asme-lightbox-actions a {
-  height: 36px!important;
+  height: 44px!important;
   padding: 0 13px!important;
   border-radius: 999px!important;
-  font-size: 12px!important;
+  font-size: var(--asme-text-sm)!important;
   font-weight: 850!important;
 }
 
@@ -399,8 +387,8 @@
   top: 18px!important;
   right: 18px!important;
   z-index: 2!important;
-  width: 42px!important;
-  height: 42px!important;
+  width: 44px!important;
+  height: 44px!important;
   padding: 0!important;
   border-radius: 50%!important;
   font-size: 26px!important;
@@ -502,7 +490,7 @@
 @media (max-width: 768px) {
   .asme-lightbox-prev,
   .asme-lightbox-next {
-    width: 38px!important;
+    width: 44px!important;
     height: 50px!important;
     font-size: 28px!important;
   }
@@ -592,5 +580,130 @@ html body .asme-lightbox[hidden] {
     max-width: 640px;
     margin: 0 0 8px;
     text-align: right;
+  }
+}
+
+/* Page title and text sizes. Wide screens (1800px+) keep their own scale from
+   styles/widescreen.css. */
+@media (max-width: 1799px) {
+  html body #page .entry-content .asme-gallery-page .gallery-hero > h1 {
+    font-size: var(--asme-text-3xl) !important;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-recent-header h2,
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--compact .gallery-instagram-copy h2 {
+    font-size: var(--asme-text-2xl) !important;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-post-copy strong {
+    font-size: var(--asme-text-md) !important;
+  }
+}
+
+html body #page .entry-content .asme-gallery-page :is(.gallery-instagram-post-date, .gallery-instagram-post-type, .gallery-instagram-carousel-status) {
+  font-size: var(--asme-text-xs) !important;
+  letter-spacing: 0.05em !important;
+}
+
+html body #page .entry-content .asme-gallery-page :is(.gallery-instagram-follow, .gallery-instagram-all, .gallery-instagram-swipe-hint, .gallery-archive-filter) {
+  font-size: var(--asme-text-sm) !important;
+}
+
+html body #page .entry-content .asme-gallery-page .gallery .gallery-item a::after {
+  font-size: var(--asme-text-xs) !important;
+}
+
+/* 44px touch targets. */
+html body #page .entry-content .asme-gallery-page :is(.gallery-archive-filter, .gallery-instagram-all) {
+  min-height: 44px !important;
+  padding-inline: 16px !important;
+}
+
+html body #page .entry-content .asme-gallery-page .gallery-instagram-carousel-button {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+/* These sit on the photo, which is dark in both schemes. */
+html body #page .entry-content .asme-gallery-page .gallery-instagram-carousel-button:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px #07111f !important;
+}
+
+/* The filter chips get a row of their own until there is room for them beside
+   the heading. */
+@media (max-width: 1100px) {
+  .asme-gallery-page .gallery-archive-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .asme-gallery-page .gallery-archive-copy {
+    grid-column: 1 / -1;
+  }
+
+  .asme-gallery-page .gallery-archive-filters {
+    justify-content: flex-start;
+  }
+
+  .asme-gallery-page .gallery-archive-status {
+    grid-row: auto;
+    grid-column: auto;
+    margin: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .asme-gallery-page .gallery-archive-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Featured post beside its picture: the text and buttons stay together. The
+   buttons used to sit at the bottom edge, up to 240px below the text. */
+@media (min-width: 901px) and (max-width: 1699px) {
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--compact .gallery-instagram-copy {
+    justify-content: center !important;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--compact .gallery-instagram-actions {
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+  }
+}
+
+/* WordPress wraps "View all on Instagram" in a <p>, whose margin left a hole
+   under it on phones. */
+.asme-gallery-page .gallery-instagram-recent-header > p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .asme-gallery-page .gallery-hero {
+    padding: 26px 22px;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-swipe-hint::before {
+    color: var(--asme-c-accent-text) !important;
+  }
+}
+
+/* The photos come first and Instagram follows. These rules apply only when the
+   page is in that order, so the older copy keeps its spacing. */
+.asme-gallery-page .gallery-hero ~ .gallery-archive-header:has(~ .gallery-instagram-feature) {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+@media (max-width: 1799px) {
+  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ .gallery-instagram-feature--compact {
+    margin-top: clamp(32px, 4vw, 48px) !important;
+  }
+}
+
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ :is(.gallery-instagram-feature--compact, .gallery-instagram-recent) {
+    grid-row: auto !important;
   }
 }

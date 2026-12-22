@@ -11260,7 +11260,7 @@ html body #page .entry-content .asme-home :is(.ah-hero-dot.active, .ah-spotlight
 
 @media (max-width: 599px) {
   .asme-about-page .about-hero-copy>h1 {
-    max-width: 13ch;
+    max-width: none;
   }
 
 }
@@ -11441,7 +11441,7 @@ html body #page .entry-content .asme-home :is(.ah-hero-dot.active, .ah-spotlight
   }
 
   html body #page .entry-content .asme-about-page .about-hero-copy>h1 {
-    font-size: clamp(32px,4.5vw,40px)!important;
+    font-size: var(--asme-text-3xl)!important;
     line-height: 1.12!important;
   }
 
@@ -12045,6 +12045,164 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
   }
 }
 
+/* Text sizes: 16px body, 12px small uppercase labels, titles on the shared
+   scale. Wide screens (1800px+) keep the larger sizes set above. */
+@media (max-width: 1799px) {
+  html body #page .entry-content .asme-about-page .about-hero-copy > h1 {
+    font-size: var(--asme-text-3xl) !important;
+  }
+
+  .asme-about-page .about-hero-copy > p,
+  .asme-about-page .about-section-heading:not(.about-section-heading--compact) > p,
+  .asme-about-page .about-section-heading.about-section-heading--compact > p,
+  .asme-about-page .about-pillar > p,
+  .asme-about-page .about-semester-step > p,
+  .asme-about-page .about-award-copy > p,
+  .asme-about-page .about-cta-section > p {
+    font-size: var(--asme-text-md);
+  }
+
+  .asme-about-page .about-section-heading:not(.about-section-heading--compact) > div > h2,
+  .asme-about-page .about-section-heading.about-section-heading--compact > div > h2,
+  .asme-about-page .about-award-copy > h2,
+  .asme-about-page .about-cta-section > h2 {
+    font-size: var(--asme-text-2xl);
+  }
+}
+
+.asme-about-page .about-section-heading:not(.about-section-heading--compact) .about-section-label,
+.asme-about-page .about-section-heading.about-section-heading--compact .about-section-label,
+.asme-about-page .about-award-copy .about-section-label,
+.asme-about-page .about-cta-section .about-section-label,
+.asme-about-page .about-hero-badge,
+.asme-about-page .about-stat-label {
+  font-size: var(--asme-text-xs);
+}
+
+.asme-about-page .about-stat-label {
+  letter-spacing: 0.05em;
+}
+
+.asme-about-page .about-semester-step > span {
+  font-size: var(--asme-text-sm);
+}
+
+.asme-about-page .about-sponsor-link {
+  padding-block: 12px;
+  margin-top: 12px;
+  font-size: var(--asme-text-sm);
+}
+
+/* The four ways to take part are parallel, so they carry icons. Numbers belong
+   to the real sequence further down ("What a Semester Looks Like"). */
+.asme-about-page .about-pillar-icon > svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.asme-about-page .about-pillar-icon:has(> svg) {
+  width: 40px;
+  height: 40px;
+}
+
+.asme-about-page :is(.about-pillar, .about-semester-step) > p:empty,
+.asme-about-page .about-action > p:has(> script) {
+  display: none;
+}
+
+@media (min-width: 1800px) {
+  .asme-about-page :is(.about-award-copy, .about-cta-section) > p {
+    font-size: var(--asme-text-lg);
+  }
+}
+
+/* Phones: the option cards and the steps become compact rows, with the icon or
+   number beside the text, and the photos become one row to swipe. */
+@media (max-width: 600px) {
+  /* A little under the shared 34px, so the title takes two lines at 375px. */
+  html body #page .entry-content .asme-about-page .about-hero-copy > h1 {
+    font-size: clamp(30px, 8.4vw, 34px) !important;
+  }
+
+  .asme-about-page .about-pillars,
+  .asme-about-page .about-semester-grid {
+    gap: 10px;
+  }
+
+  .asme-about-page :is(.about-pillar, .about-semester-step) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 16px;
+  }
+
+  .asme-about-page .about-pillar > .about-pillar-icon,
+  .asme-about-page .about-semester-step > span {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .asme-about-page .about-semester-step {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .asme-about-page .about-semester-step > span {
+    padding-top: 6px;
+  }
+
+  .asme-about-page :is(.about-pillar, .about-semester-step) > :is(h3, p) {
+    grid-column: 2;
+  }
+
+  .asme-about-page :is(.about-pillar, .about-semester-step) > h3 {
+    margin-bottom: 4px;
+    font-size: 22px;
+  }
+
+  .asme-about-page :is(.about-pillar, .about-semester-step) > p {
+    line-height: 1.5;
+  }
+
+  .asme-about-page .about-photo-strip {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 6px 20px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+    counter-reset: about-photo;
+  }
+
+  .asme-about-page .about-photo-strip > .about-photo {
+    flex: 0 0 82%;
+    height: auto;
+    aspect-ratio: 4/3;
+    scroll-snap-align: start;
+    counter-increment: about-photo;
+  }
+
+  .asme-about-page .about-photo-strip > .about-photo > figcaption::after {
+    content: counter(about-photo) ' of 3';
+    display: block;
+    margin-top: 2px;
+    font-size: var(--asme-text-xs);
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .asme-about-page .about-photo-strip:focus-visible {
+    outline: 3px solid var(--asme-c-focus);
+    outline-offset: -3px;
+  }
+}
+
 /* /asme/calendar/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -12115,7 +12273,8 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
 
 .asme-cal-page .acp-subscribe-note {
   margin-top: 0px;
-  font-size: 11px;
+  font-size: var(--asme-text-sm);
+  max-width: 32ch;
   margin-bottom: 0;
   align-self: center;
   margin-right: auto;
@@ -12142,7 +12301,7 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
 
 .asme-cal-page .acp-upcoming-heading>div>h2 {
   margin: 0;
-  font-size: clamp(26px,3vw,34px);
+  font-size: var(--asme-text-2xl);
 }
 
 .asme-cal-page .acp-live-badge {
@@ -12152,7 +12311,7 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
   flex: 0 0 auto;
   padding: 7px 10px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: var(--asme-text-xs);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -12184,38 +12343,14 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
   min-width: 0;
 }
 
-.asme-cal-page>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1) {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  background: #fc5f5a;
-}
-
 .asme-cal-page .acp-cal-identity>br,
 .asme-cal-page .acp-view-switch>br {
   display: none;
 }
 
-.asme-cal-page>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(3) {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  background: #34c749;
-}
-
-.asme-cal-page>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(5) {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #e5e7eb;
-  display: inline-block;
-}
-
 .asme-cal-page .acp-cal-label {
-  margin-left: 10px;
-  font-size: 11px;
+  margin-left: 4px;
+  font-size: var(--asme-text-sm);
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -12268,14 +12403,14 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
 }
 
 .asme-cal-page .acp-info-title {
-  font-size: 13px;
+  font-size: var(--asme-text-md);
   font-weight: 700;
   color: var(--asme-c-heading);
   margin-bottom: 4px;
 }
 
 .asme-cal-page .acp-info-sub {
-  font-size: 12px;
+  font-size: var(--asme-text-md);
   color: var(--asme-c-muted);
   line-height: 1.55;
 }
@@ -12283,6 +12418,8 @@ html body #page .entry-content .asme-about-page .about-photo > img[src*="ASME-Br
 .asme-cal-page .acp-info-sub>a {
   color: var(--asme-blue);
   font-weight: 600;
+  /* Taller touch target; inline padding does not move the lines. */
+  padding-block: 12px;
 }
 
 .asme-cal-page .acp-subscribe-btn:hover {
@@ -12306,7 +12443,7 @@ html body #page .entry-content .asme-cal-page .acp-title {
 }
 
 html body #page .entry-content .asme-cal-page .acp-section-eyebrow {
-  font-size: 10px!important;
+  font-size: var(--asme-text-xs)!important;
   font-weight: 850!important;
   letter-spacing: 0.12em!important;
 }
@@ -12318,7 +12455,7 @@ html body #page .entry-content .asme-cal-page .acp-upcoming-heading>div>h2 {
 
 @media (max-width: 1799px) {
   .asme-cal-page .acp-sub {
-    font-size: 15px;
+    font-size: var(--asme-text-md);
   }
 
   .asme-cal-page .acp-upcoming {
@@ -12339,7 +12476,7 @@ html body #page .entry-content .asme-cal-page .acp-upcoming-heading>div>h2 {
   }
 
   html body #page .entry-content .asme-cal-page .acp-title {
-    font-size: clamp(38px,5vw,58px)!important;
+    font-size: var(--asme-text-3xl)!important;
   }
 
 }
@@ -12817,14 +12954,10 @@ html body #page .entry-content .asme-cal-page .acp-upcoming-heading>div>h2 {
    [aria-*]) whose values change while the page is used. */
 @media (prefers-reduced-motion: no-preference) {
   body #page .asme-cal-page .acp-subscribe-btn:focus-visible {
-    outline: 3px solid rgba(187,0,0,0.42)!important;
-    outline-offset: 4px!important;
+    outline: 3px solid var(--asme-c-focus)!important;
+    outline-offset: 3px!important;
   }
 
-}
-
-.acp-cal-dot:nth-child(2) {
-  background: #fdbc40;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -12916,21 +13049,21 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card--
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card--addable .acp-event-copy h3 {
-  padding-right: 34px !important;
+  padding-right: 44px !important;
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal {
   position: absolute !important;
-  top: 12px !important;
-  right: 12px !important;
+  top: 10px !important;
+  right: 10px !important;
   margin: 0 !important;
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more {
   display: grid !important;
   place-items: center !important;
-  width: 32px !important;
-  height: 32px !important;
+  width: 44px !important;
+  height: 44px !important;
   min-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -12943,15 +13076,6 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp
   transition: background-color 0.15s ease, border-color 0.15s ease !important;
 }
 
-/* A larger touch target on phones without a larger icon. */
-@media (pointer: coarse) {
-  html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: -6px !important;
-  }
-}
-
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more:hover,
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal.is-open .acp-add-cal-more {
   border-color: var(--asme-c-accent) !important;
@@ -12959,13 +13083,19 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal.is-o
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal :is(.acp-add-cal-more, .acp-add-cal-option):focus-visible {
-  outline: 2px solid var(--asme-c-focus) !important;
-  outline-offset: 2px !important;
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: 3px !important;
+}
+
+/* Options touch each other, so their ring is drawn inside. */
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-option:focus-visible {
+  outline-offset: -3px !important;
+  box-shadow: none !important;
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal svg {
-  width: 17px !important;
-  height: 17px !important;
+  width: 19px !important;
+  height: 19px !important;
   fill: none !important;
   stroke: currentColor !important;
   stroke-width: 1.9 !important;
@@ -12996,7 +13126,7 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-menu
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-menu-label {
   padding: 4px 10px 2px !important;
   color: var(--asme-c-readable-muted) !important;
-  font-size: 10px !important;
+  font-size: var(--asme-text-xs) !important;
   font-weight: 800 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -13006,13 +13136,14 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-opti
   display: block !important;
   width: 100% !important;
   margin: 0 !important;
-  padding: 9px 10px !important;
+  min-height: 44px !important;
+  padding: 11px 10px !important;
   border: 0 !important;
   border-radius: 9px !important;
   background: transparent !important;
   color: var(--asme-c-heading) !important;
   font-family: inherit !important;
-  font-size: 13px !important;
+  font-size: var(--asme-text-sm) !important;
   font-weight: 600 !important;
   line-height: 1.25 !important;
   text-align: left !important;
@@ -13029,7 +13160,7 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-opti
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-option .acp-add-cal-option-note {
   margin-top: 2px !important;
   color: var(--asme-c-readable-muted) !important;
-  font-size: 11px !important;
+  font-size: var(--asme-text-xs) !important;
   font-weight: 500 !important;
 }
 
@@ -13051,7 +13182,7 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-height: 40px !important;
+  min-height: 44px !important;
   margin: 10px 0 0 !important;
   padding: 8px 18px !important;
   border: 1px solid var(--asme-c-border-strong) !important;
@@ -13069,8 +13200,8 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:hover {
 }
 
 html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
-  outline: 2px solid var(--asme-c-focus) !important;
-  outline-offset: 2px !important;
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: 3px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -13083,8 +13214,15 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
    heading, and wraps the Google Calendar embed in a <p> whose bottom margin
    left a strip under the calendar. */
 .asme-cal-page .acp-header-left>p:empty,
-.asme-cal-page .acp-upcoming-heading>div>p:empty {
+.asme-cal-page .acp-upcoming-heading>div>p:empty,
+.asme-cal-page .acp-upcoming-heading>p:empty {
   display: none;
+}
+
+/* It also wraps the "Chapter events" badge in a <p>, whose margin left a hole
+   under it on phones. */
+.asme-cal-page .acp-upcoming-heading>p {
+  margin: 0;
 }
 
 .asme-cal-page .acp-cal-card>p:has(>iframe) {
@@ -13136,7 +13274,130 @@ html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
    level with the help cards beside it. */
 @media (min-width: 1800px) {
   html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
-    height: 825px;
+    height: 878px;
+  }
+}
+
+/* Pages pasted before December 2026 still hold three decorative "window dots". */
+.asme-cal-page .acp-cal-dot {
+  display: none;
+}
+
+/* WordPress puts a line break between the two subscribe links, which left a
+   40px hole between the buttons. */
+.asme-cal-page .acp-header-right br {
+  display: none;
+}
+
+/* Text sizes on this page's event cards (Home sets its own). Wide screens keep
+   the larger sizes from styles/widescreen.css. */
+html body #page .entry-content .asme-cal-page .acp-event-date span {
+  font-size: var(--asme-text-xs) !important;
+  letter-spacing: 0.06em !important;
+}
+
+@media (max-width: 1799px) {
+  html body #page .entry-content .asme-cal-page .acp-event-copy h3 {
+    font-size: var(--asme-text-lg) !important;
+  }
+
+  html body #page .entry-content .asme-cal-page .acp-event-copy p {
+    font-size: var(--asme-text-sm) !important;
+  }
+}
+
+/* A long date line breaks between the day and the time, not inside "6:30 PM". */
+.acp-event-card .acp-event-time {
+  white-space: nowrap;
+}
+
+@media (max-width: 374px) {
+  html body #page .entry-content .asme-cal-page .acp-event-card {
+    gap: 10px !important;
+    padding: 14px !important;
+  }
+
+  html body #page .entry-content .asme-cal-page .acp-event-copy h3 {
+    font-size: var(--asme-text-md) !important;
+  }
+}
+
+/* Long room names wrap instead of ending in "…". */
+html body #page .entry-content .asme-cal-page .acp-event-location {
+  white-space: normal !important;
+}
+
+html body #page .entry-content .asme-cal-page .acp-event-empty {
+  font-size: var(--asme-text-md) !important;
+}
+
+html body #page .entry-content .asme-cal-page .acp-view-button {
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  font-size: var(--asme-text-sm) !important;
+}
+
+/* Keyboard focus inside the embedded calendar (class set by
+   Calendar Integration.js). The ring goes around the card because the frame's
+   dark-mode filter would invert a ring drawn on the frame itself. */
+.asme-cal-page .acp-cal-card.is-calendar-focused {
+  outline: 3px solid var(--asme-c-focus);
+  outline-offset: 3px;
+}
+
+/* Phones: the embedded calendar waits behind one button, which
+   Calendar Integration.js adds along with .is-calendar-closed. */
+.asme-cal-page .acp-cal-open {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  html body #page .entry-content .asme-cal-page .acp-cal-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--asme-c-border-strong);
+    border-radius: var(--asme-r-control);
+    background: var(--asme-c-surface);
+    color: var(--asme-c-heading);
+    font: 700 var(--asme-text-md)/1.3 var(--asme-font-body);
+    cursor: pointer;
+  }
+
+  html body #page .entry-content .asme-cal-page .acp-cal-open:hover {
+    border-color: var(--asme-c-accent);
+  }
+
+  .asme-cal-page .acp-cal-topbar {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .asme-cal-page .acp-cal-label {
+    margin-left: 0;
+  }
+
+  .asme-cal-page .acp-cal-card.is-calendar-closed {
+    position: relative;
+  }
+
+  .asme-cal-page .is-calendar-closed .acp-cal-topbar {
+    border-bottom: 0;
+  }
+
+  .asme-cal-page .is-calendar-closed .acp-view-switch {
+    display: none;
+  }
+
+  /* Hidden but still laid out at its real size: Google's calendar measures
+     itself once, while loading, and would open blank from display: none. */
+  .asme-cal-page .is-calendar-closed #asmeCalendarFrame {
+    position: absolute;
+    visibility: hidden;
   }
 }
 
@@ -17900,7 +18161,7 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
 
 .asme-gallery-page .gallery-archive-copy>h2 {
   margin: 0 0 8px;
-  font-size: clamp(28px,3.2vw,40px);
+  font-size: var(--asme-text-2xl);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
@@ -17908,7 +18169,7 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
 .asme-gallery-page .gallery-archive-copy>p {
   max-width: 650px;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--asme-text-md);
   line-height: 1.6;
 }
 
@@ -17938,7 +18199,7 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
   border: 1px solid var(--asme-c-border);
   border-radius: 999px;
   background: var(--asme-card-soft, #f8fafc);
-  font-size: 10px;
+  font-size: var(--asme-text-xs);
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -17968,7 +18229,7 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
 
   .asme-gallery-page .gallery-hero>p {
     max-width: 680px;
-    font-size: 15px;
+    font-size: var(--asme-text-md);
   }
 
   .asme-gallery-page .gallery-archive-header {
@@ -17998,11 +18259,7 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
 
   .asme-gallery-page .gallery-archive-filters {
     justify-content: flex-start;
-    flex-wrap: nowrap;
-    margin-right: -2px;
-    padding: 0 2px 6px 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
   }
 
 }
@@ -18141,14 +18398,6 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
    DevTools does not report (::placeholder), overlays outside the page content
    such as the gallery lightbox, and state-dependent selectors ([hidden], :empty,
    [aria-*]) whose values change while the page is used. */
-@media (max-width: 760px) {
-  body #page .asme-gallery-page .gallery-archive-filters::-webkit-scrollbar,
-  html body #page .entry-content .asme-gallery-page .gallery-archive-filters::-webkit-scrollbar {
-    display: none!important;
-  }
-
-}
-
 .asme-gallery-page .gallery br {
   display: none!important;
 }
@@ -18206,7 +18455,7 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
   min-width: 0!important;
   overflow: hidden!important;
   color: #e5e7eb!important;
-  font-size: 13px!important;
+  font-size: var(--asme-text-sm)!important;
   font-weight: 700!important;
   line-height: 1.35!important;
   text-overflow: ellipsis!important;
@@ -18235,10 +18484,10 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
 }
 
 .asme-lightbox-actions a {
-  height: 36px!important;
+  height: 44px!important;
   padding: 0 13px!important;
   border-radius: 999px!important;
-  font-size: 12px!important;
+  font-size: var(--asme-text-sm)!important;
   font-weight: 850!important;
 }
 
@@ -18261,8 +18510,8 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
   top: 18px!important;
   right: 18px!important;
   z-index: 2!important;
-  width: 42px!important;
-  height: 42px!important;
+  width: 44px!important;
+  height: 44px!important;
   padding: 0!important;
   border-radius: 50%!important;
   font-size: 26px!important;
@@ -18364,7 +18613,7 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
 @media (max-width: 768px) {
   .asme-lightbox-prev,
   .asme-lightbox-next {
-    width: 38px!important;
+    width: 44px!important;
     height: 50px!important;
     font-size: 28px!important;
   }
@@ -18454,6 +18703,131 @@ html body .asme-lightbox[hidden] {
     max-width: 640px;
     margin: 0 0 8px;
     text-align: right;
+  }
+}
+
+/* Page title and text sizes. Wide screens (1800px+) keep their own scale from
+   styles/widescreen.css. */
+@media (max-width: 1799px) {
+  html body #page .entry-content .asme-gallery-page .gallery-hero > h1 {
+    font-size: var(--asme-text-3xl) !important;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-recent-header h2,
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--compact .gallery-instagram-copy h2 {
+    font-size: var(--asme-text-2xl) !important;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-post-copy strong {
+    font-size: var(--asme-text-md) !important;
+  }
+}
+
+html body #page .entry-content .asme-gallery-page :is(.gallery-instagram-post-date, .gallery-instagram-post-type, .gallery-instagram-carousel-status) {
+  font-size: var(--asme-text-xs) !important;
+  letter-spacing: 0.05em !important;
+}
+
+html body #page .entry-content .asme-gallery-page :is(.gallery-instagram-follow, .gallery-instagram-all, .gallery-instagram-swipe-hint, .gallery-archive-filter) {
+  font-size: var(--asme-text-sm) !important;
+}
+
+html body #page .entry-content .asme-gallery-page .gallery .gallery-item a::after {
+  font-size: var(--asme-text-xs) !important;
+}
+
+/* 44px touch targets. */
+html body #page .entry-content .asme-gallery-page :is(.gallery-archive-filter, .gallery-instagram-all) {
+  min-height: 44px !important;
+  padding-inline: 16px !important;
+}
+
+html body #page .entry-content .asme-gallery-page .gallery-instagram-carousel-button {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+/* These sit on the photo, which is dark in both schemes. */
+html body #page .entry-content .asme-gallery-page .gallery-instagram-carousel-button:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px #07111f !important;
+}
+
+/* The filter chips get a row of their own until there is room for them beside
+   the heading. */
+@media (max-width: 1100px) {
+  .asme-gallery-page .gallery-archive-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .asme-gallery-page .gallery-archive-copy {
+    grid-column: 1 / -1;
+  }
+
+  .asme-gallery-page .gallery-archive-filters {
+    justify-content: flex-start;
+  }
+
+  .asme-gallery-page .gallery-archive-status {
+    grid-row: auto;
+    grid-column: auto;
+    margin: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .asme-gallery-page .gallery-archive-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Featured post beside its picture: the text and buttons stay together. The
+   buttons used to sit at the bottom edge, up to 240px below the text. */
+@media (min-width: 901px) and (max-width: 1699px) {
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--compact .gallery-instagram-copy {
+    justify-content: center !important;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-feature--compact .gallery-instagram-actions {
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+  }
+}
+
+/* WordPress wraps "View all on Instagram" in a <p>, whose margin left a hole
+   under it on phones. */
+.asme-gallery-page .gallery-instagram-recent-header > p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .asme-gallery-page .gallery-hero {
+    padding: 26px 22px;
+  }
+
+  html body #page .entry-content .asme-gallery-page .gallery-instagram-swipe-hint::before {
+    color: var(--asme-c-accent-text) !important;
+  }
+}
+
+/* The photos come first and Instagram follows. These rules apply only when the
+   page is in that order, so the older copy keeps its spacing. */
+.asme-gallery-page .gallery-hero ~ .gallery-archive-header:has(~ .gallery-instagram-feature) {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+@media (max-width: 1799px) {
+  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ .gallery-instagram-feature--compact {
+    margin-top: clamp(32px, 4vw, 48px) !important;
+  }
+}
+
+@media (min-width: 1800px) {
+  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ :is(.gallery-instagram-feature--compact, .gallery-instagram-recent) {
+    grid-row: auto !important;
   }
 }
 
@@ -23018,7 +23392,7 @@ html body #page#page .entry-content .asme-join-page .join-stats-bar .join-award-
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
    by hand from here on and verify with npm run visual:compare. */
 .asme-leadership .lb-past-years {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--asme-c-border);
   padding-top: 32px;
 }
 
@@ -23220,6 +23594,10 @@ body.archive #page article .entry-content figure {
     margin-bottom: 32px !important;
   }
 
+  html body #page .entry-content .asme-leadership > details.role-guide {
+    margin-bottom: 0 !important;
+  }
+
   html body #page .entry-content .asme-leadership > .archive {
     margin-bottom: 32px !important;
   }
@@ -23263,7 +23641,7 @@ body.archive #page article .entry-content figure {
   --m-scarlet:  var(--asme-c-accent);
   --m-card:  var(--asme-c-surface);
   --m-amber:  #d97706;
-  --m-green:  #059669;
+  --m-green:  var(--asme-c-success);
   --m-radius:  14px;
   --m-radius-sm:  8px;
   --m-shadow:  0 1px 4px rgba(15,52,96,0.07), 0 4px 16px rgba(15,52,96,0.05);
@@ -23341,7 +23719,7 @@ body.archive #page article .entry-content figure {
 .asme-points-page-v2 .asme-member-eyebrow {
   display: inline-block;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.72);
   margin: 0;
 }
 
@@ -23382,7 +23760,7 @@ body.archive #page article .entry-content figure {
   backdrop-filter: none;
 }
 
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1) {
+.asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:first-child>a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -23392,18 +23770,16 @@ body.archive #page article .entry-content figure {
   background: var(--m-card, #ffffff);
   border: 1px solid var(--m-border, #e4e7ec);
   transition: background 0.15s ease,border-color 0.15s ease;
-  min-height: 36px;
+  min-height: 44px;
   font-weight: 750;
   box-sizing: border-box;
 }
 
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1):hover {
+.asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:first-child>a:hover {
   background: var(--m-light-navy, #eef2f8);
 }
 
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
+.asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -23412,7 +23788,7 @@ body.archive #page article .entry-content figure {
   text-decoration: none;
   border: 1px solid var(--m-border, #e4e7ec);
   transition: background 0.15s ease,border-color 0.15s ease;
-  min-height: 36px;
+  min-height: 44px;
   font-weight: 750;
   box-sizing: border-box;
 }
@@ -23455,7 +23831,7 @@ body.archive #page article .entry-content figure {
 .asme-points-page-v2 .asme-section-desc {
   max-width: 600px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--asme-text-md);
   line-height: 1.55;
 }
 
@@ -23467,7 +23843,7 @@ body.archive #page article .entry-content figure {
 .asme-points-page-v2 .asme-member-search-wrap>label {
   display: block;
   margin-bottom: 7px;
-  font-size: 12px;
+  font-size: var(--asme-text-sm);
   font-weight: 800;
 }
 
@@ -23482,7 +23858,7 @@ body.archive #page article .entry-content figure {
 
 .asme-points-page-v2 .asme-member-search-field>span {
   padding-left: 14px;
-  color: #64748b;
+  color: var(--asme-c-subtle);
   font-size: 20px;
   line-height: 1;
 }
@@ -23593,7 +23969,7 @@ body.archive #page article .entry-content figure {
   display: block;
   margin-bottom: 3px;
   color: #c7dbef;
-  font-size: 11px;
+  font-size: var(--asme-text-xs);
   font-weight: 750;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -23602,7 +23978,7 @@ body.archive #page article .entry-content figure {
 .asme-points-page-v2 .asme-dashboard-highlight>strong {
   display: block;
   color: var(--asme-c-on-accent);
-  font-size: 14px;
+  font-size: var(--asme-text-md);
   line-height: 1.35;
 }
 
@@ -23610,39 +23986,39 @@ body.archive #page article .entry-content figure {
   display: grid;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2),
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3) {
   text-align: center;
 }
 
 .asme-points-page-v2 .asme-dashboard-kpi>span {
   display: block;
   margin-bottom: 7px;
-  color: #64748b;
+  color: var(--asme-c-subtle);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>strong:nth-child(2),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2)>strong:nth-child(2),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>strong:nth-child(2) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1)>strong,
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2)>strong,
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3)>strong {
   display: block;
   font-size: clamp(25px,3vw,34px);
   line-height: 1.1;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
   text-align: center;
   border-right: 0;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4)>strong:nth-child(2) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4)>strong {
   display: block;
   line-height: 1.1;
-  color: #08775d;
+  color: var(--asme-c-success);
   font-size: clamp(20px,2.5vw,27px);
 }
 
@@ -23665,8 +24041,8 @@ body.archive #page article .entry-content figure {
 }
 
 .asme-points-page-v2 .asme-dashboard-activity-heading>span {
-  color: #64748b;
-  font-size: 12px;
+  color: var(--asme-c-subtle);
+  font-size: var(--asme-text-sm);
 }
 
 .asme-points-page-v2 .asme-event-type-list {
@@ -23702,11 +24078,11 @@ body.archive #page article .entry-content figure {
 }
 
 .asme-points-page-v2 .asme-point-values-compact>summary>span>small {
-  font-size: 13px;
+  font-size: var(--asme-text-sm);
 }
 
 .asme-points-page-v2 .asme-point-values-toggle {
-  color: var(--asme-c-accent);
+  color: var(--asme-c-link);
   font-size: 22px;
   font-weight: 600;
   transition: transform 180ms ease;
@@ -23794,7 +24170,7 @@ body.archive #page article .entry-content figure {
   border: 2px solid var(--asme-scarlet, #ba0c2f);
   border-radius: 50%;
   display: grid;
-  font-size: 11px;
+  font-size: var(--asme-text-xs);
   font-weight: 800;
   line-height: 1;
 }
@@ -23816,7 +24192,7 @@ body.archive #page article .entry-content figure {
   display: block;
   overflow-wrap: anywhere;
   margin: 0;
-  font-size: 12px;
+  font-size: var(--asme-text-sm);
   font-weight: 400;
   line-height: 1.45;
 }
@@ -23870,7 +24246,7 @@ body.archive #page article .entry-content figure {
 }
 
 .asme-points-page-v2 .asme-member-cta-copy>p {
-  font-size: 14px;
+  font-size: var(--asme-text-md);
   line-height: 1.5;
   margin: 0;
 }
@@ -23924,11 +24300,8 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
   scroll-margin-top: 78px;
 }
 
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1):focus-visible,
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1):focus-visible,
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1):focus-visible,
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1):focus-visible {
-  outline: 3px solid rgba(187,0,0,0.24)!important;
+#page .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li>a:focus-visible {
+  outline: 3px solid var(--asme-c-focus)!important;
   outline-offset: 3px!important;
 }
 
@@ -23952,7 +24325,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
   }
 
   .asme-points-page-v2 .asme-member-hero-desc {
-    font-size: 15px;
+    font-size: var(--asme-text-md);
     line-height: 1.65;
     max-width: 660px;
   }
@@ -23968,10 +24341,10 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     padding: 20px 17px;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
     min-height: 100px;
     padding: 18px 10px;
   }
@@ -24027,12 +24400,9 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     margin-bottom: 20px;
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
-    padding: 8px 13px;
-    font-size: 12px;
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li>a {
+    padding: 8px 14px;
+    font-size: var(--asme-text-sm);
   }
 
   .asme-points-page-v2 .asme-member-dashboard.asme-member-dashboard--search {
@@ -24050,7 +24420,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     margin-left: 0px;
     margin-top: 14px;
     padding: 12px;
-    font-size: 13px;
+    font-size: var(--asme-text-sm);
   }
 
   .asme-points-page-v2 .asme-dashboard-identity {
@@ -24066,13 +24436,13 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
-    border-bottom: 1px solid #e4eaf2;
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
+    border-bottom: 1px solid var(--asme-c-border);
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-right: 0;
-    border-bottom: 1px solid #e4eaf2;
+    border-bottom: 1px solid var(--asme-c-border);
   }
 
   .asme-points-page-v2 .asme-point-values-compact>summary>span:not(.asme-point-values-toggle) {
@@ -24144,10 +24514,10 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     padding: 24px 26px;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
     min-height: 116px;
     padding: 21px;
   }
@@ -24192,12 +24562,9 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     margin-bottom: 22px;
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
-    padding: 8px 15px;
-    font-size: 12.5px;
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li>a {
+    padding: 8px 16px;
+    font-size: var(--asme-text-sm);
   }
 
   .asme-points-page-v2 .asme-member-dashboard.asme-member-dashboard--search {
@@ -24296,11 +24663,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 
 @media (min-width: 1101px) {
   .asme-points-page-v2 .asme-points-primary-grid {
-    align-items: stretch;
-  }
-
-  .asme-points-page-v2 .asme-member-dashboard.asme-member-dashboard--search {
-    height: 100%;
+    align-items: start;
   }
 
 }
@@ -24363,9 +24726,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     background-color: var(--m-navy, #0f3460);
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a {
     border-color: #cbd7e5;
     background: #ffffff;
     color: #173b68;
@@ -24431,14 +24792,14 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     color: #d9e8f8;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3) {
     border-right: 1px solid #e4eaf2;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>strong:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3)>strong {
     color: #0f3460;
   }
 
@@ -24494,7 +24855,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
   }
 
   .asme-points-page-v2 .asme-member-cta-copy>p {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.72);
   }
 
 }
@@ -24512,7 +24873,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 }
 
 @media (prefers-color-scheme: light) and (min-width: 761px) {
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-right: 1px solid #e4eaf2;
   }
 
@@ -24544,18 +24905,14 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     background-color: #0f3460;
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a {
     border-color: #344965;
     background: #101e32;
     color: #dbe5f2;
     box-shadow: 0 5px 14px rgba(2,8,23,0.2);
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1):hover,
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1):hover,
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1):hover {
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a:hover {
     border-color: #526984;
     background-color: rgb(24,42,66);
   }
@@ -24645,24 +25002,24 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     border-color: #26364f;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
     border-right-width: 1px;
     border-right-style: solid;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>strong:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3)>strong {
     color: #bfdbfe;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3) {
     border-right-width: 1px;
     border-right-style: solid;
     border-color: #26364f;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
     border-top-color: rgb(38,54,79);
     border-bottom-color: rgb(38,54,79);
     border-left-color: rgb(38,54,79);
@@ -24761,13 +25118,13 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 }
 
 @media (prefers-color-scheme: dark) and (max-width: 760px) {
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
     border-right-color: rgb(38,54,79);
     border-top-color: rgb(38,54,79);
     border-left-color: rgb(38,54,79);
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-top-color: rgb(38,54,79);
     border-left-color: rgb(38,54,79);
   }
@@ -24785,11 +25142,11 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 }
 
 @media (prefers-color-scheme: dark) and (min-width: 761px) {
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
     border-color: #26364f;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-right-width: 1px;
     border-right-style: solid;
     border-color: #26364f;
@@ -24988,17 +25345,14 @@ html body #page .entry-content .asme-points-page-v2 .asme-points-step>p:empty {
 
 }
 
-html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-state:not([hidden]),
-html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel:not([hidden]) {
-  min-height: 400px!important;
+/* Before a name is chosen the dashboard area is one line of instruction; it
+   grows when there is something to show. The loading state holds the same height. */
+html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-state:not([hidden]) {
+  min-height: 96px !important;
 }
 
-@media (max-width: 600px) {
-  html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-state:not([hidden]),
-  html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel:not([hidden]) {
-    min-height: 510px!important;
-  }
-
+html body #page .entry-content .asme-points-page-v2 .asme-points-summary-skeleton :is(.asme-points-skeleton-kpis, .asme-points-skeleton-activity) {
+  display: none;
 }
 
 /* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
@@ -25008,13 +25362,124 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   }
 }
 
+/* Jump links use the site's line icons. */
+.asme-points-page-v2 .asme-points-jump-nav > li > a > svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Small labels: nothing under 12px. */
+html body #page .entry-content .asme-points-page-v2 :is(.asme-section-label, .asme-leaderboard-tier, #asmeLeaderboardStatus) {
+  font-size: var(--asme-text-xs) !important;
+}
+
+html body #page .entry-content .asme-points-page-v2 :is(.asme-leaderboard-name, .asme-leaderboard-meta, .asme-leaderboard-caption) {
+  font-size: var(--asme-text-sm) !important;
+}
+
+/* Leaderboard rows open the dashboard: a chevron says so, and the row whose
+   dashboard is open stays marked (aria-current, set by Member Points Integration.js). */
+html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-row[role="button"] {
+  padding-right: 32px !important;
+}
+
+.asme-points-page-v2 .asme-leaderboard-chevron {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--asme-c-subtle);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-featured .asme-leaderboard-row[aria-current="true"] {
+  background: var(--asme-c-chip) !important;
+  box-shadow: inset 0 0 0 2px var(--asme-c-info) !important;
+}
+
+.asme-points-page-v2 .asme-leaderboard-row[aria-current="true"] .asme-leaderboard-chevron {
+  border-color: var(--asme-c-info);
+}
+
+html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-featured .asme-leaderboard-row[role="button"]:focus-visible {
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: -3px !important;
+}
+
+/* Line breaks and empty paragraphs WordPress adds when the page is saved. The
+   search status is an empty live region on purpose, so it keeps its id exception. */
+#page .asme-points-page-v2 :is(br, p:empty:not([id])) {
+  display: none;
+}
+
+html body #page .entry-content .asme-points-page-v2 .asme-rank-trend--same {
+  color: var(--asme-c-subtle) !important;
+}
+
+/* Small phones: long names wrap instead of running under the score, and the
+   jump links fit two to a row. */
+@media (max-width: 480px) {
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-member {
+    min-width: 0;
+  }
+
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-name {
+    overflow: visible !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 359px) {
+  #page .asme-points-page-v2 .asme-points-jump-nav > li > a {
+    padding-inline: 9px;
+  }
+
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-featured .asme-leaderboard-row.asme-leaderboard-row {
+    gap: 4px !important;
+  }
+
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-name {
+    font-size: 13px !important;
+  }
+}
+
+/* Tablets: the three steps are narrow, so the icon and padding give way to the text. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  #page .asme-points-page-v2 .asme-points-stepper > .asme-points-step {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 28px 20px 34px;
+  }
+
+  #page .asme-points-page-v2 .asme-points-stepper > .asme-points-step--check-in {
+    padding-left: 18px;
+  }
+
+  #page .asme-points-page-v2 .asme-points-step .asme-points-step-icon {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+  }
+}
+
 /* /asme/member-resources/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
    by hand from here on and verify with npm run visual:compare. */
 .asme-member-resources-page {
   --m-amber:  #d97706;
-  --m-green:  #059669;
+  --m-green:  var(--asme-c-success);
   --m-radius:  14px;
   --m-radius-sm:  8px;
   --m-shadow-hover:  0 4px 12px rgba(15,52,96,0.12), 0 8px 28px rgba(15,52,96,0.08);
@@ -25080,7 +25545,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 .asme-member-resources-page .asme-member-eyebrow {
   display: inline-block;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.72);
   margin-bottom: 10px;
 }
 
@@ -25110,7 +25575,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   gap: 12px;
   padding: 14px 18px;
   border-radius: var(--m-radius-sm, 8px);
-  font-size: 13px;
+  font-size: var(--asme-text-md);
   line-height: 1.55;
   border-top-width: 1px;
   border-right-width: 1px;
@@ -25225,11 +25690,14 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 .asme-member-resources-page .asme-jump-nav>li>a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 16px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--asme-text-sm);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
   border: 1px solid var(--m-border, #e4e7ec);
   transition: background 0.15s ease,border-color 0.15s ease;
@@ -25266,8 +25734,9 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   min-height: 24px;
   margin: 0;
   padding: 0;
-  text-transform: uppercase;
-  font-size: 17px;
+  color: var(--asme-c-heading);
+  font-size: var(--asme-text-xl);
+  font-weight: 400;
 }
 
 .asme-member-resources-page .asme-member-grid:not(.asme-member-grid--2col):not(.asme-member-grid--3col):not(.asme-member-grid--career-data):not(.asme-member-grid--career-tools) {
@@ -25498,7 +25967,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 
 .asme-member-resources-page .asme-resource-card.asme-resource-card--actions:focus-visible,
 .asme-member-resources-page .asme-member-grid.asme-member-grid--career-tools:focus-visible {
-  outline: 3px solid #3b82f6;
+  outline: 3px solid var(--asme-c-focus);
   outline-offset: 3px;
 }
 
@@ -25529,12 +25998,12 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   flex: 0 0 auto;
   margin: 0;
   font-size: 20px;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
 .asme-member-resources-page .asme-resource-subgroup-header>p {
   max-width: 62ch;
-  font-size: 12px;
+  font-size: var(--asme-text-sm);
   line-height: 1.5;
 }
 
@@ -25647,7 +26116,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 }
 
 .asme-member-resources-page .asme-member-cta-copy>p:not(:empty) {
-  font-size: 14px;
+  font-size: var(--asme-text-md);
   margin: 0;
   line-height: 1.5;
 }
@@ -25723,10 +26192,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   background: transparent!important;
 }
 
-.asme-member-resources-page .asme-resource-group.asme-resource-group--start .asme-resource-group-header .asme-resource-group-title {
-  font-weight: 800!important;
-}
-
 .asme-member-resources-page .asme-sr-only {
   position: absolute!important;
   width: 1px!important;
@@ -25738,11 +26203,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   clip-path: inset(50%)!important;
   white-space: nowrap!important;
   border: 0!important;
-}
-
-.asme-member-resources-page .asme-resource-group:not(.asme-resource-group--start) .asme-resource-group-header .asme-resource-group-title {
-  font-weight: 800!important;
-  color: var(--m-navy, #0f3460)!important;
 }
 
 .asme-member-resources-page .asme-resource-subgroup-header>h3 {
@@ -25769,15 +26229,8 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 #page .asme-member-resources-page .asme-resource-card:not(.asme-resource-card--accented):not(.asme-resource-card--actions):not(.asme-resource-card--primary):not(.asme-resource-card--scarlet):not(.asme-resource-card--secondary):focus-visible,
 #page .asme-member-resources-page .asme-resource-card.asme-resource-card--accented:not(.asme-resource-card--primary):not(.asme-resource-card--secondary):focus-visible,
 #page .asme-member-resources-page .asme-resource-card.asme-resource-card--scarlet:focus-visible {
-  outline: 3px solid #3b82f6!important;
+  outline: 3px solid var(--asme-c-focus)!important;
   outline-offset: 3px!important;
-}
-
-#page .asme-member-resources-page .asme-resource-group.asme-resource-group--start .asme-resource-group-header .asme-resource-group-title,
-#page .asme-member-resources-page .asme-resource-group:not(.asme-resource-group--start) .asme-resource-group-header .asme-resource-group-title {
-  font-family: var(--asme-font-sans)!important;
-  line-height: 1.4!important;
-  letter-spacing: .02em!important;
 }
 
 @media (max-width: 1799px) {
@@ -25786,7 +26239,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   }
 
   .asme-member-resources-page .asme-member-hero-desc {
-    font-size: 15px;
+    font-size: var(--asme-text-md);
     line-height: 1.65;
     max-width: 660px;
   }
@@ -25806,19 +26259,12 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   }
 
   .asme-member-resources-page .asme-resource-card-desc {
-    font-size: 13px;
-    line-height: 1.58;
+    font-size: var(--asme-text-md);
+    line-height: 1.5;
   }
 
   .asme-member-resources-page .asme-member-grid.asme-member-grid--2col.asme-member-grid--career-data {
     max-width: 900px;
-  }
-
-}
-
-@media (max-width: 599px) {
-  .asme-member-resources-page .asme-jump-nav>li>a {
-    padding: 6px 14px;
   }
 
 }
@@ -25835,31 +26281,14 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   }
 
   .asme-member-resources-page .asme-member-grid:not(.asme-member-grid--2col):not(.asme-member-grid--3col):not(.asme-member-grid--career-data):not(.asme-member-grid--career-tools) {
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 2px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(15,52,96,0.38) rgba(15,52,96,0.08);
-    -webkit-overflow-scrolling: touch;
-    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    overflow-x: auto;
-    overflow-y: hidden;
-    max-width: 100%;
-    padding: 2px 2px 14px;
-    margin-right: -2px;
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
   .asme-member-resources-page .asme-resource-card.asme-resource-card--accented.asme-resource-card--primary,
   .asme-member-resources-page .asme-resource-card.asme-resource-card--accented.asme-resource-card--secondary,
   .asme-member-resources-page .asme-resource-card.asme-resource-card--secondary:not(.asme-resource-card--accented) {
     min-height: 0;
-    scroll-snap-align: start;
-    flex: 0 0 min(300px,82vw);
-    min-width: min(300px,82vw);
-    height: auto;
-    align-self: stretch;
   }
 
   .asme-member-resources-page .asme-member-grid.asme-member-grid--3col,
@@ -25922,16 +26351,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
     max-width: calc(100vw - 24px);
     margin-right: auto;
     margin-left: auto;
-  }
-
-}
-
-@media (min-width: 600px) and (max-width: 1199px) {
-  .asme-member-resources-page .asme-jump-nav>li>a {
-    justify-content: center;
-    min-height: 44px;
-    box-sizing: border-box;
-    padding: 10px 14px;
   }
 
 }
@@ -26053,13 +26472,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 
 }
 
-@media (min-width: 1200px) {
-  .asme-member-resources-page .asme-jump-nav>li>a {
-    padding: 6px 14px;
-  }
-
-}
-
 @media (min-width: 1800px) {
   .asme-member-resources-page .asme-member-hero-copy {
     display: grid;
@@ -26160,10 +26572,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
     border-color: rgba(15,52,96,0.25);
   }
 
-  .asme-member-resources-page .asme-resource-group.asme-resource-group--start .asme-resource-group-header {
-    border-bottom-color: rgba(187,0,0,0.18);
-  }
-
   .asme-member-resources-page .asme-resource-card.asme-resource-card--accented.asme-resource-card--primary,
   .asme-member-resources-page .asme-resource-card.asme-resource-card--accented.asme-resource-card--secondary,
   .asme-member-resources-page .asme-resource-card.asme-resource-card--secondary:not(.asme-resource-card--accented),
@@ -26218,7 +26626,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 
   .asme-member-resources-page .asme-member-cta-copy>p:not(:empty),
   .asme-member-resources-page .asme-member-cta-copy>p:empty {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.72);
   }
 
   .asme-member-resources-page .asme-btn.asme-btn--ghost {
@@ -26236,10 +26644,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
 
   .asme-member-resources-page .asme-page-meta>a {
     color: var(--m-navy, #0f3460);
-  }
-
-  .asme-member-resources-page .asme-resource-group.asme-resource-group--start .asme-resource-group-header .asme-resource-group-title {
-    color: var(--m-scarlet, #bb0000)!important;
   }
 
   .asme-member-resources-page .asme-resource-subgroup-header>h3 {
@@ -26288,10 +26692,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
     border-color: #324a6e;
   }
 
-  .asme-member-resources-page .asme-resource-group.asme-resource-group--start .asme-resource-group-header {
-    border-bottom-color: rgba(252,165,165,0.2);
-  }
-
   .asme-member-resources-page .asme-resource-card.asme-resource-card--accented.asme-resource-card--primary,
   .asme-member-resources-page .asme-resource-card.asme-resource-card--accented.asme-resource-card--secondary,
   .asme-member-resources-page .asme-resource-card.asme-resource-card--secondary:not(.asme-resource-card--accented),
@@ -26332,7 +26732,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
     color: #93c5fd;
   }
 
-  .asme-member-resources-page .asme-resource-group:not(.asme-resource-group--start) .asme-resource-group-header {
+  .asme-member-resources-page .asme-resource-group .asme-resource-group-header {
     border-bottom-color: #26364f;
   }
 
@@ -26382,10 +26782,6 @@ html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel
   .asme-member-resources-page .asme-info-banner.asme-info-banner--blue>p:empty,
   .asme-member-resources-page .asme-info-banner.asme-info-banner--blue>p:not(:empty) {
     color: #dbeafe!important;
-  }
-
-  .asme-member-resources-page .asme-resource-group.asme-resource-group--start .asme-resource-group-header .asme-resource-group-title {
-    color: #fca5a5!important;
   }
 
   .asme-member-resources-page .asme-resource-subgroup-header>h3 {
@@ -26474,29 +26870,6 @@ body:has(.asme-member-resources-page) .asme-member-resources-page {
 body #page .asme-member-resources-page .asme-member-grid>br,
 body #page .asme-member-resources-page .asme-member-grid>p:empty {
   display: none!important;
-}
-
-@media (max-width: 640px) {
-  body #page .asme-member-resources-page #getting-started .asme-member-grid::-webkit-scrollbar {
-    height: 6px;
-  }
-
-}
-
-@media (max-width: 640px) {
-  body #page .asme-member-resources-page #getting-started .asme-member-grid::-webkit-scrollbar-track {
-    border-radius: 999px;
-    background: rgba(15,52,96,0.08);
-  }
-
-}
-
-@media (max-width: 640px) {
-  body #page .asme-member-resources-page #getting-started .asme-member-grid::-webkit-scrollbar-thumb {
-    border-radius: 999px;
-    background: rgba(15,52,96,0.38);
-  }
-
 }
 
 body #page .asme-members-page:not(.asme-member-resources-page) .asme-resource-svg-icon--chapter {
@@ -26634,6 +27007,296 @@ html body #page .entry-content .asme-member-resources-page .asme-member-grid>p:h
     width: 100% !important;
     max-width: none !important;
   }
+}
+
+/* Icon tiles follow the chip colour in dark mode (they stayed near-white). */
+@media (prefers-color-scheme: dark) {
+  #page .asme-member-resources-page .asme-resource-card .asme-resource-card-icon.asme-resource-svg-icon {
+    border-color: var(--asme-c-border);
+    background: var(--asme-c-chip);
+    color: var(--asme-c-info);
+  }
+}
+
+/* Jump links use the site's line icons. */
+.asme-member-resources-page .asme-jump-nav > li > a > svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* "Start here" cards and compact rows. The #page prefix outranks the compiled
+   card rules above, which still style the older page markup and can be deleted
+   once the page with these classes is live. */
+#page .asme-member-resources-page :is(.asme-resource-start-grid, .asme-resource-list) {
+  display: grid;
+  margin: 0;
+}
+
+/* WordPress wraps the links in paragraphs and adds line breaks. */
+#page .asme-member-resources-page :is(.asme-resource-start-grid, .asme-resource-list) > p:has(> .asme-resource-card) {
+  display: contents;
+}
+
+#page .asme-member-resources-page :is(.asme-resource-start-grid, .asme-resource-list) br,
+#page .asme-member-resources-page :is(.asme-resource-start-grid, .asme-resource-list) p:empty {
+  display: none;
+}
+
+#page .asme-member-resources-page .asme-resource-row p:not(:empty) {
+  display: contents;
+}
+
+#page .asme-member-resources-page .asme-resource-subgroup + .asme-resource-subgroup {
+  margin-top: var(--asme-s-5);
+}
+
+#page .asme-member-resources-page :is(.asme-resource-start-card, .asme-resource-row) .asme-resource-card-icon {
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--asme-c-border);
+  border-radius: var(--asme-r-control);
+  background: var(--asme-c-chip);
+  color: var(--asme-c-info);
+}
+
+#page .asme-member-resources-page .asme-resource-card-icon > svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#page .asme-member-resources-page :is(.asme-resource-start-card, .asme-resource-row) .asme-resource-card-title {
+  color: var(--asme-c-heading);
+  font-size: var(--asme-text-md);
+  line-height: 1.35;
+}
+
+#page .asme-member-resources-page :is(.asme-resource-start-card, .asme-resource-row) .asme-resource-card-desc {
+  display: block;
+  max-width: 65ch;
+  color: var(--asme-c-readable-muted);
+  font-size: var(--asme-text-md);
+  line-height: 1.5;
+}
+
+#page .asme-member-resources-page :is(.asme-resource-start-card, .asme-resource-row) .asme-resource-card-arrow {
+  flex: 0 0 auto;
+  color: var(--asme-c-link);
+  font-size: 18px;
+  line-height: 1;
+  opacity: 1;
+}
+
+#page .asme-member-resources-page .asme-resource-start-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--asme-s-4);
+}
+
+#page .asme-member-resources-page .asme-resource-start-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--asme-s-2);
+  box-sizing: border-box;
+  padding: var(--asme-s-5);
+  border: 1px solid var(--asme-c-border);
+  background: var(--asme-c-surface);
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+#page .asme-member-resources-page .asme-resource-start-card .asme-resource-card-icon {
+  margin-bottom: var(--asme-s-2);
+}
+
+#page .asme-member-resources-page .asme-resource-start-card .asme-resource-card-title {
+  font-size: 20px;
+}
+
+#page .asme-member-resources-page .asme-resource-start-card .asme-resource-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--asme-s-2);
+  margin-top: auto;
+  padding: var(--asme-s-2) 0 0;
+  border: 0;
+  color: var(--asme-c-link);
+  font-size: var(--asme-text-md);
+  font-weight: 700;
+}
+
+/* One quiet panel per group; the 1px gaps show the panel colour as dividers. */
+#page .asme-member-resources-page .asme-resource-list {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--asme-c-border);
+  border-radius: var(--asme-r-card);
+  background: var(--asme-c-border);
+}
+
+html body #page .entry-content .asme-member-resources-page .asme-resource-list .asme-resource-row {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--asme-s-4);
+  box-sizing: border-box;
+  height: auto;
+  min-height: 76px;
+  padding: var(--asme-s-3) var(--asme-s-4);
+  overflow: visible;
+  border: 0;
+  border-radius: 0 !important;
+  background: var(--asme-c-surface);
+  box-shadow: none !important;
+  text-decoration: none;
+  transform: none;
+  transition: background-color 0.18s ease;
+}
+
+#page .asme-member-resources-page .asme-resource-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#page .asme-member-resources-page .asme-resource-row .asme-resource-card-desc {
+  flex: none;
+}
+
+/* A row with a second action: the title link covers the row, the extra link sits above it. */
+#page .asme-member-resources-page .asme-resource-row-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+#page .asme-member-resources-page .asme-resource-row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+#page .asme-member-resources-page .asme-resource-row-extra {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--asme-c-link);
+  font-size: var(--asme-text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Inside the panel the ring is drawn inwards, so the panel edge cannot cut it off. */
+#page .asme-member-resources-page .asme-resource-start-card:focus-visible,
+#page .asme-member-resources-page .asme-resource-row-extra:focus-visible {
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: 3px !important;
+}
+
+#page .asme-member-resources-page .asme-resource-list a.asme-resource-row:focus-visible,
+#page .asme-member-resources-page .asme-resource-row-link:focus-visible::after {
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: -3px !important;
+}
+
+#page .asme-member-resources-page .asme-resource-row-link:focus-visible {
+  outline: none;
+}
+
+#page .asme-member-resources-page .asme-resource-row-extra:focus-visible {
+  outline-offset: 0 !important;
+}
+
+@media (hover: hover) {
+  #page .asme-member-resources-page .asme-resource-start-card:hover {
+    border-color: var(--asme-c-link);
+    transform: translateY(-2px);
+  }
+
+  html body #page .entry-content .asme-member-resources-page .asme-resource-list .asme-resource-row:hover {
+    background: var(--asme-c-surface-alt);
+  }
+
+  #page .asme-member-resources-page .asme-resource-row-extra:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 768px) {
+  #page .asme-member-resources-page .asme-resource-list--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  #page .asme-member-resources-page .asme-resource-list--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phones: "Start here" cards put the icon beside the title to save height. */
+@media (max-width: 767px) {
+  #page .asme-member-resources-page .asme-resource-start-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--asme-s-3);
+  }
+
+  #page .asme-member-resources-page .asme-resource-start-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--asme-s-2) var(--asme-s-3);
+    min-height: 0;
+    padding: var(--asme-s-4);
+  }
+
+  #page .asme-member-resources-page .asme-resource-start-card .asme-resource-card-icon {
+    margin: 0;
+  }
+
+  #page .asme-member-resources-page .asme-resource-start-card :is(.asme-resource-card-desc, .asme-resource-card-footer) {
+    grid-column: 1 / -1;
+  }
+
+  #page .asme-member-resources-page .asme-resource-start-card .asme-resource-card-footer {
+    padding-top: 0;
+  }
+
+  html body #page .entry-content .asme-member-resources-page .asme-resource-list .asme-resource-row {
+    gap: var(--asme-s-3);
+  }
+
+  /* One supporting line per row: secondary text size keeps rows short. */
+  #page .asme-member-resources-page .asme-resource-row .asme-resource-card-desc {
+    font-size: var(--asme-text-sm);
+  }
+
+  #page .asme-member-resources-page .asme-resource-group {
+    margin-bottom: var(--asme-s-6);
+  }
+}
+
+#page .asme-member-resources-page .asme-member-cta .asme-btn {
+  white-space: nowrap;
 }
 
 /* Hand-written: "Page not found" (body.error404) and a search with no
@@ -27030,6 +27693,160 @@ html body.single-post #page article .featured-image.is-repeated {
     padding: 8px 0;
   }
 
+}
+
+/* Hand-written from here on. The page carries its own <style> block, so these
+   rules use #page to win over it. They also have to suit the copy of the page
+   that is live before a new one is pasted: that copy has a plain list
+   (.pp-nav > strong) where the new one has a <details class="pp-contents">. */
+
+/* Readable line length, with the contents list beside it. "ch" is the width of
+   a zero, wider than the average letter: 54ch holds about 80 characters. */
+@media (min-width: 980px) {
+  #page .asme-privacy-page .pp-layout {
+    grid-template-columns: 240px minmax(0, 54ch);
+    gap: 64px;
+    justify-content: center;
+  }
+
+  /* The list is always in view here, so there is nothing to go back to. */
+  #page .asme-privacy-page .pp-back {
+    display: none;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary {
+    margin-bottom: 12px;
+    font-size: var(--asme-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 1800px) {
+  #page .asme-privacy-page .pp-layout {
+    font-size: var(--asme-text-lg);
+  }
+
+  #page .asme-privacy-page .pp-nav {
+    font-size: var(--asme-text-md);
+  }
+}
+
+@media (max-width: 979px) {
+  #page .asme-privacy-page .pp-content {
+    max-width: 54ch;
+  }
+
+  /* New copy: one row that opens the list. */
+  #page .asme-privacy-page .pp-nav:has(> .pp-contents) {
+    display: block;
+    max-width: 54ch;
+    padding: 0;
+    border: 1px solid var(--asme-c-border-strong);
+    border-radius: var(--asme-r-control);
+    background: var(--asme-c-surface);
+    scroll-margin-top: 140px;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 12px 18px;
+    color: var(--asme-c-heading);
+    font-size: var(--asme-text-md);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary::after {
+    content: '';
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+    margin: -4px 4px 0 12px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s var(--asme-ease);
+  }
+
+  #page .asme-privacy-page .pp-contents[open] > summary::after {
+    margin-top: 5px;
+    transform: rotate(225deg);
+  }
+
+  #page .asme-privacy-page .pp-contents > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 18px;
+    padding: 8px 0;
+    border-top: 1px solid var(--asme-c-border);
+    font-size: var(--asme-text-md);
+  }
+
+  /* Old copy on phones: the links were 36px tall. */
+  #page .asme-privacy-page .pp-nav > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  #page .asme-privacy-page .pp-back {
+    margin: 0 0 28px;
+  }
+
+  #page .asme-privacy-page .pp-back > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+#page .asme-privacy-page :is(.pp-nav, .pp-contents) > br,
+#page .asme-privacy-page :is(.pp-nav, .pp-contents, .pp-layout) > p:empty {
+  display: none;
+}
+
+/* Text sizes: 16px body, 14px secondary, 12px small uppercase labels. */
+#page .asme-privacy-page .pp-card p {
+  font-size: var(--asme-text-md);
+}
+
+#page .asme-privacy-page :is(.pp-date, .pp-jumps a) {
+  font-size: var(--asme-text-sm);
+}
+
+#page .asme-privacy-page .pp-part span {
+  font-size: var(--asme-text-xs);
+}
+
+#page .asme-privacy-page :is(a, summary):focus-visible {
+  outline: 3px solid var(--asme-c-focus);
+  outline-offset: 3px;
+}
+
+/* The page header stays navy in both schemes. */
+#page .asme-privacy-page .pp-hero a:focus-visible {
+  outline-color: #fff;
+}
+
+/* Keep the date on one line on the smallest phones. */
+@media (max-width: 374px) {
+  #page .asme-privacy-page .pp-date {
+    padding-inline: 10px;
+    font-size: var(--asme-text-xs);
+    white-space: nowrap;
+  }
 }
 
 /* /asme/sponsor-asme/ page styles, compiled from the legacy and shared layers by

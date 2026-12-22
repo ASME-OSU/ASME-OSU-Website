@@ -37,3 +37,157 @@
   }
 
 }
+
+/* Hand-written from here on. The page carries its own <style> block, so these
+   rules use #page to win over it. They also have to suit the copy of the page
+   that is live before a new one is pasted: that copy has a plain list
+   (.pp-nav > strong) where the new one has a <details class="pp-contents">. */
+
+/* Readable line length, with the contents list beside it. "ch" is the width of
+   a zero, wider than the average letter: 54ch holds about 80 characters. */
+@media (min-width: 980px) {
+  #page .asme-privacy-page .pp-layout {
+    grid-template-columns: 240px minmax(0, 54ch);
+    gap: 64px;
+    justify-content: center;
+  }
+
+  /* The list is always in view here, so there is nothing to go back to. */
+  #page .asme-privacy-page .pp-back {
+    display: none;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary {
+    margin-bottom: 12px;
+    font-size: var(--asme-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 1800px) {
+  #page .asme-privacy-page .pp-layout {
+    font-size: var(--asme-text-lg);
+  }
+
+  #page .asme-privacy-page .pp-nav {
+    font-size: var(--asme-text-md);
+  }
+}
+
+@media (max-width: 979px) {
+  #page .asme-privacy-page .pp-content {
+    max-width: 54ch;
+  }
+
+  /* New copy: one row that opens the list. */
+  #page .asme-privacy-page .pp-nav:has(> .pp-contents) {
+    display: block;
+    max-width: 54ch;
+    padding: 0;
+    border: 1px solid var(--asme-c-border-strong);
+    border-radius: var(--asme-r-control);
+    background: var(--asme-c-surface);
+    scroll-margin-top: 140px;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 12px 18px;
+    color: var(--asme-c-heading);
+    font-size: var(--asme-text-md);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #page .asme-privacy-page .pp-contents > summary::after {
+    content: '';
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+    margin: -4px 4px 0 12px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s var(--asme-ease);
+  }
+
+  #page .asme-privacy-page .pp-contents[open] > summary::after {
+    margin-top: 5px;
+    transform: rotate(225deg);
+  }
+
+  #page .asme-privacy-page .pp-contents > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 18px;
+    padding: 8px 0;
+    border-top: 1px solid var(--asme-c-border);
+    font-size: var(--asme-text-md);
+  }
+
+  /* Old copy on phones: the links were 36px tall. */
+  #page .asme-privacy-page .pp-nav > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  #page .asme-privacy-page .pp-back {
+    margin: 0 0 28px;
+  }
+
+  #page .asme-privacy-page .pp-back > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+#page .asme-privacy-page :is(.pp-nav, .pp-contents) > br,
+#page .asme-privacy-page :is(.pp-nav, .pp-contents, .pp-layout) > p:empty {
+  display: none;
+}
+
+/* Text sizes: 16px body, 14px secondary, 12px small uppercase labels. */
+#page .asme-privacy-page .pp-card p {
+  font-size: var(--asme-text-md);
+}
+
+#page .asme-privacy-page :is(.pp-date, .pp-jumps a) {
+  font-size: var(--asme-text-sm);
+}
+
+#page .asme-privacy-page .pp-part span {
+  font-size: var(--asme-text-xs);
+}
+
+#page .asme-privacy-page :is(a, summary):focus-visible {
+  outline: 3px solid var(--asme-c-focus);
+  outline-offset: 3px;
+}
+
+/* The page header stays navy in both schemes. */
+#page .asme-privacy-page .pp-hero a:focus-visible {
+  outline-color: #fff;
+}
+
+/* Keep the date on one line on the smallest phones. */
+@media (max-width: 374px) {
+  #page .asme-privacy-page .pp-date {
+    padding-inline: 10px;
+    font-size: var(--asme-text-xs);
+    white-space: nowrap;
+  }
+}

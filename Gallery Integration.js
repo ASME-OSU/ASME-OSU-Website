@@ -56,7 +56,6 @@
     card.href = text(item.permalink, ACCOUNT_URL);
     card.target = '_blank';
     card.rel = 'noopener noreferrer';
-    card.setAttribute('aria-label', text(item.title, 'View this ASME OSU Instagram post'));
 
     imageWrap.className = 'gallery-instagram-post-image';
     image.src = text(item.imageUrl, '');
@@ -78,6 +77,9 @@
     date.className = 'gallery-instagram-post-date';
     date.textContent = longDate(item.timestamp);
     title.textContent = text(item.title, 'Latest from ASME OSU');
+    // The name repeats what the card shows, in the same order, so voice control
+    // users can say it; the image description would only repeat the title.
+    card.setAttribute('aria-label', [type, date.textContent, title.textContent].filter(Boolean).join(' '));
     copy.appendChild(date);
     copy.appendChild(title);
     card.appendChild(imageWrap);
@@ -203,7 +205,7 @@
     feature.classList.add('is-loading');
     feature.setAttribute('aria-busy', 'true');
     featuredLink.href = ACCOUNT_URL;
-    featuredLink.setAttribute('aria-label', 'Loading the latest ASME OSU Instagram post');
+    featuredLink.setAttribute('aria-label', 'Featured post Loading: the latest ASME OSU Instagram post');
     featuredLink.setAttribute('aria-disabled', 'true');
     featuredLink.setAttribute('tabindex', '-1');
     featuredImage.removeAttribute('src');
@@ -231,7 +233,7 @@
       feature.setAttribute('aria-busy', 'false');
     }
     featuredLink.href = ACCOUNT_URL;
-    featuredLink.setAttribute('aria-label', 'Visit ASME OSU on Instagram');
+    featuredLink.setAttribute('aria-label', 'Featured post Instagram: visit @asmeohiostate');
     featuredLink.removeAttribute('aria-disabled');
     featuredLink.removeAttribute('tabindex');
     featuredImage.removeAttribute('src');
@@ -267,7 +269,6 @@
       }
 
       featuredLink.href = text(featured.permalink, ACCOUNT_URL);
-      featuredLink.setAttribute('aria-label', text(featured.title, 'View the latest ASME OSU Instagram post'));
       featuredLink.removeAttribute('aria-disabled');
       featuredLink.removeAttribute('tabindex');
       featuredButton.href = text(featured.permalink, ACCOUNT_URL);
@@ -283,6 +284,8 @@
       if (intro && !summary.startsWith(intro[2])) summary = intro[2] + (summary ? ' ' + summary : '');
       featuredCaption.textContent = summary;
       featuredDate.textContent = shortDate(featured.timestamp);
+      // Starts with the words printed on the picture ("Featured post Dec 3").
+      featuredLink.setAttribute('aria-label', ('Featured post ' + featuredDate.textContent).trim() + ': ' + headline);
       removeWordPressMediaBreaks(featuredLink);
       featuredImage.addEventListener('load', finishReveal, { once: true });
       featuredImage.addEventListener('error', function () {
@@ -384,7 +387,6 @@
     galleryItem.dataset.galleryCategory = text(item.category, 'general').toLowerCase();
     link.href = item.imageUrl;
     link.dataset.galleryLabel = label;
-    link.setAttribute('aria-label', 'View photo: ' + label);
     image.src = item.thumbnailUrl;
     image.alt = label;
     image.loading = 'lazy';
@@ -538,9 +540,26 @@
         layoutGallery(gallery, items().filter(function (item) { return !item.classList.contains('is-filtered-out'); }));
       });
     }
+    // Several photos share a label ("Bar Social"). Number those, so no two photo
+    // links have the same name. The label shown on the photo stays as it is.
+    function namePhotos(currentItems) {
+      var totals = {};
+      var seen = {};
+      var links = currentItems.map(function (item) { return item.querySelector('a[data-gallery-label]'); }).filter(Boolean);
+      links.forEach(function (link) {
+        var label = link.dataset.galleryLabel;
+        totals[label] = (totals[label] || 0) + 1;
+      });
+      links.forEach(function (link) {
+        var label = link.dataset.galleryLabel;
+        seen[label] = (seen[label] || 0) + 1;
+        link.setAttribute('aria-label', 'View photo: ' + label + (totals[label] > 1 ? ', photo ' + seen[label] + ' of ' + totals[label] : ''));
+      });
+    }
     function update(selected) {
       activeFilter = selected || activeFilter;
       var currentItems = items();
+      namePhotos(currentItems);
       var visibleItems = [];
       var hasGeneral = currentItems.some(function (item) { return item.dataset.galleryCategory === 'general'; });
       var general = document.querySelector('[data-gallery-filter="general"]');
@@ -586,10 +605,7 @@
       var link = item.querySelector('a');
       var image = item.querySelector('img');
       item.dataset.galleryCategory = metadata.category;
-      if (link) {
-        link.dataset.galleryLabel = metadata.label;
-        link.setAttribute('aria-label', 'View photo: ' + metadata.label);
-      }
+      if (link) link.dataset.galleryLabel = metadata.label;
       if (image && !image.alt) image.alt = metadata.label;
       item.dataset.gallerySource = 'wordpress';
     });
