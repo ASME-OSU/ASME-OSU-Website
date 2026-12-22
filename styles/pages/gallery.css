@@ -689,21 +689,3 @@ html body #page .entry-content .asme-gallery-page .gallery-instagram-carousel-bu
     color: var(--asme-c-accent-text) !important;
   }
 }
-
-/* The photos come first and Instagram follows. These rules apply only when the
-   page is in that order, so the older copy keeps its spacing. */
-.asme-gallery-page .gallery-hero ~ .gallery-archive-header:has(~ .gallery-instagram-feature) {
-  margin-top: clamp(24px, 3vw, 36px);
-}
-
-@media (max-width: 1799px) {
-  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ .gallery-instagram-feature--compact {
-    margin-top: clamp(32px, 4vw, 48px) !important;
-  }
-}
-
-@media (min-width: 1800px) {
-  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ :is(.gallery-instagram-feature--compact, .gallery-instagram-recent) {
-    grid-row: auto !important;
-  }
-}

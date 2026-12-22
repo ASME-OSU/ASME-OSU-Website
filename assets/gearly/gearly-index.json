@@ -652,37 +652,11 @@
       ],
       "headings": [
         "Gallery",
-        "Moments from ASME OSU",
-        "More from the chapter"
+        "More from the chapter",
+        "More moments from ASME OSU"
       ],
-      "text": "Chapter Moments Gallery Photos from ASME OSU events, socials, company sessions, and chapter activities. Chapter Photo Archive Moments from ASME OSU Explore company visits, career events, socials, outreach, and hands-on chapter activities. 13 photos [gallery size=\"large\" link=\"file\" ids=\"646,951,999,364,950,360,389,350,370,361,366,367,362\"] Recent posts More from the chapter View all on Instagram Carousel August 19, 2026 Meet your 2026 executive board Carousel August 19, 2026 Find us at the Involvement Fair April 23, 2026 2026 Section Achievement Award",
+      "text": "Chapter Moments Gallery Photos from ASME OSU events, socials, company sessions, and chapter activities. Recent posts More from the chapter View all on Instagram Carousel August 19, 2026 Meet your 2026 executive board Carousel August 19, 2026 Find us at the Involvement Fair April 23, 2026 2026 Section Achievement Award Chapter Photo Archive More moments from ASME OSU Explore company visits, career events, socials, outreach, and hands-on chapter activities. 13 photos [gallery size=\"large\" link=\"file\" ids=\"646,951,999,364,950,360,389,350,370,361,366,367,362\"]",
       "sections": [
-        {
-          "id": "gallery:#gallery-archive-title",
-          "pageId": "gallery",
-          "selector": "#gallery-archive-title",
-          "title": "Moments from ASME OSU",
-          "snippet": "Chapter Photo Archive Moments from ASME OSU Explore company visits, career events, socials, outreach, and hands-on chapter activities.",
-          "keywords": [
-            "moments",
-            "from",
-            "asme",
-            "osu"
-          ]
-        },
-        {
-          "id": "gallery:#galleryArchiveStatus",
-          "pageId": "gallery",
-          "selector": "#galleryArchiveStatus",
-          "title": "Moments from ASME OSU",
-          "snippet": "13 photos",
-          "keywords": [
-            "moments",
-            "from",
-            "asme",
-            "osu"
-          ]
-        },
         {
           "id": "gallery:#gallery-instagram-recent-title",
           "pageId": "gallery",
@@ -707,6 +681,34 @@
             "from",
             "the",
             "chapter"
+          ]
+        },
+        {
+          "id": "gallery:#gallery-archive-title",
+          "pageId": "gallery",
+          "selector": "#gallery-archive-title",
+          "title": "More moments from ASME OSU",
+          "snippet": "Chapter Photo Archive More moments from ASME OSU Explore company visits, career events, socials, outreach, and hands-on chapter activities.",
+          "keywords": [
+            "more",
+            "moments",
+            "from",
+            "asme",
+            "osu"
+          ]
+        },
+        {
+          "id": "gallery:#galleryArchiveStatus",
+          "pageId": "gallery",
+          "selector": "#galleryArchiveStatus",
+          "title": "More moments from ASME OSU",
+          "snippet": "13 photos",
+          "keywords": [
+            "more",
+            "moments",
+            "from",
+            "asme",
+            "osu"
           ]
         }
       ]

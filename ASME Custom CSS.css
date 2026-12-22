@@ -18813,24 +18813,6 @@ html body #page .entry-content .asme-gallery-page .gallery-instagram-carousel-bu
   }
 }
 
-/* The photos come first and Instagram follows. These rules apply only when the
-   page is in that order, so the older copy keeps its spacing. */
-.asme-gallery-page .gallery-hero ~ .gallery-archive-header:has(~ .gallery-instagram-feature) {
-  margin-top: clamp(24px, 3vw, 36px);
-}
-
-@media (max-width: 1799px) {
-  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ .gallery-instagram-feature--compact {
-    margin-top: clamp(32px, 4vw, 48px) !important;
-  }
-}
-
-@media (min-width: 1800px) {
-  html body #page .entry-content .asme-gallery-page .gallery-archive-header ~ :is(.gallery-instagram-feature--compact, .gallery-instagram-recent) {
-    grid-row: auto !important;
-  }
-}
-
 /* /asme/ page styles, compiled from the legacy and shared layers by
    scripts/css-compile-page.mjs on 2026-11-21. Each declaration reproduces the value
    that won in the cascade at 375/768/1280/1920px in light and dark mode. Edit
@@ -21679,6 +21661,13 @@ html body #page .entry-content .asme-home .ah-hero :is(.ah-hero-dot, .ah-spotlig
    under 3:1 over the pale photos. */
 html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide {
   background-color: rgba(6,16,35,.45) !important;
+}
+
+/* Phones: keep the date line clear of the 44px add-to-calendar button. */
+@media (max-width: 520px) {
+  html body #page .entry-content .asme-home .acp-event-card--addable .acp-event-copy h3 {
+    min-height: 34px;
+  }
 }
 
 /* /asme/join/ page styles, compiled from the legacy and shared layers by

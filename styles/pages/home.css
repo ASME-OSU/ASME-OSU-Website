@@ -2847,3 +2847,10 @@ html body #page .entry-content .asme-home .ah-hero :is(.ah-hero-dot, .ah-spotlig
 html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide {
   background-color: rgba(6,16,35,.45) !important;
 }
+
+/* Phones: keep the date line clear of the 44px add-to-calendar button. */
+@media (max-width: 520px) {
+  html body #page .entry-content .asme-home .acp-event-card--addable .acp-event-copy h3 {
+    min-height: 34px;
+  }
+}
