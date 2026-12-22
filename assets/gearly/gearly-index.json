@@ -20,8 +20,21 @@
         "Leadership",
         "What's Next"
       ],
-      "text": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Sponsor interest open Join Events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews, career fairs, networking, internships, and evaluating offers. Open Career Guide → Featured Upcoming Event Explore the 2026–27 calendar Meetings, company sessions, socials, and competitions are already on the schedule. Calendar available ASME OSU View Calendar → About ASME OSU Build skills, connections, and community. ASME at Ohio State brings students interested in mechanical engineering together with employers, practical learning, service, leadership, and one another. Attend an event, meet the chapter, and choose the level of involvement that fits you. Learn about ASME OSU → Open the Career Guide ↗ (opens in a new tab) Get Involved Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join now → Events From company info sessions to socials and competitions, there is always something happening with ASME at OSU. See events → Leadership Meet the team behind OSU ASME and learn about opportunities to take on leadership roles within the chapter. Meet the team → Upcoming Events What's Next See the full calendar →",
+      "text": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Join ASME See events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews, career fairs, networking, internships, and evaluating offers. Open Career Guide → Featured Upcoming Event Explore the 2026–27 calendar Meetings, company sessions, socials, and competitions are already on the schedule. Calendar available ASME OSU View Calendar → About ASME OSU Build skills, connections, and community. ASME at Ohio State brings students interested in mechanical engineering together with employers, practical learning, service, leadership, and one another. Attend an event, meet the chapter, and choose the level of involvement that fits you. Learn about ASME OSU → Open the Career Guide ↗ (opens in a new tab) Get Involved Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join ASME → Events From company info sessions to socials and competitions, there is always something happening with ASME at OSU. See events → Leadership Meet the team behind OSU ASME and learn about opportunities to take on leadership roles within the chapter. Meet the team → Upcoming Events What's Next See the full calendar →",
       "sections": [
+        {
+          "id": "home:#ahDots",
+          "pageId": "home",
+          "selector": "#ahDots",
+          "title": "American Society ofMechanical Engineers",
+          "snippet": "",
+          "keywords": [
+            "american",
+            "society",
+            "ofmechanical",
+            "engineers"
+          ]
+        },
         {
           "id": "home:#asmeFeaturedEvent",
           "pageId": "home",
@@ -83,7 +96,7 @@
           "pageId": "home",
           "selector": "[data-gearly='home-get-involved']",
           "title": "Get Involved",
-          "snippet": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Sponsor interest open Join Events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews…",
+          "snippet": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Join ASME See events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews, career…",
           "keywords": [
             "get",
             "involved"
@@ -94,7 +107,7 @@
           "pageId": "home",
           "selector": "[data-gearly='home-join']",
           "title": "Join ASME",
-          "snippet": "Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join now →",
+          "snippet": "Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join ASME →",
           "keywords": [
             "join",
             "asme"

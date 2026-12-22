@@ -323,7 +323,7 @@ test('the mobile homepage has tappable dots and rotates on its own', { timeout: 
     const { width, height } = element.getBoundingClientRect();
     return { width, height };
   }));
-  assert.ok(sizes.every(({ width, height }) => width >= 24 && height >= 24), JSON.stringify(sizes));
+  assert.ok(sizes.every(({ width, height }) => width >= 32 && height >= 44), JSON.stringify(sizes));
   assert.equal(await page.locator('#ahDots > button').count(), 5);
   const currentPhoto = page.locator('.ah-hero-dot[aria-pressed="true"]');
   await page.clock.runFor(5500);
@@ -355,6 +355,22 @@ test('both desktop carousels rotate on their own and hold while pointed at', { t
   await page.clock.runFor(14000);
   assert.equal(await currentPhoto.getAttribute('aria-label'), 'Show slide 3');
   assert.equal(await currentSpotlight.getAttribute('aria-label'), firstSpotlight);
+});
+
+test('a tap pauses the Home photos and another tap plays them at once', { timeout: 30_000 }, async t => {
+  const page = await visit(t, '', { clock: true, reducedMotion: 'no-preference' });
+  const pause = page.locator('.ah-hero > .ah-dot-controls > .ah-pause');
+  const box = await pause.boundingBox();
+  assert.ok(box.width >= 44 && box.height >= 44, JSON.stringify(box));
+  const currentPhoto = page.locator('.ah-hero-dot[aria-pressed="true"]');
+  await pause.click({ force: true });
+  await page.clock.runFor(12000);
+  assert.equal(await currentPhoto.getAttribute('aria-label'), 'Show slide 1');
+  assert.equal(await page.locator('.ah-hero-slide.active').evaluate(slide => getComputedStyle(slide).animationPlayState), 'paused');
+  await pause.click({ force: true });
+  await page.clock.runFor(5500);
+  assert.equal(await currentPhoto.getAttribute('aria-label'), 'Show slide 2');
+  assert.equal(await pause.evaluate(button => button === document.activeElement), true);
 });
 
 function isNewsletterPost(route, url) {

@@ -64,11 +64,13 @@
     if (subtitle) subtitle.remove();
     var brand = header.querySelector('.asme-hd-brand');
     brand.href = home.href;
+    brand.setAttribute('aria-label', 'ASME at Ohio State, home'); // starts with the words shown
     var image = logo.cloneNode(true);
     image.removeAttribute('class');
     image.alt = 'ASME Ohio State';
     header.querySelector('.asme-hd-logo').appendChild(image);
-    header.querySelector('.asme-hd-join').href = entries.get('Join').link.href;
+    var joinButton = header.querySelector('.asme-hd-join');
+    joinButton.href = entries.get('Join').link.href;
     var list = header.querySelector('.asme-hd-links');
     var openSubmenu;
     var path = window.location.pathname.replace(/\/$/, '') || '/';
@@ -84,6 +86,9 @@
         children = ['Member Resources', 'Member Points Page'].map(function (text) { return memberLinks.get(text); }).filter(Boolean);
       }
       var item = document.createElement('li'); item.className = 'asme-hd-item';
+      // The logo and the scarlet button already lead to these two, so Header.css
+      // hides them in the desktop row. The phone and tablet menu keeps them.
+      if (name === 'Home' || name === 'Join') item.classList.add('asme-hd-item--menu-only');
       var control = document.createElement(children.length ? 'button' : 'a');
       control.className = 'asme-hd-link';
       if (children.length) control.classList.add('asme-hd-dropdown-trigger');
@@ -106,16 +111,36 @@
           if (isCurrent(link)) { a.setAttribute('aria-current', 'page'); control.classList.add('is-active'); }
           li.appendChild(a); submenu.appendChild(li);
         });
-        (function (control, submenu) {
+        (function (control, submenu, item) {
           control.addEventListener('click', function () { setSubmenu(control, submenu, submenu.hidden); });
           control.addEventListener('keydown', function (event) { if(event.key === 'ArrowDown') { event.preventDefault(); setSubmenu(control, submenu, true); submenu.querySelector('a').focus(); } });
-        }(control, submenu));
+          // Tabbing past the last link closes the desktop dropdown. Without a
+          // relatedTarget the focus went nowhere (a press in Safari): leave it.
+          item.addEventListener('focusout', function (event) {
+            if (!narrow.matches && event.relatedTarget && !item.contains(event.relatedTarget)) setSubmenu(control, submenu, false);
+          });
+        }(control, submenu, item));
       } else {
         control.href = destination.href;
         if (isCurrent(destination)) { control.classList.add('is-active'); control.setAttribute('aria-current', 'page'); }
       }
       item.appendChild(control); if (children.length) item.appendChild(submenu); list.appendChild(item);
     });
+    if (isCurrent(entries.get('Home').link)) brand.setAttribute('aria-current', 'page');
+    // On the Join page itself the button leads to the sign-up form below.
+    var signup = isCurrent(entries.get('Join').link) && document.getElementById('newsletter-signup');
+    if (signup) {
+      joinButton.href = '#newsletter-signup';
+      joinButton.setAttribute('aria-current', 'page');
+      joinButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        setMenu(false); setSearch(false);
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!signup.hasAttribute('tabindex')) signup.setAttribute('tabindex', '-1');
+        signup.focus({ preventScroll: true });
+        signup.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
     var searchButton = header.querySelector('.asme-hd-search-toggle');
     var search = header.querySelector('.asme-hd-search');
     var searchInput = search.querySelector('input');

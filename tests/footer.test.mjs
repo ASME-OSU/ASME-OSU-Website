@@ -133,3 +133,15 @@ test('adds a Blog archive heading and names unnamed thumbnail links', () => {
     window.close();
   }
 });
+
+test('Footer.html is a landmark and its address link is named by the words it shows', () => {
+  const { window } = new JSDOM(fs.readFileSync('Footer.html', 'utf8'));
+  try {
+    const footer = window.document.querySelector('.asme-footer-v2');
+    assert.equal(footer.getAttribute('role'), 'contentinfo');
+    const link = footer.querySelector('.asme-footer-address-link');
+    assert.equal(link.hasAttribute('aria-label'), false);
+    assert.equal(link.lastElementChild.textContent.trim(), '(opens map)');
+    assert.doesNotMatch(link.querySelector('.asme-footer-address-text').textContent, /opens map/);
+  } finally { window.close(); }
+});

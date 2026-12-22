@@ -397,7 +397,7 @@
     var subtitle = hero.querySelector('.ah-sub');
     if (subtitle) subtitle.textContent = 'Ohio State’s student chapter for company talks, workshops, and socials.';
     var events = hero.querySelector('.ah-btns .ah-btn-o');
-    if (events) events.textContent = 'Events';
+    if (events) events.textContent = 'See events';
     var awardLabel = hero.querySelector('[data-spotlight-slide="0"] .ah-badge-label');
     if (awardLabel) awardLabel.remove();
   }
