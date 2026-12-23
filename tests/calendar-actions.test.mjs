@@ -247,17 +247,13 @@ test('tabbing out of an open menu closes it; opening another menu keeps that one
   } finally { dom.window.close(); }
 });
 
-test('the full calendar starts closed behind the first control in its card', async () => {
+test('the full calendar shows without a button to open it', async () => {
   const { dom, document } = await load(calendarPage);
   try {
     const card = document.querySelector('.acp-cal-card');
-    const button = card.querySelector('.acp-cal-open');
-    assert.equal(card.querySelector('a, button, summary'), button, 'Gearly focuses the first control');
-    assert.equal(card.classList.contains('is-calendar-closed'), true);
-    assert.equal(button.getAttribute('aria-expanded'), 'false');
-    button.click();
-    assert.equal(card.classList.contains('is-calendar-closed'), false);
-    assert.equal(button.getAttribute('aria-expanded'), 'true');
+    assert.ok(card.querySelector('#asmeCalendarFrame'));
+    assert.equal(card.querySelector('.acp-cal-open'), null);
+    assert.equal(card.className.includes('closed'), false);
   } finally { dom.window.close(); }
 });
 

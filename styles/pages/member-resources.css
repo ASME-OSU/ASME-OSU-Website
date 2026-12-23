@@ -1823,3 +1823,30 @@ html body #page .entry-content .asme-member-resources-page .asme-resource-list .
 #page .asme-member-resources-page .asme-member-cta .asme-btn {
   white-space: nowrap;
 }
+
+/* Links that leave the site show the same small globe as the sponsor names,
+   not a diagonal arrow. Those arrows are the ones followed by the hidden words
+   "Opens in a new tab". */
+#page .asme-member-resources-page .asme-resource-card-arrow:has(+ .asme-sr-only) {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  background: var(--asme-c-muted);
+  font-size: 0 !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#page .asme-member-resources-page .asme-resource-row-extra::after {
+  content: "" / "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  background: var(--asme-c-muted);
+  vertical-align: -2px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

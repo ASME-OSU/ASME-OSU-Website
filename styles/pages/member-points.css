@@ -1838,3 +1838,37 @@ html body #page .entry-content .asme-points-page-v2 .asme-rank-trend--same {
     min-height: 48px;
   }
 }
+
+/* Phones: the three steps stack, so each points down to the next one. The pink
+   edge that is on the right on desktop moves to the bottom and follows the
+   point. Replaces a red bar down the left side. */
+@media (max-width: 760px) {
+  html body #page#page .asme-points-page-v2 .asme-points-stepper {
+    --step-edge: #e6aab5;
+    gap: 20px;
+  }
+
+  html body #page#page .entry-content .asme-points-page-v2 .asme-points-stepper > .asme-points-step {
+    border: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 2px 0 var(--step-edge));
+  }
+
+  html body #page#page .asme-points-page-v2 .asme-points-stepper > .asme-points-step:not(.asme-points-step--total)::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 50%;
+    width: 64px;
+    height: 16px;
+    margin-left: -32px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+}
+
+@media (max-width: 760px) and (prefers-color-scheme: dark) {
+  html body #page#page .asme-points-page-v2 .asme-points-stepper {
+    --step-edge: #8a3c4b;
+  }
+}
