@@ -21,7 +21,8 @@
     return svg(markup);
   }
 
-  /* The copyright line is the officers' sign-in link, in place of the padlock. */
+  /* The copyright line is the officers' sign-in link, in place of the padlock.
+     Its year follows the calendar, and never goes below the one typed in. */
   function useCopyrightAsSignIn(root) {
     var line = root.querySelector('.asme-footer-bottom > span');
     var padlock = root.querySelector('.asme-footer-bottom > .asme-footer-login');
@@ -30,7 +31,9 @@
     link.className = 'asme-footer-signin';
     link.href = padlock.href;
     link.title = 'Officer sign-in';
-    link.textContent = line.textContent.trim();
+    link.textContent = line.textContent.trim().replace(/© (\d{4})/, function (match, year) {
+      return '© ' + Math.max(Number(year), new Date().getFullYear());
+    });
     link.setAttribute('aria-label', link.textContent + ' Officer sign-in');
     line.textContent = '';
     line.appendChild(link);
