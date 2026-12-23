@@ -2953,12 +2953,14 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
     animation-direction: reverse;
   }
 
-  /* Hover or keyboard focus anywhere on the stage, or the Pause button, holds everything still. */
-  .asme-sponsors-page .partners-belts:hover .partners-belt__track,
-  .asme-sponsors-page .partners-belts:focus-within .partners-belt__track,
+  /* Pointing at the logos, keyboard focus on one, or the Pause button holds
+     everything still. Only the logos count: when the button counted too, the
+     belts stayed frozen after Play because the pointer was still on it. */
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes:hover) .partners-belt__track,
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes :focus-visible) .partners-belt__track,
   .asme-sponsors-page .partners-belts.is-paused .partners-belt__track,
-  .asme-sponsors-page .partners-belts:hover .partners-gear,
-  .asme-sponsors-page .partners-belts:focus-within .partners-gear,
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes:hover) .partners-gear,
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes :focus-visible) .partners-gear,
   .asme-sponsors-page .partners-belts.is-paused .partners-gear {
     animation-play-state: paused;
   }

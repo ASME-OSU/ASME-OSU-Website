@@ -831,7 +831,7 @@
   }
 
   .asme-footer-inner.asme-footer-inner .asme-footer-login {
-    right: calc((100vw - 100%)/-2 + 96px)!important;
+    right: calc((100vw - 100%)/-2 + 4px)!important;
     bottom: 4px!important;
   }
 
@@ -1181,8 +1181,7 @@
 }
 
 /* Hand-written: column titles are quieter than the page's own section titles,
-   and the email link is a full-size touch target. (The admin padlock above
-   sits 96px in from the corner so the Gearly button never covers it.) */
+   and the email link is a full-size touch target. */
 html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-col>h3 {
   font-size: 20px!important;
 }

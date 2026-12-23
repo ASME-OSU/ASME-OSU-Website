@@ -86,9 +86,10 @@
         children = ['Member Resources', 'Member Points Page'].map(function (text) { return memberLinks.get(text); }).filter(Boolean);
       }
       var item = document.createElement('li'); item.className = 'asme-hd-item';
-      // The logo and the scarlet button already lead to these two, so Header.css
-      // hides them in the desktop row. The phone and tablet menu keeps them.
-      if (name === 'Home' || name === 'Join') item.classList.add('asme-hd-item--menu-only');
+      // The scarlet button already leads to Join, so Header.css hides the plain
+      // link in the desktop row. The phone and tablet menu keeps it. Home stays:
+      // not everyone knows the logo is a link.
+      if (name === 'Join') item.classList.add('asme-hd-item--menu-only');
       var control = document.createElement(children.length ? 'button' : 'a');
       control.className = 'asme-hd-link';
       if (children.length) control.classList.add('asme-hd-dropdown-trigger');

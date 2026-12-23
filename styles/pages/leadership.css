@@ -242,3 +242,23 @@ body.archive #page article .entry-content figure {
     max-width: 2100px !important;
   }
 }
+
+/* Past boards: the year heading sat in a grey pill, unreadable in light mode;
+   the year buttons stayed white in dark mode. */
+html body #page .entry-content .asme-leadership .lb-year-panel-header h2 {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--asme-c-heading) !important;
+}
+
+html body #page .entry-content .asme-leadership .lb-year-panel-header::before,
+html body #page .entry-content .asme-leadership .lb-year-panel-header::after {
+  background: var(--asme-c-border);
+}
+
+html body #page .entry-content .asme-leadership .lb-year-tab:not(.active) {
+  border-color: var(--asme-c-border-strong);
+  background: var(--asme-c-surface);
+  color: var(--asme-c-heading);
+}

@@ -272,9 +272,9 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
 }
 @media (min-width:1200px) {
   #asme-site-header.asme-compact-header .asme-hd-nav {margin-left:auto;}
-  /* Six links in the desktop row: the logo leads Home and the scarlet button
-     leads to Join. Header Integration.js marks those two items; the phone and
-     tablet menu still lists all eight. */
+  /* Seven links in the desktop row: the scarlet button leads to Join, so
+     Header Integration.js marks the plain Join link. The phone and tablet menu
+     still lists all eight. */
   #asme-site-header .asme-hd-item--menu-only {display:none;}
   #asme-site-header .asme-hd-link {padding-inline:10px;font-size:14px;}
 }

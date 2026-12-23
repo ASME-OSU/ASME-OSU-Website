@@ -490,10 +490,17 @@ h3 {
   content: "\2009\2197" / "";
 }
 
-.entry-content :is(h2, h3, h4) a[target="_blank"]:not([class])::after {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.7em;
-  font-weight: 500;
+/* On a title (a sponsor's name), a small quiet globe instead of the arrow. */
+.entry-content :is(h2, h3, h4) a[target="_blank"]:not([class]):not(:has(img, svg, span:not(.asme-sr-only)))::after {
+  content: "" / "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 7px;
+  background: var(--asme-c-muted);
+  vertical-align: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Room below the last content on phones, so the round Gearly button never
@@ -16356,12 +16363,14 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
     animation-direction: reverse;
   }
 
-  /* Hover or keyboard focus anywhere on the stage, or the Pause button, holds everything still. */
-  .asme-sponsors-page .partners-belts:hover .partners-belt__track,
-  .asme-sponsors-page .partners-belts:focus-within .partners-belt__track,
+  /* Pointing at the logos, keyboard focus on one, or the Pause button holds
+     everything still. Only the logos count: when the button counted too, the
+     belts stayed frozen after Play because the pointer was still on it. */
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes:hover) .partners-belt__track,
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes :focus-visible) .partners-belt__track,
   .asme-sponsors-page .partners-belts.is-paused .partners-belt__track,
-  .asme-sponsors-page .partners-belts:hover .partners-gear,
-  .asme-sponsors-page .partners-belts:focus-within .partners-gear,
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes:hover) .partners-gear,
+  .asme-sponsors-page .partners-belts:has(.partners-belts__lanes :focus-visible) .partners-gear,
   .asme-sponsors-page .partners-belts.is-paused .partners-gear {
     animation-play-state: paused;
   }
@@ -17754,7 +17763,7 @@ html body #page .entry-content .asme-sponsors-page > .sponsors-featured > p {
   }
 
   .asme-footer-inner.asme-footer-inner .asme-footer-login {
-    right: calc((100vw - 100%)/-2 + 96px)!important;
+    right: calc((100vw - 100%)/-2 + 4px)!important;
     bottom: 4px!important;
   }
 
@@ -18104,8 +18113,7 @@ html body #page .entry-content .asme-sponsors-page > .sponsors-featured > p {
 }
 
 /* Hand-written: column titles are quieter than the page's own section titles,
-   and the email link is a full-size touch target. (The admin padlock above
-   sits 96px in from the corner so the Gearly button never covers it.) */
+   and the email link is a full-size touch target. */
 html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-col>h3 {
   font-size: 20px!important;
 }
@@ -21558,8 +21566,7 @@ html body #page .entry-content .asme-home .ah-hero {
 
 /* Pause buttons beside each row of dots. The footer script wraps the row and
    adds the button, so without it the dots stay where they were. The button is
-   44px; the disc inside it is the visible part and matches the Gallery
-   slideshow's dark glass. */
+   44px so it is easy to press; only its small icon shows. */
 .asme-home .ah-hero .ah-dot-controls {
   display: flex;
   align-items: center;
@@ -21602,23 +21609,30 @@ html body #page .entry-content .asme-home .ah-pause {
   cursor: pointer;
 }
 
+/* Just the icon, as quiet as the dots beside it. The disc shows on hover. */
 html body #page .entry-content .asme-home .ah-pause::before {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(255,255,255,.46);
   border-radius: 50%;
-  background: rgba(5,14,28,.58);
+  background: transparent;
+  transition: background-color .15s ease;
 }
 
 html body #page .entry-content .asme-home .ah-pause:hover::before {
-  border-color: #fff;
-  background: rgba(5,14,28,.82);
+  background: rgba(255,255,255,.2);
 }
 
 html body #page .entry-content .asme-home .ah-pause>svg {
   position: relative;
   display: block;
+  width: 10px;
+  height: 10px;
+  opacity: .7;
+}
+
+html body #page .entry-content .asme-home .ah-pause:is(:hover, :focus-visible)>svg {
+  opacity: 1;
 }
 
 /* The hero stays dark in both schemes, so its focus rings are white. The dots'
@@ -21657,10 +21671,20 @@ html body #page .entry-content .asme-home .ah-hero :is(.ah-hero-dot, .ah-spotlig
   }
 }
 
-/* Highlight card: a navy tint in the glass. Clear glass left the small text
-   under 3:1 over the pale photos. */
+/* Highlight card: clear, lit glass. The photo shows through softly blurred; the
+   filter lowers its brightness a little so white text reads over pale photos
+   without a dark tint, and the inner highlights draw the glass edge. */
 html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide {
-  background-color: rgba(6,16,35,.45) !important;
+  border: 1px solid rgba(255,255,255,.42) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 38%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.12) 100%) !important;
+  -webkit-backdrop-filter: blur(9px) saturate(1.35) brightness(.7) !important;
+  backdrop-filter: blur(9px) saturate(1.35) brightness(.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 1px 0 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.2), inset 0 0 26px rgba(255,255,255,.1), 0 16px 36px rgba(2,8,23,.22) !important;
+  text-shadow: 0 1px 3px rgba(2,8,23,.45);
+}
+
+html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide .ah-career-guide-button {
+  text-shadow: none;
 }
 
 /* Phones: keep the date line clear of the 44px add-to-calendar button. */
@@ -23619,6 +23643,26 @@ body.archive #page article .entry-content figure {
   html body #page#page .entry-content .asme-leadership {
     max-width: 2100px !important;
   }
+}
+
+/* Past boards: the year heading sat in a grey pill, unreadable in light mode;
+   the year buttons stayed white in dark mode. */
+html body #page .entry-content .asme-leadership .lb-year-panel-header h2 {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--asme-c-heading) !important;
+}
+
+html body #page .entry-content .asme-leadership .lb-year-panel-header::before,
+html body #page .entry-content .asme-leadership .lb-year-panel-header::after {
+  background: var(--asme-c-border);
+}
+
+html body #page .entry-content .asme-leadership .lb-year-tab:not(.active) {
+  border-color: var(--asme-c-border-strong);
+  background: var(--asme-c-surface);
+  color: var(--asme-c-heading);
 }
 
 /* /asme/member-points-page/ page styles, compiled from the legacy and shared layers by

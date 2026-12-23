@@ -2743,8 +2743,7 @@ html body #page .entry-content .asme-home .ah-hero {
 
 /* Pause buttons beside each row of dots. The footer script wraps the row and
    adds the button, so without it the dots stay where they were. The button is
-   44px; the disc inside it is the visible part and matches the Gallery
-   slideshow's dark glass. */
+   44px so it is easy to press; only its small icon shows. */
 .asme-home .ah-hero .ah-dot-controls {
   display: flex;
   align-items: center;
@@ -2787,23 +2786,30 @@ html body #page .entry-content .asme-home .ah-pause {
   cursor: pointer;
 }
 
+/* Just the icon, as quiet as the dots beside it. The disc shows on hover. */
 html body #page .entry-content .asme-home .ah-pause::before {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(255,255,255,.46);
   border-radius: 50%;
-  background: rgba(5,14,28,.58);
+  background: transparent;
+  transition: background-color .15s ease;
 }
 
 html body #page .entry-content .asme-home .ah-pause:hover::before {
-  border-color: #fff;
-  background: rgba(5,14,28,.82);
+  background: rgba(255,255,255,.2);
 }
 
 html body #page .entry-content .asme-home .ah-pause>svg {
   position: relative;
   display: block;
+  width: 10px;
+  height: 10px;
+  opacity: .7;
+}
+
+html body #page .entry-content .asme-home .ah-pause:is(:hover, :focus-visible)>svg {
+  opacity: 1;
 }
 
 /* The hero stays dark in both schemes, so its focus rings are white. The dots'
@@ -2842,10 +2848,20 @@ html body #page .entry-content .asme-home .ah-hero :is(.ah-hero-dot, .ah-spotlig
   }
 }
 
-/* Highlight card: a navy tint in the glass. Clear glass left the small text
-   under 3:1 over the pale photos. */
+/* Highlight card: clear, lit glass. The photo shows through softly blurred; the
+   filter lowers its brightness a little so white text reads over pale photos
+   without a dark tint, and the inner highlights draw the glass edge. */
 html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide {
-  background-color: rgba(6,16,35,.45) !important;
+  border: 1px solid rgba(255,255,255,.42) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 38%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.12) 100%) !important;
+  -webkit-backdrop-filter: blur(9px) saturate(1.35) brightness(.7) !important;
+  backdrop-filter: blur(9px) saturate(1.35) brightness(.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 1px 0 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.2), inset 0 0 26px rgba(255,255,255,.1), 0 16px 36px rgba(2,8,23,.22) !important;
+  text-shadow: 0 1px 3px rgba(2,8,23,.45);
+}
+
+html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide .ah-career-guide-button {
+  text-shadow: none;
 }
 
 /* Phones: keep the date line clear of the 44px add-to-calendar button. */

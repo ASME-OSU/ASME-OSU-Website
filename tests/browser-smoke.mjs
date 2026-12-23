@@ -213,6 +213,18 @@ test('Skip to content moves focus past the header and keeps the next Tab in main
   assert.equal(await page.locator('#main').evaluate(main => main.contains(document.activeElement)), true);
 });
 
+test('company partners start moving again on Play, even with the pointer still on the button', { skip: live, timeout: 30_000 }, async t => {
+  const page = await visit(t, 'current-sponsors/');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const toggle = page.locator('.partners-belts__toggle');
+  const state = () => page.locator('.partners-belt__track').first().evaluate(track => getComputedStyle(track).animationPlayState);
+  await toggle.scrollIntoViewIfNeeded();
+  await toggle.click();
+  assert.equal(await state(), 'paused');
+  await toggle.click();
+  assert.equal(await state(), 'running');
+});
+
 test('sponsors keep named links when CampusPress inserts a duplicate empty logo anchor', { timeout: 30_000 }, async t => {
   const duplicate = '<p><a href="https://engineering.osu.edu/" class="sponsor-logo-link" data-test-empty-link></a></p>';
   const page = await visit(t, 'current-sponsors/', {

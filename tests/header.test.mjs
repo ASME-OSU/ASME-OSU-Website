@@ -317,10 +317,10 @@ test('late header CSS recovers the CMS fallback without reloading or duplicating
   } finally {s.close();}
 });
 
-test('only Home and Join leave the desktop row, and the logo is named by its visible words',()=>{
+test('only Join leaves the desktop row, and the logo is named by its visible words',()=>{
   const s=setup();
   try {
-    assert.deepEqual([...s.d.querySelectorAll('.asme-hd-item--menu-only')].map(x=>x.textContent),['Home','Join']);
+    assert.deepEqual([...s.d.querySelectorAll('.asme-hd-item--menu-only')].map(x=>x.textContent),['Join']);
     assert.match(css,/@media \(min-width:1200px\) \{[^@]*\.asme-hd-item--menu-only \{display:none;\}/);
     const brand=s.d.querySelector('.asme-hd-brand');
     assert.equal(brand.getAttribute('aria-label'),'ASME at Ohio State, home');
