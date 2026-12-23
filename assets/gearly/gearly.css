@@ -74,7 +74,7 @@
 .gearly-launcher { position:relative; display:grid; place-items:center; width:64px; height:64px; padding:0; border:1px solid var(--gearly-hero-border); border-radius:50%; background:var(--gearly-bg); box-shadow:0 6px 24px #0002; }
 .gearly-root .gearly-launcher .gearly-avatar-image { position:absolute; left:50%; top:50%; bottom:auto; margin:-36px 0 0 -36px; width:72px; height:72px; }
 /* Only the round button takes clicks: the picture's square corner and the
-   root's own box would otherwise cover the footer's admin padlock. */
+   root's own box would otherwise cover links in the footer. */
 .gearly-root { pointer-events:none; }
 .gearly-root > * { pointer-events:auto; }
 .gearly-root .gearly-launcher .gearly-avatar-image { pointer-events:none; }

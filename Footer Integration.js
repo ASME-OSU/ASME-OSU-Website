@@ -21,6 +21,25 @@
     return svg(markup);
   }
 
+  /* The copyright line is the officers' sign-in link, in place of the padlock.
+     Its year follows the calendar, and never goes below the one typed in. */
+  function useCopyrightAsSignIn(root) {
+    var line = root.querySelector('.asme-footer-bottom > span');
+    var padlock = root.querySelector('.asme-footer-bottom > .asme-footer-login');
+    if (!line || !padlock) return;
+    var link = document.createElement('a');
+    link.className = 'asme-footer-signin';
+    link.href = padlock.href;
+    link.title = 'Officer sign-in';
+    link.textContent = line.textContent.trim().replace(/© (\d{4})/, function (match, year) {
+      return '© ' + Math.max(Number(year), new Date().getFullYear());
+    });
+    link.setAttribute('aria-label', link.textContent + ' Officer sign-in');
+    line.textContent = '';
+    line.appendChild(link);
+    padlock.remove();
+  }
+
   function normalizeQuickLinkLabels(root) {
     Array.prototype.forEach.call(root.querySelectorAll('.asme-footer-links li a'), function (anchor) {
       if (Array.prototype.some.call(anchor.children, function (child) { return child.tagName === 'SPAN'; })) return;
@@ -44,6 +63,7 @@
     if (!root) return;
     if (root.classList.contains('asme-footer-v2')) {
       normalizeQuickLinkLabels(root);
+      useCopyrightAsSignIn(root);
       return;
     }
 
@@ -84,6 +104,7 @@
         '</ul></nav>' +
       '</div>' +
       '<div class="asme-footer-bottom"><span>© 2026 ASME Ohio State University Chapter. All rights reserved.</span><a href="' + home + 'wp-admin/" class="asme-footer-login" aria-label="Admin Login" title="Admin Login">' + svg('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>') + '</a></div>';
+    useCopyrightAsSignIn(root);
   }
 
   /* Scroll reveals. The installed WordPress footer tags its targets on

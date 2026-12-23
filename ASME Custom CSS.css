@@ -502,14 +502,6 @@ h3 {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-
-/* Room below the last content on phones, so the round Gearly button never
-   covers a control that cannot be scrolled clear of it. */
-@media (max-width: 768px) {
-  body .asme-footer-inner.asme-footer-v2 {
-    padding-bottom: 80px !important;
-  }
-}
 /* ASME FOUNDATION END */
 
 /* =============================================
@@ -17930,13 +17922,6 @@ html body #page .entry-content .asme-sponsors-page > .sponsors-featured > p {
    DevTools does not report (::placeholder), overlays outside the page content
    such as the gallery lightbox, and state-dependent selectors ([hidden], :empty,
    [aria-*]) whose values change while the page is used. */
-@media (max-width: 1180px),(hover: none) and (pointer: coarse) {
-  .asme-footer-login {
-    display: none!important;
-  }
-
-}
-
 @media (max-width: 768px),(hover: none) and (pointer: coarse) {
   .asme-footer-col>a:not(.asme-footer-login) {
     display: inline-flex!important;
@@ -17962,41 +17947,6 @@ html body #page .entry-content .asme-sponsors-page > .sponsors-featured > p {
 @media (min-width: 980px) and (hover: hover) and (pointer: fine) {
   body .asme-footer-v2 .asme-footer-bottom {
     position: static!important;
-  }
-
-}
-
-@media (min-width: 980px) and (hover: hover) and (pointer: fine) {
-  body .asme-footer-v2 .asme-footer-login {
-    display: grid!important;
-    place-items: center!important;
-    position: absolute!important;
-    top: auto!important;
-    right: 8px!important;
-    bottom: 8px!important;
-    width: 30px!important;
-    height: 30px!important;
-    margin: 0!important;
-    padding: 0!important;
-    transform: none!important;
-    color: inherit!important;
-    opacity: .26!important;
-  }
-
-}
-
-@media (min-width: 980px) and (hover: hover) and (pointer: fine) {
-  body .asme-footer-v2 .asme-footer-login:hover,
-  body .asme-footer-v2 .asme-footer-login:focus-visible {
-    opacity: 1!important;
-  }
-
-}
-
-@media (min-width: 980px) and (hover: hover) and (pointer: fine) {
-  body .asme-footer-v2 .asme-footer-login svg {
-    width: 17px!important;
-    height: 17px!important;
   }
 
 }
@@ -18069,6 +18019,35 @@ html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-con
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* Officers sign in from the copyright line: Footer Integration.js turns it into
+   the link. The padlock in the WordPress footer box stays hidden. */
+.asme-footer-inner .asme-footer-login.asme-footer-login {
+  display: none !important;
+}
+
+html body .asme-footer-inner.asme-footer-v2 .asme-footer-bottom .asme-footer-signin {
+  color: inherit !important;
+  font: inherit !important;
+  text-decoration: none !important;
+}
+
+html body .asme-footer-inner.asme-footer-v2 .asme-footer-bottom .asme-footer-signin:is(:hover, :focus-visible) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Phones and tablets: the round Gearly button sits beside the copyright line,
+   so the page can end right after it. */
+@media (max-width: 768px) {
+  html body .asme-footer-inner.asme-footer-v2 .asme-footer-bottom {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html body .asme-footer-inner.asme-footer-v2 .asme-footer-bottom > span {
+    max-width: calc(100% - 72px);
+  }
 }
 
 /* /asme/pictures/ page styles, compiled from the legacy and shared layers by

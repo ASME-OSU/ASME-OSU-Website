@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import { JSDOM } from 'jsdom';
 
 const script = fs.readFileSync('Footer Integration.js', 'utf8');
+const year = Math.max(2026, new Date().getFullYear());
+const copyright = `© ${year} ASME Ohio State University Chapter. All rights reserved.`;
 
 test('upgrades the legacy footer while retaining destinations and adding GroupMe', () => {
   const dom = new JSDOM(`
@@ -26,9 +28,35 @@ test('upgrades the legacy footer while retaining destinations and adding GroupMe
   assert.match(footer.querySelector('.asme-footer-contact').textContent, /Scott Laboratory/);
   assert.ok(footer.querySelector('.asme-footer-groupme-icon'));
   assert.ok(footer.querySelector('.asme-footer-linkedin svg'));
-  assert.ok(footer.querySelector('.asme-footer-login'));
-  assert.equal(footer.querySelector('.asme-footer-bottom').textContent.trim(), '© 2026 ASME Ohio State University Chapter. All rights reserved.');
+  const signIn = footer.querySelector('.asme-footer-bottom > span > a.asme-footer-signin');
+  assert.equal(signIn.href, 'https://org.osu.edu/asme/wp-admin/');
+  assert.equal(signIn.getAttribute('aria-label'), `${copyright} Officer sign-in`);
+  assert.equal(footer.querySelector('.asme-footer-login'), null, 'the padlock is gone');
+  assert.equal(footer.querySelector('.asme-footer-bottom').textContent.trim(), copyright);
   dom.window.close();
+});
+
+test('the copyright line in the WordPress footer box becomes the sign-in link', () => {
+  const dom = new JSDOM(fs.readFileSync('Footer.html', 'utf8').replace(/<script>[\s\S]*?<\/script>/g, ''), { url: 'https://org.osu.edu/asme/', runScripts: 'outside-only' });
+  const { document } = dom.window;
+  dom.window.eval(script);
+  document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+  const links = document.querySelectorAll('.asme-footer-bottom a');
+  assert.equal(links.length, 1);
+  assert.equal(links[0].href, 'https://org.osu.edu/asme/wp-admin/');
+  assert.equal(links[0].textContent, copyright);
+  dom.window.close();
+});
+
+test('the copyright year moves on by itself', () => {
+  for (const [now, shown] of [['2027-01-01T12:00:00Z', 2027], ['2031-06-01T12:00:00Z', 2031], ['2020-06-01T12:00:00Z', 2026]]) {
+    const dom = new JSDOM(fs.readFileSync('Footer.html', 'utf8').replace(/<script>[\s\S]*?<\/script>/g, ''), { url: 'https://org.osu.edu/asme/', runScripts: 'outside-only' });
+    dom.window.eval(`{ const Real = Date; window.Date = class extends Real { constructor(...a) { super(...(a.length ? a : ['${now}'])); } }; }`);
+    dom.window.eval(script);
+    dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+    assert.match(dom.window.document.querySelector('.asme-footer-signin').textContent, new RegExp(`^© ${shown} ASME`));
+    dom.window.close();
+  }
 });
 
 test('normalizes pre-existing v2 Quick Link labels for centered layout', () => {
