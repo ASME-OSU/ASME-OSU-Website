@@ -337,7 +337,10 @@ test('on the Join page the Join button marks the page and goes to the form',()=>
     const join=s.d.querySelector('.asme-hd-join');
     assert.equal(join.getAttribute('href'),'#newsletter-signup');
     assert.equal(join.getAttribute('aria-current'),'page');
+    // Join Page Integration.js opens the linked step on hashchange.
+    let opened='';s.d.defaultView.addEventListener('hashchange',()=>{opened=s.d.defaultView.location.hash;});
     join.click();
+    assert.equal(opened,'#newsletter-signup');
     assert.equal(s.d.activeElement.id,'newsletter-signup');
     assert.equal(s.d.activeElement.dataset.scrolled,'true');
   } finally {s.close();}

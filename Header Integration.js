@@ -137,6 +137,10 @@
         event.preventDefault();
         setMenu(false); setSearch(false);
         var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Join Page Integration.js opens the step named in the address, so the
+        // form is showing even if another step was open.
+        history.replaceState(history.state, '', '#newsletter-signup');
+        window.dispatchEvent(new Event('hashchange'));
         if (!signup.hasAttribute('tabindex')) signup.setAttribute('tabindex', '-1');
         signup.focus({ preventScroll: true });
         signup.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
