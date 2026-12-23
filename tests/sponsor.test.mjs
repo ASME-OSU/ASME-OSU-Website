@@ -72,3 +72,40 @@ test('sponsor dialog wraps keyboard focus and restores prior background state',(
  last.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));assert.equal(d.activeElement,first);
  first.click();assert.equal(d.activeElement,trigger);assert.ok(!trigger.closest('[inert]'));dom.window.close();
 });
+
+test('each tier button is named for its tier and required fields are marked in both forms', () => {
+  const dom = setup();
+  const { document } = dom.window;
+  for (const card of document.querySelectorAll('.sponsor-tier-card')) {
+    const tier = card.querySelector('.sponsor-tier-name').textContent.trim();
+    assert.equal(card.querySelector('.sponsor-tier-cta').getAttribute('aria-label'), `Get Started with the ${tier} tier`);
+  }
+  for (const form of document.querySelectorAll('[data-sponsor-form]')) {
+    const fields = [...form.querySelectorAll('[required]')].map(field => [field.dataset.sponsorField, field.getAttribute('autocomplete')]);
+    assert.deepEqual(fields, [['company', 'organization'], ['contact', 'name'], ['email', 'email']]);
+  }
+  dom.window.close();
+});
+
+test('tiers are open without the script or on wide screens, and closed rows on phones', () => {
+  const page = fs.readFileSync('Sponsor ASME Page.html', 'utf8');
+  const script = page.match(/<script>([\s\S]*?sponsor-tier-toggle[\s\S]*?)<\/script>/)[1];
+  for (const phone of [false, true]) {
+    const dom = setup();
+    const { document } = dom.window;
+    const cards = [...document.querySelectorAll('.sponsor-tier-card')];
+    assert.equal(document.querySelectorAll('.is-closed').length, 0);
+    dom.window.matchMedia = () => ({ matches: phone, addEventListener() {} });
+    dom.window.eval(script);
+    assert.deepEqual(cards.map(card => card.classList.contains('is-closed')), cards.map(() => phone));
+    const toggle = cards[0].querySelector('.sponsor-tier-toggle');
+    assert.equal(toggle.disabled, !phone, 'the row button only works on phones');
+    if (phone) {
+      toggle.click();
+      assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+      assert.equal(cards[0].classList.contains('is-closed'), false);
+      assert.equal(cards[1].classList.contains('is-closed'), true);
+    }
+    dom.window.close();
+  }
+});

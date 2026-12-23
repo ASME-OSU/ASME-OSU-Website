@@ -1179,3 +1179,20 @@
   html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-bottom {justify-content:flex-start!important;text-align:left!important;padding-left:0!important;padding-right:0!important;}
   html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-bottom>span {text-align:left!important;}
 }
+
+/* Hand-written: column titles are quieter than the page's own section titles,
+   and the email link is a full-size touch target. */
+html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-col>h3 {
+  font-size: 20px!important;
+}
+
+html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact>p:not(.asme-footer-address)>svg {
+  align-self: center;
+  margin-top: 0;
+}
+
+html body .asme-footer-inner.asme-footer-v2.asme-footer-refined .asme-footer-contact>p>a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

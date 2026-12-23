@@ -7,7 +7,7 @@
   --m-scarlet:  var(--asme-c-accent);
   --m-card:  var(--asme-c-surface);
   --m-amber:  #d97706;
-  --m-green:  #059669;
+  --m-green:  var(--asme-c-success);
   --m-radius:  14px;
   --m-radius-sm:  8px;
   --m-shadow:  0 1px 4px rgba(15,52,96,0.07), 0 4px 16px rgba(15,52,96,0.05);
@@ -85,7 +85,7 @@
 .asme-points-page-v2 .asme-member-eyebrow {
   display: inline-block;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.72);
   margin: 0;
 }
 
@@ -126,7 +126,7 @@
   backdrop-filter: none;
 }
 
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1) {
+.asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:first-child>a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -136,18 +136,16 @@
   background: var(--m-card, #ffffff);
   border: 1px solid var(--m-border, #e4e7ec);
   transition: background 0.15s ease,border-color 0.15s ease;
-  min-height: 36px;
+  min-height: 44px;
   font-weight: 750;
   box-sizing: border-box;
 }
 
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1):hover {
+.asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:first-child>a:hover {
   background: var(--m-light-navy, #eef2f8);
 }
 
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-.asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
+.asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -156,7 +154,7 @@
   text-decoration: none;
   border: 1px solid var(--m-border, #e4e7ec);
   transition: background 0.15s ease,border-color 0.15s ease;
-  min-height: 36px;
+  min-height: 44px;
   font-weight: 750;
   box-sizing: border-box;
 }
@@ -199,7 +197,7 @@
 .asme-points-page-v2 .asme-section-desc {
   max-width: 600px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--asme-text-md);
   line-height: 1.55;
 }
 
@@ -211,7 +209,7 @@
 .asme-points-page-v2 .asme-member-search-wrap>label {
   display: block;
   margin-bottom: 7px;
-  font-size: 12px;
+  font-size: var(--asme-text-sm);
   font-weight: 800;
 }
 
@@ -226,7 +224,7 @@
 
 .asme-points-page-v2 .asme-member-search-field>span {
   padding-left: 14px;
-  color: #64748b;
+  color: var(--asme-c-subtle);
   font-size: 20px;
   line-height: 1;
 }
@@ -337,7 +335,7 @@
   display: block;
   margin-bottom: 3px;
   color: #c7dbef;
-  font-size: 11px;
+  font-size: var(--asme-text-xs);
   font-weight: 750;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -346,7 +344,7 @@
 .asme-points-page-v2 .asme-dashboard-highlight>strong {
   display: block;
   color: var(--asme-c-on-accent);
-  font-size: 14px;
+  font-size: var(--asme-text-md);
   line-height: 1.35;
 }
 
@@ -354,39 +352,39 @@
   display: grid;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2),
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3) {
   text-align: center;
 }
 
 .asme-points-page-v2 .asme-dashboard-kpi>span {
   display: block;
   margin-bottom: 7px;
-  color: #64748b;
+  color: var(--asme-c-subtle);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>strong:nth-child(2),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2)>strong:nth-child(2),
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>strong:nth-child(2) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1)>strong,
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2)>strong,
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3)>strong {
   display: block;
   font-size: clamp(25px,3vw,34px);
   line-height: 1.1;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
   text-align: center;
   border-right: 0;
 }
 
-.asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4)>strong:nth-child(2) {
+.asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4)>strong {
   display: block;
   line-height: 1.1;
-  color: #08775d;
+  color: var(--asme-c-success);
   font-size: clamp(20px,2.5vw,27px);
 }
 
@@ -409,8 +407,8 @@
 }
 
 .asme-points-page-v2 .asme-dashboard-activity-heading>span {
-  color: #64748b;
-  font-size: 12px;
+  color: var(--asme-c-subtle);
+  font-size: var(--asme-text-sm);
 }
 
 .asme-points-page-v2 .asme-event-type-list {
@@ -446,11 +444,11 @@
 }
 
 .asme-points-page-v2 .asme-point-values-compact>summary>span>small {
-  font-size: 13px;
+  font-size: var(--asme-text-sm);
 }
 
 .asme-points-page-v2 .asme-point-values-toggle {
-  color: var(--asme-c-accent);
+  color: var(--asme-c-link);
   font-size: 22px;
   font-weight: 600;
   transition: transform 180ms ease;
@@ -538,7 +536,7 @@
   border: 2px solid var(--asme-scarlet, #ba0c2f);
   border-radius: 50%;
   display: grid;
-  font-size: 11px;
+  font-size: var(--asme-text-xs);
   font-weight: 800;
   line-height: 1;
 }
@@ -560,7 +558,7 @@
   display: block;
   overflow-wrap: anywhere;
   margin: 0;
-  font-size: 12px;
+  font-size: var(--asme-text-sm);
   font-weight: 400;
   line-height: 1.45;
 }
@@ -614,7 +612,7 @@
 }
 
 .asme-points-page-v2 .asme-member-cta-copy>p {
-  font-size: 14px;
+  font-size: var(--asme-text-md);
   line-height: 1.5;
   margin: 0;
 }
@@ -668,11 +666,8 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
   scroll-margin-top: 78px;
 }
 
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1):focus-visible,
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1):focus-visible,
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1):focus-visible,
-#page .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1):focus-visible {
-  outline: 3px solid rgba(187,0,0,0.24)!important;
+#page .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li>a:focus-visible {
+  outline: 3px solid var(--asme-c-focus)!important;
   outline-offset: 3px!important;
 }
 
@@ -696,7 +691,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
   }
 
   .asme-points-page-v2 .asme-member-hero-desc {
-    font-size: 15px;
+    font-size: var(--asme-text-md);
     line-height: 1.65;
     max-width: 660px;
   }
@@ -712,10 +707,10 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     padding: 20px 17px;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
     min-height: 100px;
     padding: 18px 10px;
   }
@@ -771,12 +766,9 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     margin-bottom: 20px;
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
-    padding: 8px 13px;
-    font-size: 12px;
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li>a {
+    padding: 8px 14px;
+    font-size: var(--asme-text-sm);
   }
 
   .asme-points-page-v2 .asme-member-dashboard.asme-member-dashboard--search {
@@ -794,7 +786,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     margin-left: 0px;
     margin-top: 14px;
     padding: 12px;
-    font-size: 13px;
+    font-size: var(--asme-text-sm);
   }
 
   .asme-points-page-v2 .asme-dashboard-identity {
@@ -810,13 +802,13 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
-    border-bottom: 1px solid #e4eaf2;
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
+    border-bottom: 1px solid var(--asme-c-border);
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-right: 0;
-    border-bottom: 1px solid #e4eaf2;
+    border-bottom: 1px solid var(--asme-c-border);
   }
 
   .asme-points-page-v2 .asme-point-values-compact>summary>span:not(.asme-point-values-toggle) {
@@ -888,10 +880,10 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     padding: 24px 26px;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
     min-height: 116px;
     padding: 21px;
   }
@@ -936,12 +928,9 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     margin-bottom: 22px;
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
-    padding: 8px 15px;
-    font-size: 12.5px;
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li>a {
+    padding: 8px 16px;
+    font-size: var(--asme-text-sm);
   }
 
   .asme-points-page-v2 .asme-member-dashboard.asme-member-dashboard--search {
@@ -1040,11 +1029,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 
 @media (min-width: 1101px) {
   .asme-points-page-v2 .asme-points-primary-grid {
-    align-items: stretch;
-  }
-
-  .asme-points-page-v2 .asme-member-dashboard.asme-member-dashboard--search {
-    height: 100%;
+    align-items: start;
   }
 
 }
@@ -1107,9 +1092,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     background-color: var(--m-navy, #0f3460);
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a {
     border-color: #cbd7e5;
     background: #ffffff;
     color: #173b68;
@@ -1175,14 +1158,14 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     color: #d9e8f8;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1),
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3) {
     border-right: 1px solid #e4eaf2;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>strong:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3)>strong {
     color: #0f3460;
   }
 
@@ -1238,7 +1221,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
   }
 
   .asme-points-page-v2 .asme-member-cta-copy>p {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.72);
   }
 
 }
@@ -1256,7 +1239,7 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 }
 
 @media (prefers-color-scheme: light) and (min-width: 761px) {
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-right: 1px solid #e4eaf2;
   }
 
@@ -1288,18 +1271,14 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     background-color: #0f3460;
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1),
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a {
     border-color: #344965;
     background: #101e32;
     color: #dbe5f2;
     box-shadow: 0 5px 14px rgba(2,8,23,0.2);
   }
 
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1):hover,
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1):hover,
-  .asme-points-page-v2>nav:nth-child(2)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1):hover {
+  .asme-points-page-v2.asme-points-page-v2 .asme-points-section-nav .asme-points-jump-nav>li:not(:first-child)>a:hover {
     border-color: #526984;
     background-color: rgb(24,42,66);
   }
@@ -1389,24 +1368,24 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
     border-color: #26364f;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
     border-right-width: 1px;
     border-right-style: solid;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2)>strong:nth-child(2),
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>strong:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2)>strong,
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3)>strong {
     color: #bfdbfe;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(3) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(3) {
     border-right-width: 1px;
     border-right-style: solid;
     border-color: #26364f;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(4) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(4) {
     border-top-color: rgb(38,54,79);
     border-bottom-color: rgb(38,54,79);
     border-left-color: rgb(38,54,79);
@@ -1505,13 +1484,13 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 }
 
 @media (prefers-color-scheme: dark) and (max-width: 760px) {
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
     border-right-color: rgb(38,54,79);
     border-top-color: rgb(38,54,79);
     border-left-color: rgb(38,54,79);
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-top-color: rgb(38,54,79);
     border-left-color: rgb(38,54,79);
   }
@@ -1529,11 +1508,11 @@ html body #page .entry-content .asme-points-page-v2 .asme-point-values-compact {
 }
 
 @media (prefers-color-scheme: dark) and (min-width: 761px) {
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(1) {
     border-color: #26364f;
   }
 
-  .asme-points-page-v2>div:nth-child(3)>div:nth-child(2)>div:nth-child(3)>div:nth-child(2)>div:nth-child(2) {
+  .asme-points-page-v2.asme-points-page-v2 .asme-dashboard-kpis.asme-dashboard-kpis>div.asme-dashboard-kpi:nth-of-type(2) {
     border-right-width: 1px;
     border-right-style: solid;
     border-color: #26364f;
@@ -1732,22 +1711,130 @@ html body #page .entry-content .asme-points-page-v2 .asme-points-step>p:empty {
 
 }
 
-html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-state:not([hidden]),
-html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel:not([hidden]) {
-  min-height: 400px!important;
+/* Before a name is chosen the dashboard area is one line of instruction; it
+   grows when there is something to show. The loading state holds the same height. */
+html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-state:not([hidden]) {
+  min-height: 96px !important;
 }
 
-@media (max-width: 600px) {
-  html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-state:not([hidden]),
-  html body #page .entry-content .asme-points-page-v2 .asme-member-dashboard-panel:not([hidden]) {
-    min-height: 510px!important;
-  }
-
+html body #page .entry-content .asme-points-page-v2 .asme-points-summary-skeleton :is(.asme-points-skeleton-kpis, .asme-points-skeleton-activity) {
+  display: none;
 }
 
 /* Wide screens (1800px+): sections sit 20px apart, matching --asme-wide-gap. */
 @media (min-width: 1800px) {
   html body #page .entry-content .asme-points-page-v2 > :is(.asme-member-hero, .asme-points-primary-grid, .asme-point-values-compact, .asme-points-flow-compact) {
     margin-bottom: var(--asme-wide-gap) !important;
+  }
+}
+
+/* Jump links use the site's line icons. */
+.asme-points-page-v2 .asme-points-jump-nav > li > a > svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Small labels: nothing under 12px. */
+html body #page .entry-content .asme-points-page-v2 :is(.asme-section-label, .asme-leaderboard-tier, #asmeLeaderboardStatus) {
+  font-size: var(--asme-text-xs) !important;
+}
+
+html body #page .entry-content .asme-points-page-v2 :is(.asme-leaderboard-name, .asme-leaderboard-meta, .asme-leaderboard-caption) {
+  font-size: var(--asme-text-sm) !important;
+}
+
+/* Leaderboard rows open the dashboard: a chevron says so, and the row whose
+   dashboard is open stays marked (aria-current, set by Member Points Integration.js). */
+html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-row[role="button"] {
+  padding-right: 32px !important;
+}
+
+.asme-points-page-v2 .asme-leaderboard-chevron {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--asme-c-subtle);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-featured .asme-leaderboard-row[aria-current="true"] {
+  background: var(--asme-c-chip) !important;
+  box-shadow: inset 0 0 0 2px var(--asme-c-info) !important;
+}
+
+.asme-points-page-v2 .asme-leaderboard-row[aria-current="true"] .asme-leaderboard-chevron {
+  border-color: var(--asme-c-info);
+}
+
+html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-featured .asme-leaderboard-row[role="button"]:focus-visible {
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: -3px !important;
+}
+
+/* Line breaks and empty paragraphs WordPress adds when the page is saved. The
+   search status is an empty live region on purpose, so it keeps its id exception. */
+#page .asme-points-page-v2 :is(br, p:empty:not([id])) {
+  display: none;
+}
+
+html body #page .entry-content .asme-points-page-v2 .asme-rank-trend--same {
+  color: var(--asme-c-subtle) !important;
+}
+
+/* Small phones: long names wrap instead of running under the score, and the
+   jump links fit two to a row. */
+@media (max-width: 480px) {
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-member {
+    min-width: 0;
+  }
+
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-name {
+    overflow: visible !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 359px) {
+  #page .asme-points-page-v2 .asme-points-jump-nav > li > a {
+    padding-inline: 9px;
+  }
+
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-featured .asme-leaderboard-row.asme-leaderboard-row {
+    gap: 4px !important;
+  }
+
+  html body #page .entry-content .asme-points-page-v2 .asme-leaderboard-name {
+    font-size: 13px !important;
+  }
+}
+
+/* Tablets: the three steps are narrow, so the icon and padding give way to the text. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  #page .asme-points-page-v2 .asme-points-stepper > .asme-points-step {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 28px 20px 34px;
+  }
+
+  #page .asme-points-page-v2 .asme-points-stepper > .asme-points-step--check-in {
+    padding-left: 18px;
+  }
+
+  #page .asme-points-page-v2 .asme-points-step .asme-points-step-icon {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
   }
 }

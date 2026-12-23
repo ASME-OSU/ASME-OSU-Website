@@ -1903,15 +1903,6 @@
         ]
       },
       {
-        "id": "hrst",
-        "name": "HRST, Inc.",
-        "aliases": [
-          "HRST, Inc.",
-          "HRST",
-          "hrst"
-        ]
-      },
-      {
         "id": "osu-college-of-engineering",
         "name": "OSU College of Engineering",
         "aliases": [
@@ -1936,14 +1927,6 @@
         ]
       },
       {
-        "id": "cmta",
-        "name": "CMTA",
-        "aliases": [
-          "CMTA",
-          "cmta"
-        ]
-      },
-      {
         "id": "caterpillar",
         "name": "Caterpillar",
         "aliases": [
@@ -1965,6 +1948,23 @@
         "aliases": [
           "R.R.I.C. Associates",
           "r r i c associates"
+        ]
+      },
+      {
+        "id": "hrst",
+        "name": "HRST, Inc.",
+        "aliases": [
+          "HRST, Inc.",
+          "HRST",
+          "hrst"
+        ]
+      },
+      {
+        "id": "cmta",
+        "name": "CMTA",
+        "aliases": [
+          "CMTA",
+          "cmta"
         ]
       },
       {
@@ -2169,7 +2169,7 @@
       {
         "selector": ".acp-cal-card",
         "title": "Your chapter calendar",
-        "text": "Check the chapter calendar for dates and details. After the tour, use Upcoming or Month to change the view, or subscribe from the top of the page.",
+        "text": "Check the chapter calendar for dates and details. After the tour, open the calendar to change its view, or subscribe from the top of the page.",
         "page": "https://org.osu.edu/asme/calendar/",
         "sprite": "gearly-calendar-presenting.webp"
       },

@@ -9,9 +9,10 @@ html body #asme-site-header {
   --hd-surface:#fff;
   --hd-text:#1f1f1f;
   --hd-nav:#4b5563;
-  --hd-muted:#6b7280;
+  --hd-muted:#606a79;
   --hd-border:#e5e7eb;
   --hd-accent:#bb0000;
+  --hd-focus:var(--asme-c-focus,#0067b1);
   --hd-hover:#f8f8f8;
   --hd-active:#fff5f5;
   --hd-dropdown-surface:#fff;
@@ -46,7 +47,7 @@ html body #asme-site-header {
   box-shadow:0 4px 20px rgb(31 31 31 / 7%);
   transition:transform .26s ease, opacity .26s ease;
   will-change:transform;
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:var(--asme-font-body,'DM Sans',system-ui,sans-serif);
   font-size:14px;
   line-height:1.4;
   text-align:left;
@@ -59,7 +60,7 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
 #asme-site-header a {text-decoration:none;}
 #asme-site-header button, #asme-site-header input {font:inherit;letter-spacing:normal;}
 #asme-site-header button {cursor:pointer;}
-#asme-site-header a:focus-visible, #asme-site-header button:focus-visible, #asme-site-header input:focus-visible {outline:3px solid var(--hd-accent);outline-offset:4px;}
+#asme-site-header a:focus-visible, #asme-site-header button:focus-visible, #asme-site-header input:focus-visible {outline:3px solid var(--hd-focus);outline-offset:3px;}
 #asme-site-header .asme-hd-brand {display:flex;align-items:center;gap:18px;flex:1 1 340px;min-width:0;color:var(--hd-text);}
 #asme-site-header .asme-hd-logo {display:flex;align-items:center;flex:0 0 76px;}
 #asme-site-header .asme-hd-logo img {display:block;width:76px;height:48px;max-width:none;object-fit:contain;margin:0;filter:none;transform:scale(1.12);}
@@ -79,21 +80,21 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
 #asme-site-header .asme-hd-chevron {width:10px;height:10px;}
 #asme-site-header .asme-hd-actions {display:flex;align-items:center;gap:12px;flex:0 0 auto;}
 #asme-site-header .asme-hd-actions::before {content:"";display:block;flex:0 0 1px;width:1px;height:34px;margin-left:4px;background:var(--hd-border);}
-#asme-site-header .asme-hd-icon-button {display:flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:44px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--hd-nav);box-shadow:none;}
+#asme-site-header .asme-hd-icon-button {display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--hd-nav);box-shadow:none;}
 #asme-site-header .asme-hd-icon-button:hover, #asme-site-header .asme-hd-icon-button[aria-expanded="true"] {color:var(--hd-accent);background:var(--hd-hover);}
-#asme-site-header .asme-hd-join {display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 19px;border:0;border-radius:9px;background:#bb0000;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 5px rgb(187 0 0 / 12%);}
+#asme-site-header .asme-hd-join {display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 19px;border:0;border-radius:9px;background:#bb0000;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 5px rgb(187 0 0 / 12%);}
 #asme-site-header .asme-hd-join-mobile {display:none;}
 #asme-site-header .asme-hd-join:hover {background:#990000;color:#fff;}
 #asme-site-header .asme-hd-menu-toggle {display:none;}
 #asme-site-header .asme-hd-submenu {position:absolute;top:calc(100% + 10px);right:0;width:220px;margin:0;padding:8px;list-style:none;border:1px solid var(--hd-border);border-radius:12px;background:var(--hd-surface);box-shadow:0 10px 25px rgb(31 31 31 / 10%);}
 #asme-site-header .asme-hd-submenu li {margin:0;padding:0;list-style:none;}
-#asme-site-header .asme-hd-submenu a {display:block;padding:12px;border-radius:7px;color:var(--hd-text);font-size:13px;font-weight:500;}
+#asme-site-header .asme-hd-submenu a {display:block;padding:12px;border-radius:7px;color:var(--hd-text);font-size:14px;font-weight:500;}
 #asme-site-header .asme-hd-submenu a:hover, #asme-site-header .asme-hd-submenu a[aria-current="page"] {color:var(--hd-accent);background:var(--hd-hover);}
 @media (min-width:1200px) {
   #asme-site-header .asme-hd-dropdown-submenu {top:calc(100% + 7px);left:50%;right:auto;z-index:2;width:232px;padding:8px;transform:translateX(-50%);border:1px solid var(--hd-dropdown-border);border-radius:14px;background:var(--hd-dropdown-surface);box-shadow:var(--hd-dropdown-shadow);}
   #asme-site-header .asme-hd-dropdown-submenu::before {content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);border-top:1px solid var(--hd-dropdown-border);border-left:1px solid var(--hd-dropdown-border);background:var(--hd-dropdown-surface);}
   #asme-site-header .asme-hd-dropdown-submenu li + li {margin-top:4px;}
-  #asme-site-header .asme-hd-dropdown-submenu .asme-hd-dropdown-link {position:relative;display:flex;align-items:center;gap:11px;min-height:45px;padding:0 12px;border-radius:10px;background:transparent;color:var(--hd-dropdown-text);font-size:13px;font-weight:600;transition:background-color .17s ease,color .17s ease;}
+  #asme-site-header .asme-hd-dropdown-submenu .asme-hd-dropdown-link {position:relative;display:flex;align-items:center;gap:11px;min-height:45px;padding:0 12px;border-radius:10px;background:transparent;color:var(--hd-dropdown-text);font-size:14px;font-weight:600;transition:background-color .17s ease,color .17s ease;}
   #asme-site-header .asme-hd-dropdown-link .asme-hd-dropdown-link-icon {width:19px;height:19px;flex:0 0 19px;color:var(--hd-dropdown-icon);transition:color .17s ease;}
   #asme-site-header .asme-hd-dropdown-submenu .asme-hd-dropdown-link:hover,
   #asme-site-header .asme-hd-dropdown-submenu .asme-hd-dropdown-link:focus-visible,
@@ -101,27 +102,27 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   #asme-site-header .asme-hd-dropdown-link:hover .asme-hd-dropdown-link-icon,
   #asme-site-header .asme-hd-dropdown-link:focus-visible .asme-hd-dropdown-link-icon,
   #asme-site-header .asme-hd-dropdown-link[aria-current="page"] .asme-hd-dropdown-link-icon {color:var(--hd-accent);}
-  #asme-site-header .asme-hd-dropdown-submenu .asme-hd-dropdown-link:focus-visible {outline:2px solid rgb(187 0 0 / 35%);outline-offset:1px;}
+  #asme-site-header .asme-hd-dropdown-submenu .asme-hd-dropdown-link:focus-visible {outline-offset:-3px;}
   #asme-site-header .asme-hd-dropdown-trigger[aria-expanded="true"] {border-radius:10px;background:var(--hd-dropdown-hover);color:var(--hd-accent);}
-  #asme-site-header .asme-hd-dropdown-trigger:focus-visible {outline:2px solid rgb(187 0 0 / 28%);outline-offset:2px;}
   #asme-site-header .asme-hd-dropdown-trigger[aria-expanded="true"]::after {transform:scaleX(0);}
   #asme-site-header .asme-hd-dropdown-trigger .asme-hd-chevron {transition:transform .18s ease;}
   #asme-site-header .asme-hd-dropdown-trigger[aria-expanded="true"] .asme-hd-chevron {transform:rotate(180deg);}
 }
 #asme-site-header .asme-hd-search {position:absolute;top:calc(100% + 10px);right:0;width:400px;max-width:100%;margin:0;padding:20px;border:1px solid var(--hd-border);border-radius:12px;background:var(--hd-surface);box-shadow:0 10px 25px rgb(31 31 31 / 10%);}
-#asme-site-header .asme-hd-search label {display:block;margin:0 0 10px;color:var(--hd-text);font-size:13px;font-weight:600;}
+#asme-site-header .asme-hd-search label {display:block;margin:0 0 10px;color:var(--hd-text);font-size:14px;font-weight:600;}
 #asme-site-header .asme-hd-search-row {display:flex;gap:8px;}
 #asme-site-header .asme-hd-search input {width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--hd-border);border-radius:7px;background:var(--hd-surface);color:var(--hd-text);font-size:16px;}
-#asme-site-header .asme-hd-search button {padding:10px 14px;border:1px solid #bb0000;border-radius:7px;background:#bb0000;color:#fff;font-size:13px;font-weight:600;}
+#asme-site-header .asme-hd-search button {padding:10px 14px;border:1px solid #bb0000;border-radius:7px;background:#bb0000;color:#fff;font-size:14px;font-weight:600;}
 #asme-site-header .asme-hd-search-results {max-height:min(340px,45dvh);margin-top:12px;overflow:auto;border-top:1px solid var(--hd-border);}
-#asme-site-header .asme-hd-search-results p {margin:12px 0 0;color:var(--hd-muted);font-size:13px;line-height:1.45;}
+#asme-site-header .asme-hd-search-results p {margin:12px 0 0;color:var(--hd-muted);font-size:14px;line-height:1.45;}
 #asme-site-header .asme-hd-search-results ul {margin:8px 0 0;padding:0;list-style:none;}
 #asme-site-header .asme-hd-search-results li {margin:0;padding:0;list-style:none;}
 #asme-site-header .asme-hd-search-result {display:block;padding:11px 4px;border-bottom:1px solid var(--hd-border);color:var(--hd-text);text-decoration:none;}
-#asme-site-header .asme-hd-search-result:hover, #asme-site-header .asme-hd-search-result:focus-visible {color:var(--hd-accent);background:var(--hd-hover);outline:none;}
+#asme-site-header .asme-hd-search-result:hover, #asme-site-header .asme-hd-search-result:focus-visible {color:var(--hd-accent);background:var(--hd-hover);}
+#asme-site-header .asme-hd-search-result:focus-visible {outline-offset:-3px;}
 #asme-site-header .asme-hd-search-result strong, #asme-site-header .asme-hd-search-result span {display:block;}
-#asme-site-header .asme-hd-search-result strong {font-size:14px;line-height:1.3;}
-#asme-site-header .asme-hd-search-result span {margin-top:3px;color:var(--hd-muted);font-size:12px;line-height:1.4;}
+#asme-site-header .asme-hd-search-result strong {font-size:16px;line-height:1.3;}
+#asme-site-header .asme-hd-search-result span {margin-top:3px;color:var(--hd-muted);font-size:14px;line-height:1.4;}
 @media (min-width:1400px) and (max-width:1599px) {
   #asme-site-header .asme-hd-links {gap:10px;}
 }
@@ -139,7 +140,7 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   #asme-site-header .asme-hd-nav {display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;max-height:calc(100dvh - var(--asme-admin-offset) - 130px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border:1px solid var(--hd-border);border-radius:14px;background:var(--hd-surface);box-shadow:0 10px 25px rgb(31 31 31 / 10%);}
   #asme-site-header.is-menu-open .asme-hd-nav {display:block;}
   #asme-site-header .asme-hd-links {display:flex;flex-direction:column;align-items:stretch;gap:2px;}
-  #asme-site-header .asme-hd-link {flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;width:100%;padding:12px;border-radius:8px;font-size:14px;}
+  #asme-site-header .asme-hd-link {flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;width:100%;padding:12px;border-radius:8px;font-size:16px;}
   #asme-site-header .asme-hd-link.is-active {background:var(--hd-active);}
   #asme-site-header .asme-hd-link::after {left:12px;right:auto;width:24px;}
   #asme-site-header .asme-hd-link-label {flex:1;justify-content:space-between;}
@@ -149,7 +150,7 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   #asme-site-header .asme-hd-dropdown-trigger[aria-expanded="true"] .asme-hd-chevron {transform:rotate(180deg);}
   #asme-site-header .asme-hd-submenu {position:static;width:auto;margin:4px 0 10px;padding:6px;border:1px solid var(--hd-border);border-radius:12px;background:var(--hd-hover);box-shadow:inset 2px 0 0 var(--hd-dropdown-rail);}
   #asme-site-header .asme-hd-submenu li + li {margin-top:4px;}
-  #asme-site-header .asme-hd-submenu .asme-hd-dropdown-link {display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 11px;border-radius:9px;color:var(--hd-text);font-size:13px;font-weight:600;transition:background-color .17s ease,color .17s ease;}
+  #asme-site-header .asme-hd-submenu .asme-hd-dropdown-link {display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 11px;border-radius:9px;color:var(--hd-text);font-size:14px;font-weight:600;transition:background-color .17s ease,color .17s ease;}
   #asme-site-header .asme-hd-dropdown-link .asme-hd-dropdown-link-icon {width:18px;height:18px;flex:0 0 18px;color:var(--hd-muted);transition:color .17s ease;}
   #asme-site-header .asme-hd-submenu .asme-hd-dropdown-link:hover,
   #asme-site-header .asme-hd-submenu .asme-hd-dropdown-link:focus-visible,
@@ -157,7 +158,7 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   #asme-site-header .asme-hd-dropdown-link:hover .asme-hd-dropdown-link-icon,
   #asme-site-header .asme-hd-dropdown-link:focus-visible .asme-hd-dropdown-link-icon,
   #asme-site-header .asme-hd-dropdown-link[aria-current="page"] .asme-hd-dropdown-link-icon {color:var(--hd-accent);}
-  #asme-site-header .asme-hd-submenu .asme-hd-dropdown-link:focus-visible {outline:2px solid var(--hd-accent);outline-offset:-2px;}
+  #asme-site-header .asme-hd-submenu .asme-hd-dropdown-link:focus-visible {outline-offset:-3px;}
   #asme-site-header .asme-hd-search {width:100%;}
 }
 @media (max-width:767px) {
@@ -171,6 +172,7 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
     --hd-muted:#b8c5d7;
     --hd-border:#3a516e;
     --hd-accent:#ff8585;
+    --hd-focus:#79c5ff;
     --hd-hover:#162b45;
     --hd-active:#263852;
     width:calc(100% - 24px);
@@ -209,8 +211,8 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
   #asme-site-header .asme-hd-logo, #asme-site-header .asme-hd-logo img {width:72px;flex-basis:72px;}
   #asme-site-header .asme-hd-logo img {height:44px;}
   #asme-site-header .asme-hd-actions {gap:5px;}
-  #asme-site-header .asme-hd-join {flex-basis:72px;width:72px;min-width:72px;min-height:42px;font-size:14px;}
-  #asme-site-header .asme-hd-icon-button {flex-basis:42px;width:42px;height:42px;border-radius:13px;}
+  #asme-site-header .asme-hd-join {flex-basis:72px;width:72px;min-width:72px;min-height:44px;font-size:14px;}
+  #asme-site-header .asme-hd-icon-button {flex-basis:44px;width:44px;height:44px;border-radius:13px;}
 }
 @media (prefers-color-scheme:dark) {
   html body #asme-site-header {
@@ -220,6 +222,7 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
     --hd-muted:#a8b6ca;
     --hd-border:#26364f;
     --hd-accent:#ff8585;
+    --hd-focus:#79c5ff;
     --hd-hover:#1c2d44;
     --hd-active:#352332;
     --hd-dropdown-surface:#132238;
@@ -269,6 +272,16 @@ html body #asme-site-header.asme-header-hidden:focus-within { transform:translat
 }
 @media (min-width:1200px) {
   #asme-site-header.asme-compact-header .asme-hd-nav {margin-left:auto;}
+  /* Seven links in the desktop row: the scarlet button leads to Join, so
+     Header Integration.js marks the plain Join link. The phone and tablet menu
+     still lists all eight. */
+  #asme-site-header .asme-hd-item--menu-only {display:none;}
+  #asme-site-header .asme-hd-link {padding-inline:10px;font-size:14px;}
+}
+@media (min-width:1200px) and (max-width:1279px) {
+  html body #asme-site-header {gap:20px;padding-inline:24px;}
+  #asme-site-header .asme-hd-links {gap:4px;}
+  #asme-site-header .asme-hd-link {padding-inline:7px;}
 }
 @media (max-width:1199px) {
   #asme-site-header.asme-compact-header .asme-hd-brand {flex:1 1 auto;}

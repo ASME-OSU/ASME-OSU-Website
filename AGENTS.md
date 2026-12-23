@@ -71,7 +71,8 @@ The stylesheet is built from layers by `npm run build:styles`:
   stylesheet, so a stylesheet rule with the same specificity loses to it.
 - The WordPress Footer box holds its own `<style id="asme-footer-refinement-styles">`
   (copied in `Footer.html`), which loads after the stylesheet and uses
-  `!important`. It centers the footer address and logo at every width. A
+  `!important`. It centers the footer address and logo from 981px up; below
+  that `styles/pages/footer.css` lines them up on the left. A
   footer fix in `styles/pages/footer.css` must include the
   `.asme-footer-v2.asme-footer-refined` classes to win.
 - Scroll reveals (the fade-and-rise as sections come into view) are tagged in

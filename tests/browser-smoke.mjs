@@ -16,7 +16,12 @@ const fragments = new Map([
   ['calendar/', 'Calendar Page.html'],
   ['current-sponsors/', 'Current Sponsors Page.html'],
   ['sponsor-asme/', 'Sponsor ASME Page.html'],
-  ['join/', 'Join Page.html']
+  ['join/', 'Join Page.html'],
+  ['member-resources/', 'Member Resources Page.html'],
+  ['member-points-page/', 'Member Points Page.html'],
+  ['leadership/', 'Leadership Page.html'],
+  ['pictures/', 'Gallery Page.html'],
+  ['privacy-policy/', 'Privacy Policy Page.html']
 ]);
 // Serve committed page fragments inside the wrappers their selectors expect on CampusPress.
 // Mock all other requests so tests never depend on a public service.
@@ -27,7 +32,9 @@ const localAssets = new Map([
   ['/_fixture/footer.js', ['application/javascript', read('Footer Integration.js')]],
   ['/_fixture/calendar.js', ['application/javascript', read('Calendar Integration.js')]],
   ['/_fixture/sponsor.js', ['application/javascript', read('Sponsor Integration.js')]],
-  ['/ASME-OSU-Website/Join Page Integration.js', ['application/javascript', read('Join Page Integration.js')]]
+  ['/ASME-OSU-Website/Join Page Integration.js', ['application/javascript', read('Join Page Integration.js')]],
+  ['/ASME-OSU-Website/Gallery Integration.js', ['application/javascript', read('Gallery Integration.js')]],
+  ['/ASME-OSU-Website/Member Points Integration.js', ['application/javascript', read('Member Points Integration.js')]]
 ]);
 
 let browser;
@@ -135,6 +142,7 @@ const fixtureAxeRules = [
   'autocomplete-valid',
   'avoid-inline-spacing',
   'bypass',
+  'color-contrast',
   'document-title',
   'duplicate-id-aria',
   'empty-heading',
@@ -147,6 +155,7 @@ const fixtureAxeRules = [
   'image-alt',
   'image-redundant-alt',
   'label',
+  'label-content-name-mismatch',
   'label-title-only',
   'landmark-banner-is-top-level',
   'landmark-main-is-top-level',
@@ -165,6 +174,7 @@ const fixtureAxeRules = [
   'select-name',
   'summary-name',
   'tabindex',
+  'target-size',
 ];
 
 for (const [path, fragment] of fragments) {
@@ -178,7 +188,14 @@ for (const [path, fragment] of fragments) {
         await page.addScriptTag({ content: axe.source });
         const violations = await page.evaluate(async rules => {
           const scan = await window.axe.run(document, { iframes: false, runOnly: rules });
-          return scan.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) }));
+          // The theme's own menu buttons are unstyled in this fixture; on the site
+          // our header replaces them, so skip them for size and name matching.
+          const themeOnly = new Set(['target-size', 'label-content-name-mismatch']);
+          return scan.violations.map(({ id, nodes }) => ({
+            id,
+            targets: nodes.map(node => node.target)
+              .filter(target => !(themeOnly.has(id) && document.querySelector(target)?.closest('#masthead, #site-navigation, #mobile-header')))
+          })).filter(({ targets }) => targets.length);
         }, fixtureAxeRules);
         assert.deepEqual(violations, []);
       });
@@ -194,6 +211,18 @@ test('Skip to content moves focus past the header and keeps the next Tab in main
   assert.equal(await page.locator('#main').evaluate(main => document.activeElement === main), true);
   await page.keyboard.press('Tab');
   assert.equal(await page.locator('#main').evaluate(main => main.contains(document.activeElement)), true);
+});
+
+test('company partners start moving again on Play, even with the pointer still on the button', { skip: live, timeout: 30_000 }, async t => {
+  const page = await visit(t, 'current-sponsors/');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const toggle = page.locator('.partners-belts__toggle');
+  const state = () => page.locator('.partners-belt__track').first().evaluate(track => getComputedStyle(track).animationPlayState);
+  await toggle.scrollIntoViewIfNeeded();
+  await toggle.click();
+  assert.equal(await state(), 'paused');
+  await toggle.click();
+  assert.equal(await state(), 'running');
 });
 
 test('sponsors keep named links when CampusPress inserts a duplicate empty logo anchor', { timeout: 30_000 }, async t => {
@@ -243,7 +272,12 @@ test('Sponsor tier modal preselects the tier, builds a draft, and traps and rest
   const company = form.locator('#sif-modal-company');
   const draft = form.locator('.sponsor-form-submit');
 
+  // On a phone each tier is a closed row: its button shows once the row is opened.
+  const openRow = tier => page.locator(`.sponsor-tier-card--${tier} .sponsor-tier-toggle`).click();
+
   assert.equal(await modal.isHidden(), true);
+  assert.equal(await opener.isHidden(), true);
+  await openRow('scarlet');
   await opener.click();
   assert.equal(await modal.isVisible(), true);
   assert.equal(await html.evaluate(node => node.classList.contains('sponsor-modal-open')), true);
@@ -265,6 +299,7 @@ test('Sponsor tier modal preselects the tier, builds a draft, and traps and rest
   assert.equal(await html.evaluate(node => node.classList.contains('sponsor-modal-open')), false);
   assert.equal(await opener.evaluate(button => document.activeElement === button), true);
 
+  await openRow('gray');
   await otherOpener.click();
   assert.equal(await form.locator('#sif-modal-tier').inputValue(), await otherOpener.getAttribute('data-sponsor-tier'));
   await page.keyboard.press('Escape');
@@ -283,7 +318,7 @@ test('Inline sponsor form builds its own email draft from all five fields', { sk
 });
 
 for (const example of [
-  { name: 'light Join form label', path: 'join/', scheme: 'light', selector: '.join-form-heading .join-eyebrow' },
+  { name: 'light Join form label', path: 'join/', scheme: 'light', selector: '.join-field label, .join-field-hint, .join-step-toggle' },
   { name: 'dark About steps', path: 'aboutus/', scheme: 'dark', selector: '.about-semester-step > span' }
 ]) {
   test(example.name + ' passes text contrast', { timeout: 30_000 }, async t => {
@@ -300,7 +335,7 @@ test('the mobile homepage has tappable dots and rotates on its own', { timeout: 
     const { width, height } = element.getBoundingClientRect();
     return { width, height };
   }));
-  assert.ok(sizes.every(({ width, height }) => width >= 24 && height >= 24), JSON.stringify(sizes));
+  assert.ok(sizes.every(({ width, height }) => width >= 32 && height >= 44), JSON.stringify(sizes));
   assert.equal(await page.locator('#ahDots > button').count(), 5);
   const currentPhoto = page.locator('.ah-hero-dot[aria-pressed="true"]');
   await page.clock.runFor(5500);
@@ -332,6 +367,22 @@ test('both desktop carousels rotate on their own and hold while pointed at', { t
   await page.clock.runFor(14000);
   assert.equal(await currentPhoto.getAttribute('aria-label'), 'Show slide 3');
   assert.equal(await currentSpotlight.getAttribute('aria-label'), firstSpotlight);
+});
+
+test('a tap pauses the Home photos and another tap plays them at once', { timeout: 30_000 }, async t => {
+  const page = await visit(t, '', { clock: true, reducedMotion: 'no-preference' });
+  const pause = page.locator('.ah-hero > .ah-dot-controls > .ah-pause');
+  const box = await pause.boundingBox();
+  assert.ok(box.width >= 44 && box.height >= 44, JSON.stringify(box));
+  const currentPhoto = page.locator('.ah-hero-dot[aria-pressed="true"]');
+  await pause.click({ force: true });
+  await page.clock.runFor(12000);
+  assert.equal(await currentPhoto.getAttribute('aria-label'), 'Show slide 1');
+  assert.equal(await page.locator('.ah-hero-slide.active').evaluate(slide => getComputedStyle(slide).animationPlayState), 'paused');
+  await pause.click({ force: true });
+  await page.clock.runFor(5500);
+  assert.equal(await currentPhoto.getAttribute('aria-label'), 'Show slide 2');
+  assert.equal(await pause.evaluate(button => button === document.activeElement), true);
 });
 
 function isNewsletterPost(route, url) {
@@ -367,7 +418,8 @@ test('newsletter preserves rejected input and advances focus only on confirmed s
   await status.filter({ hasText: 'could not be confirmed' }).waitFor();
   assert.equal(await email.inputValue(), 'browser.test@buckeyemail.osu.edu');
   await page.locator('.join-submit-button').click();
-  await status.filter({ hasText: 'successfully added' }).waitFor();
+  await page.locator('#joinNewsletterStep').filter({ hasText: 'Signed up' }).waitFor();
+  assert.match(await status.textContent(), /successfully added/);
   assert.equal(requests, 2);
   assert.equal(await page.locator('#joinGroupMeButton').evaluate(link => document.activeElement === link), true);
 });
@@ -399,13 +451,21 @@ test('Join marks the newsletter complete and unlocks the welcome card after Grou
   const newsletter = page.locator('#joinNewsletterStep');
   const groupMe = page.locator('#joinGroupMeStep');
   const welcome = page.locator('#asme-groupme-return .asme-return-confirm');
+  const welcomeStep = page.locator('#asme-groupme-return');
+  await welcomeStep.locator('.join-step-toggle').click();
   assert.equal(await welcome.innerText(), 'Join GroupMe first');
   assert.equal(await welcome.isDisabled(), true);
+  assert.match(await welcomeStep.locator('.join-step-toggle').innerText(), /Unlocks after GroupMe/);
+  await page.locator('#newsletter-signup .join-step-toggle').click();
 
   await fillNewsletter(page);
   await page.locator('.join-submit-button').click();
-  await page.locator('#asmeNewsletterStatus').filter({ hasText: 'successfully added' }).waitFor();
+  await newsletter.filter({ hasText: 'Signed up' }).waitFor();
+  assert.equal(await page.locator('#asmeNewsletterForm').isVisible(), false, 'step 1 closes');
   assert.equal(newsletterRequests, 1);
+  // The celebration script loads now and re-inserts the link that has focus.
+  await page.locator('#asme-celebration-experience').waitFor({ state: 'attached' });
+  await page.waitForFunction(() => document.activeElement?.id === 'joinGroupMeButton');
   assert.equal(await newsletter.evaluate(step => step.classList.contains('is-complete')), true);
   assert.equal(await groupMe.evaluate(step => step.classList.contains('is-ready')), true);
   assert.equal(await groupMe.evaluate(step => step.classList.contains('is-visited')), false);
@@ -421,6 +481,31 @@ test('Join marks the newsletter complete and unlocks the welcome card after Grou
   await popup.close();
   assert.equal(await groupMe.evaluate(step => step.classList.contains('is-visited')), true, 'GroupMe step is marked visited');
   await page.locator('#asme-groupme-return .asme-return-confirm:enabled').waitFor();
+  assert.equal(await page.locator('#joinGroupMeButton').isVisible(), false, 'step 2 closes');
+  assert.match(await welcomeStep.locator('.join-step-toggle').innerText(), /Ready for you/);
+});
+
+test('Join opens one step at a time, from the keyboard and from a link', { skip: live, timeout: 30_000 }, async t => {
+  for (const width of [375, 1440]) {
+    const page = await visit(t, 'join/', { width });
+    const rows = page.locator('.join-step-toggle');
+    const expanded = () => rows.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-expanded')).join());
+    assert.equal(await expanded(), 'true,false,false');
+    assert.equal(await page.locator('#joinGroupMeButton').isVisible(), false);
+    await rows.nth(1).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await expanded(), 'false,true,false');
+    assert.equal(await page.locator('#joinGroupMeButton').isVisible(), true, 'GroupMe is one press away before signing up');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'joinGroupMeButton');
+    await page.evaluate(() => { location.hash = '#asme-groupme-return'; });
+    await page.locator('.asme-return-confirm').waitFor();
+    assert.equal(await expanded(), 'false,false,true');
+    await page.evaluate(() => { location.hash = '#newsletter-signup'; });
+    await page.locator('#FIRSTNAME').waitFor();
+    assert.equal(await expanded(), 'true,false,false');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
 });
 
 test('Join uses a full-width submit and Calendar includes Subscribe in its header', { timeout: 30_000 }, async t => {

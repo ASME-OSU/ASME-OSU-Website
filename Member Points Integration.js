@@ -131,6 +131,9 @@
     var SOURCE_URL = 'https://asme-osu.github.io/ASME-OSU-Website/data/points-source.json';
     var statusBadge = document.getElementById('asmePointsStatusBadge');
     var leaderboardBadge = document.getElementById('asmeLeaderboardStatus');
+    // Older page markup repeats the badge in the page header. Keep the one
+    // beside the leaderboard, which is the data it describes.
+    if (statusBadge && leaderboardBadge) { statusBadge.remove(); statusBadge = null; }
     var caption = document.getElementById('asmeLeaderboardCaption');
     var valuesGrid = document.getElementById('asmePointValuesGrid');
     var title = document.getElementById('asmeLeaderboardTitle');
@@ -167,11 +170,19 @@
     var sharedRankSnapshot = null;
     var members = [];
     var selectedMember = null;
+    var leaderboardRows = [];
     var jumpLinks = Array.prototype.slice.call(app.querySelectorAll('.asme-points-jump-nav a[href^="#"]'));
     var jumpSections = jumpLinks.map(function (link) {
       return { link: link, section: document.querySelector(link.getAttribute('href')) };
     }).filter(function (item) { return item.section; });
     var jumpFrame = 0;
+
+    function markSelectedRow() {
+      leaderboardRows.forEach(function (item) {
+        if (item.member === selectedMember) item.row.setAttribute('aria-current', 'true');
+        else item.row.removeAttribute('aria-current');
+      });
+    }
 
     function updateSearchLabel() {
       if (!searchLabel) return;
@@ -356,6 +367,14 @@
       }).finally(function () { window.clearTimeout(timer); });
     }
 
+    // Rows are named by their own text, so voice control matches what is on screen.
+    function createHiddenText(text) {
+      var hidden = document.createElement('span');
+      hidden.className = 'asme-sr-only';
+      hidden.textContent = text;
+      return hidden;
+    }
+
     function createCrownIcon() {
       var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('viewBox', '0 0 24 24');
@@ -386,6 +405,7 @@
       var change = previousRank - member.rank;
       var trend = document.createElement('span');
       trend.className = 'asme-rank-trend ' + (change > 0 ? 'asme-rank-trend--up' : change < 0 ? 'asme-rank-trend--down' : 'asme-rank-trend--same');
+      trend.setAttribute('role', 'img');
       trend.setAttribute('aria-label', change > 0 ? 'Up ' + change + (change === 1 ? ' place' : ' places') : change < 0 ? 'Down ' + Math.abs(change) + (change === -1 ? ' place' : ' places') : 'No rank change');
 
       var arrow = document.createElement('span');
@@ -534,12 +554,18 @@
       selectedMember = member;
       if (searchInput) searchInput.value = member.name;
       updateSearchLabel();
+      markSelectedRow();
       hideSearchResults();
       renderMember(member);
       if (searchStatus) searchStatus.textContent = 'Points dashboard updated for ' + member.name + '.';
       if (scrollToDashboard) {
         var dashboardSection = document.getElementById('member-dashboard');
-        if (dashboardSection) dashboardSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        if (dashboardSection) {
+          dashboardSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+          // Keyboard and screen reader users continue from the dashboard, not the row left behind.
+          var dashboardHeading = dashboardSection.querySelector('h2');
+          if (dashboardHeading) { dashboardHeading.tabIndex = -1; dashboardHeading.focus({ preventScroll: true }); }
+        }
       }
     }
 
@@ -609,6 +635,7 @@
       searchInput.addEventListener('input', function () {
         if (selectedMember && searchInput.value !== selectedMember.name) selectedMember = null;
         updateSearchLabel();
+        markSelectedRow();
         renderSearchResults(searchInput.value);
       });
       searchInput.addEventListener('keydown', function (event) {
@@ -633,6 +660,7 @@
 
     function renderLeaderboard(status, sharedRankSnapshot) {
       rowsEl.textContent = '';
+      leaderboardRows = [];
       rowsEl.setAttribute('aria-busy', 'false');
       if (status !== 'LIVE') {
         var state = document.createElement('p'); state.className = 'asme-leaderboard-state'; state.textContent = 'Leaderboard unavailable while the system is ' + status.toLowerCase() + '.'; rowsEl.appendChild(state);
@@ -645,7 +673,7 @@
       var previousRanks = getPreviousRankSnapshot(members, sharedRankSnapshot);
       visibleMembers.forEach(function (member, index) {
         var memberRank = Number.isFinite(member.rank) && member.rank > 0 ? member.rank : null;
-        var row = document.createElement('div'); row.className = 'asme-leaderboard-row asme-data-enter'; row.tabIndex = 0; row.setAttribute('role', 'button'); row.setAttribute('aria-label', (memberRank ? 'Rank ' + memberRank + ', ' : '') + member.name + ', ' + member.points + ' points, ' + member.events + (member.events === 1 ? ' event' : ' events') + '. View member dashboard.');
+        var row = document.createElement('div'); row.className = 'asme-leaderboard-row asme-data-enter'; row.tabIndex = 0; row.setAttribute('role', 'button');
         if (memberRank && memberRank <= 5) {
           row.classList.add('asme-leaderboard-row--rank-' + memberRank);
           row.setAttribute('data-rank', String(memberRank));
@@ -655,6 +683,7 @@
         if (memberRank === 1) {
           rank.classList.add('asme-leaderboard-rank--crown');
           rank.appendChild(createCrownIcon());
+          rank.appendChild(createHiddenText('Rank 1'));
         } else {
           rank.textContent = memberRank ? String(memberRank) : '—';
         }
@@ -670,10 +699,14 @@
         if (trend) row.classList.add('asme-leaderboard-row--has-trend');
         var meta = document.createElement('span'); meta.className = 'asme-leaderboard-meta'; meta.textContent = member.events + (member.events === 1 ? ' event' : ' events');
         var score = document.createElement('strong'); score.className = 'asme-leaderboard-score'; score.textContent = member.points + ' pts';
-        row.appendChild(rank); row.appendChild(avatar); row.appendChild(memberCell); if (trend) row.appendChild(trend); row.appendChild(meta); row.appendChild(score); rowsEl.appendChild(row);
+        row.appendChild(rank); row.appendChild(avatar); row.appendChild(memberCell); if (trend) row.appendChild(trend); row.appendChild(meta); row.appendChild(score);
+        var chevron = document.createElement('span'); chevron.className = 'asme-leaderboard-chevron'; chevron.setAttribute('aria-hidden', 'true');
+        row.appendChild(chevron); row.appendChild(createHiddenText('View member dashboard')); rowsEl.appendChild(row);
+        leaderboardRows.push({ row: row, member: member });
         row.addEventListener('click', function () { chooseMember(member, true); });
         row.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); chooseMember(member, true); } });
       });
+      markSelectedRow();
       if (caption) {
         caption.textContent = '';
         var captionText = document.createElement('span');

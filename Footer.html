@@ -12,17 +12,17 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-icon-label > svg { positio
 body .asme-footer-v2.asme-footer-refined .asme-footer-university { font-size: 14px !important; }
 body .asme-footer-v2.asme-footer-refined .asme-footer-contact .asme-footer-address-link { display: inline-block !important; width: auto !important; max-width: 100% !important; min-height: 44px !important; margin: 0 !important; padding: 0 !important; color: inherit !important; font-size: 14px !important; line-height: 1.55 !important; text-align: center !important; text-decoration: none !important; }
 body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:hover { text-decoration: underline !important; text-underline-offset: 3px; }
-body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 3px; }
+body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible { outline: 3px solid var(--asme-c-focus, currentColor) !important; outline-offset: 3px; border-radius: 3px; }
 </style>
-<div class="asme-footer-inner asme-footer-v2 asme-footer-refined">
+<div class="asme-footer-inner asme-footer-v2 asme-footer-refined" role="contentinfo">
   <div class="asme-footer-grid">
     <section class="asme-footer-col asme-footer-brand" aria-labelledby="asme-footer-brand-title">
       <h3 id="asme-footer-brand-title">Ohio State ASME</h3>
       <a class="asme-footer-logo" href="https://org.osu.edu/asme/" aria-label="ASME Ohio State home">
-        <img src="https://org.osu.edu/asme/files/2026/05/asme_osu_logo_horizontal_black.png" alt="ASME at The Ohio State University">
+        <img src="https://org.osu.edu/asme/files/2026/05/asme_osu_logo_horizontal_black.png" alt="ASME at The Ohio State University" width="1774" height="887">
       </a>
       <div class="asme-footer-contact">
-        <p class="asme-footer-address"><a class="asme-footer-address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Scott+Laboratory%2C+201+W+19th+Avenue%2C+Columbus%2C+OH+43210" target="_blank" rel="noopener noreferrer" aria-label="View Scott Laboratory at 201 West 19th Avenue, Columbus, Ohio 43210 on Google Maps"><span class="asme-footer-address-text"><span class="asme-footer-icon-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Scott Laboratory · Office N147</span><br>201 W. 19th Avenue<br>Columbus, OH 43210</span></a></p>
+        <p class="asme-footer-address"><a class="asme-footer-address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Scott+Laboratory%2C+201+W+19th+Avenue%2C+Columbus%2C+OH+43210" target="_blank" rel="noopener noreferrer"><span class="asme-footer-address-text"><span class="asme-footer-icon-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Scott Laboratory · Office N147</span><br>201 W. 19th Avenue<br>Columbus, OH 43210</span><span class="asme-sr-only"> (opens map)</span></a></p>
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:asme@osu.edu">asme@osu.edu</a></p>
       </div>
     </section>
@@ -297,6 +297,34 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
       slide.appendChild(image);
     }
 
+    // One pause/play button beside a row of dots. Both rotations use it. It is
+    // made here, so a page never shows a button that does nothing, and it is
+    // left out for visitors who ask for reduced motion (nothing rotates).
+    // onChange(paused) runs after every press.
+    function addPauseButton(dotsRow, subject, onChange) {
+      var paused = false;
+      var controls = document.createElement('div');
+      var button = document.createElement('button');
+      controls.className = 'ah-dot-controls';
+      button.className = 'ah-pause';
+      button.type = 'button';
+      function draw() {
+        button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + subject);
+        button.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="' +
+          (paused ? 'M3 1.2v9.6L10.8 6z' : 'M2.2 1.5h2.6v9H2.2zM7.2 1.5h2.6v9H7.2z') + '"/></svg>';
+      }
+      button.addEventListener('click', function () {
+        paused = !paused;
+        draw();
+        onChange(paused);
+      });
+      draw();
+      dotsRow.parentNode.insertBefore(controls, dotsRow);
+      controls.appendChild(dotsRow);
+      controls.appendChild(button);
+      return button;
+    }
+
     var container     = document.getElementById('ahSlides');
     var dotsContainer = document.getElementById('ahDots');
 
@@ -307,6 +335,8 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
       var leadSlide = container.querySelector('.ah-hero-slide');
       var timer = null;
       var heroHovered = false;
+      var heroPaused = false; // by the visitor, with the pause button
+      var heroPauseButton = null;
       var hero = container.closest('.ah-hero');
 
       ahSlides.forEach(function (s, i) {
@@ -339,12 +369,19 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
         dots[current].classList.add('active');
       }
 
+      // Focus holds the rotation, except on the pause button itself: "play"
+      // must work while the button that was just pressed still has focus.
+      function heroHasFocus() {
+        var active = document.activeElement;
+        return Boolean(hero && active !== heroPauseButton && hero.contains(active));
+      }
+
       // Advance every 5 seconds; pause while hovered or focused, when the tab
-      // is hidden, and for visitors who ask for reduced motion.
+      // is hidden, when the visitor pressed pause, and for reduced motion.
       function restartTimer() {
         if (timer) clearInterval(timer);
         timer = null;
-        if (!reduceMotion && slides.length > 1 && !heroHovered && !(hero && hero.contains(document.activeElement))) {
+        if (!reduceMotion && slides.length > 1 && !heroPaused && !heroHovered && !heroHasFocus()) {
           timer = setInterval(function () {
             if (!document.hidden) goTo(current + 1);
           }, 5000);
@@ -356,6 +393,16 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
         hero.addEventListener('mouseleave', function () { heroHovered = false; restartTimer(); });
         hero.addEventListener('focusin', restartTimer);
         hero.addEventListener('focusout', function () { window.setTimeout(restartTimer, 0); });
+      }
+      if (!reduceMotion && slides.length > 1) {
+        heroPauseButton = addPauseButton(dotsContainer, 'photo slideshow', function (paused) {
+          heroPaused = paused;
+          // The pointer is over the hero during this press, and a tap leaves
+          // the hover state set. Forget it, so "play" starts at once.
+          heroHovered = false;
+          if (hero) hero.classList.toggle('is-paused', paused); // stops the slow zoom too
+          restartTimer();
+        });
       }
       restartTimer();
     }
@@ -372,6 +419,8 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
       var spotlightCurrent = 0;
       var spotlightTimer = null;
       var spotlightHovered = false;
+      var spotlightPaused = false; // by the visitor, with the pause button
+      var spotlightPauseButton = null;
       spotlightSlides.forEach(function (slide, i) {
         slide.id = 'ahSpotlightPanel' + i;
         slide.setAttribute('role', 'tabpanel');
@@ -408,9 +457,14 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
         }
       }
 
+      function spotlightHasFocus() {
+        var active = document.activeElement;
+        return active !== spotlightPauseButton && spotlight.contains(active);
+      }
+
       function startSpotlight() {
         stopSpotlight();
-        if (!reduceMotion && spotlightSlides.length > 1 && !spotlightHovered && !spotlight.contains(document.activeElement)) {
+        if (!reduceMotion && spotlightSlides.length > 1 && !spotlightPaused && !spotlightHovered && !spotlightHasFocus()) {
           spotlightTimer = setInterval(function () {
             if (!document.hidden) showSpotlight(spotlightCurrent + 1);
           }, 6500);
@@ -444,12 +498,19 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
         spotlightHovered = false;
         startSpotlight();
       });
-      spotlight.addEventListener('focusin', stopSpotlight);
+      spotlight.addEventListener('focusin', startSpotlight);
       spotlight.addEventListener('focusout', function () {
-        window.setTimeout(function () {
-          if (!spotlight.contains(document.activeElement)) startSpotlight();
-        }, 0);
+        window.setTimeout(startSpotlight, 0);
       });
+
+      var spotlightDotsRow = spotlight.querySelector('.ah-spotlight-dots');
+      if (!reduceMotion && spotlightSlides.length > 1 && spotlightDotsRow) {
+        spotlightPauseButton = addPauseButton(spotlightDotsRow, 'ASME highlights', function (paused) {
+          spotlightPaused = paused;
+          spotlightHovered = false;
+          startSpotlight();
+        });
+      }
 
       showSpotlight(0);
       startSpotlight();
@@ -965,7 +1026,7 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
 <script>
 (function () {
   var pointsScript = document.createElement('script');
-  pointsScript.src = 'https://asme-osu.github.io/ASME-OSU-Website/Member%20Points%20Integration.js?v=20261117-audit1';
+  pointsScript.src = 'https://asme-osu.github.io/ASME-OSU-Website/Member%20Points%20Integration.js?v=20261222-audit1';
   document.head.appendChild(pointsScript);
 })();
 </script>
@@ -973,7 +1034,7 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
 <script>
 (function () {
   var calendarScript = document.createElement('script');
-  calendarScript.src = 'https://asme-osu.github.io/ASME-OSU-Website/Calendar%20Integration.js?v=20261212-countdown1';
+  calendarScript.src = 'https://asme-osu.github.io/ASME-OSU-Website/Calendar%20Integration.js?v=20261222-audit1';
   calendarScript.defer = true;
   document.head.appendChild(calendarScript);
 })();
@@ -981,15 +1042,15 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
 
 <!-- ASME GEARLY START -->
 <!-- Remove this block to disable Gearly. -->
-<link id="gearly-styles" rel="stylesheet" href="https://asme-osu.github.io/ASME-OSU-Website/assets/gearly/gearly.css?v=20261215-replies">
-<script src="https://asme-osu.github.io/ASME-OSU-Website/assets/gearly/gearly-bootstrap.js?v=20261215-replies" defer></script>
+<link id="gearly-styles" rel="stylesheet" href="https://asme-osu.github.io/ASME-OSU-Website/assets/gearly/gearly.css?v=20261222-audit1">
+<script src="https://asme-osu.github.io/ASME-OSU-Website/assets/gearly/gearly-bootstrap.js?v=20261222-audit1" defer></script>
 <!-- ASME GEARLY END -->
 
 <!-- ASME HEADER COMPONENT START -->
 <!-- Menu destinations and logo are populated from the existing WordPress header. -->
 <template id="asme-header-template" data-asme-search-pages="[{&quot;id&quot;:&quot;home&quot;,&quot;title&quot;:&quot;Home&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/&quot;,&quot;keywords&quot;:[&quot;home&quot;,&quot;start&quot;]},{&quot;id&quot;:&quot;join&quot;,&quot;title&quot;:&quot;Join ASME&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/join/&quot;,&quot;keywords&quot;:[&quot;signup&quot;,&quot;newsletter&quot;,&quot;groupme&quot;,&quot;dues&quot;]},{&quot;id&quot;:&quot;events&quot;,&quot;title&quot;:&quot;Events Calendar&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/calendar/&quot;,&quot;keywords&quot;:[&quot;events&quot;,&quot;schedule&quot;,&quot;meetings&quot;]},{&quot;id&quot;:&quot;leadership&quot;,&quot;title&quot;:&quot;Leadership&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/leadership/&quot;,&quot;keywords&quot;:[&quot;officers&quot;,&quot;board&quot;]},{&quot;id&quot;:&quot;resources&quot;,&quot;title&quot;:&quot;Member Resources&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/member-resources/&quot;,&quot;keywords&quot;:[&quot;careers&quot;,&quot;resume&quot;,&quot;resources&quot;]},{&quot;id&quot;:&quot;points&quot;,&quot;title&quot;:&quot;Member Points&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/member-points-page/&quot;,&quot;keywords&quot;:[&quot;leaderboard&quot;,&quot;ranking&quot;,&quot;attendance&quot;,&quot;points&quot;]},{&quot;id&quot;:&quot;gallery&quot;,&quot;title&quot;:&quot;Gallery&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/pictures/&quot;,&quot;keywords&quot;:[&quot;photos&quot;,&quot;pictures&quot;]},{&quot;id&quot;:&quot;about&quot;,&quot;title&quot;:&quot;About ASME OSU&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/aboutus/&quot;,&quot;keywords&quot;:[&quot;about&quot;,&quot;projects&quot;,&quot;competitions&quot;]},{&quot;id&quot;:&quot;sponsors&quot;,&quot;title&quot;:&quot;Current Sponsors&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/current-sponsors/&quot;,&quot;keywords&quot;:[&quot;sponsors&quot;,&quot;companies&quot;]},{&quot;id&quot;:&quot;sponsorship&quot;,&quot;title&quot;:&quot;Sponsor ASME&quot;,&quot;url&quot;:&quot;https://org.osu.edu/asme/sponsor-asme/&quot;,&quot;keywords&quot;:[&quot;sponsorship&quot;,&quot;tiers&quot;,&quot;partnership&quot;]}]">
   <header id="asme-site-header" class="asme-compact-header" aria-label="ASME Ohio State">
-    <a class="asme-hd-brand" aria-label="ASME Ohio State home">
+    <a class="asme-hd-brand" aria-label="ASME at Ohio State, home">
       <span class="asme-hd-logo"></span>
       <span class="asme-hd-brand-copy">
         <span class="asme-hd-title">ASME at Ohio State</span>
@@ -1014,6 +1075,6 @@ body .asme-footer-v2.asme-footer-refined .asme-footer-address-link:focus-visible
   </header>
 </template>
 
-<link id="asme-header-styles" rel="stylesheet" href="https://asme-osu.github.io/ASME-OSU-Website/Header.css?v=20261212-polish1">
-<script src="https://asme-osu.github.io/ASME-OSU-Website/Header%20Integration.js?v=20261208-wide1" defer></script>
+<link id="asme-header-styles" rel="stylesheet" href="https://asme-osu.github.io/ASME-OSU-Website/Header.css?v=20261222-audit1">
+<script src="https://asme-osu.github.io/ASME-OSU-Website/Header%20Integration.js?v=20261222-audit1" defer></script>
 <!-- ASME HEADER COMPONENT END -->

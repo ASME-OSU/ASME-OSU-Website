@@ -68,7 +68,8 @@
 
 .asme-cal-page .acp-subscribe-note {
   margin-top: 0px;
-  font-size: 11px;
+  font-size: var(--asme-text-sm);
+  max-width: 32ch;
   margin-bottom: 0;
   align-self: center;
   margin-right: auto;
@@ -95,7 +96,7 @@
 
 .asme-cal-page .acp-upcoming-heading>div>h2 {
   margin: 0;
-  font-size: clamp(26px,3vw,34px);
+  font-size: var(--asme-text-2xl);
 }
 
 .asme-cal-page .acp-live-badge {
@@ -105,7 +106,7 @@
   flex: 0 0 auto;
   padding: 7px 10px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: var(--asme-text-xs);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -137,38 +138,14 @@
   min-width: 0;
 }
 
-.asme-cal-page>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1) {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  background: #fc5f5a;
-}
-
 .asme-cal-page .acp-cal-identity>br,
 .asme-cal-page .acp-view-switch>br {
   display: none;
 }
 
-.asme-cal-page>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(3) {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  background: #34c749;
-}
-
-.asme-cal-page>section:nth-child(3)>div:nth-child(1)>div:nth-child(1)>span:nth-child(5) {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #e5e7eb;
-  display: inline-block;
-}
-
 .asme-cal-page .acp-cal-label {
-  margin-left: 10px;
-  font-size: 11px;
+  margin-left: 4px;
+  font-size: var(--asme-text-sm);
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -221,14 +198,14 @@
 }
 
 .asme-cal-page .acp-info-title {
-  font-size: 13px;
+  font-size: var(--asme-text-md);
   font-weight: 700;
   color: var(--asme-c-heading);
   margin-bottom: 4px;
 }
 
 .asme-cal-page .acp-info-sub {
-  font-size: 12px;
+  font-size: var(--asme-text-md);
   color: var(--asme-c-muted);
   line-height: 1.55;
 }
@@ -236,6 +213,8 @@
 .asme-cal-page .acp-info-sub>a {
   color: var(--asme-blue);
   font-weight: 600;
+  /* Taller touch target; inline padding does not move the lines. */
+  padding-block: 12px;
 }
 
 .asme-cal-page .acp-subscribe-btn:hover {
@@ -259,7 +238,7 @@ html body #page .entry-content .asme-cal-page .acp-title {
 }
 
 html body #page .entry-content .asme-cal-page .acp-section-eyebrow {
-  font-size: 10px!important;
+  font-size: var(--asme-text-xs)!important;
   font-weight: 850!important;
   letter-spacing: 0.12em!important;
 }
@@ -271,7 +250,7 @@ html body #page .entry-content .asme-cal-page .acp-upcoming-heading>div>h2 {
 
 @media (max-width: 1799px) {
   .asme-cal-page .acp-sub {
-    font-size: 15px;
+    font-size: var(--asme-text-md);
   }
 
   .asme-cal-page .acp-upcoming {
@@ -292,7 +271,7 @@ html body #page .entry-content .asme-cal-page .acp-upcoming-heading>div>h2 {
   }
 
   html body #page .entry-content .asme-cal-page .acp-title {
-    font-size: clamp(38px,5vw,58px)!important;
+    font-size: var(--asme-text-3xl)!important;
   }
 
 }
@@ -770,14 +749,10 @@ html body #page .entry-content .asme-cal-page .acp-upcoming-heading>div>h2 {
    [aria-*]) whose values change while the page is used. */
 @media (prefers-reduced-motion: no-preference) {
   body #page .asme-cal-page .acp-subscribe-btn:focus-visible {
-    outline: 3px solid rgba(187,0,0,0.42)!important;
-    outline-offset: 4px!important;
+    outline: 3px solid var(--asme-c-focus)!important;
+    outline-offset: 3px!important;
   }
 
-}
-
-.acp-cal-dot:nth-child(2) {
-  background: #fdbc40;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -869,21 +844,21 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card--
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-event-card--addable .acp-event-copy h3 {
-  padding-right: 34px !important;
+  padding-right: 44px !important;
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal {
   position: absolute !important;
-  top: 12px !important;
-  right: 12px !important;
+  top: 10px !important;
+  right: 10px !important;
   margin: 0 !important;
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more {
   display: grid !important;
   place-items: center !important;
-  width: 32px !important;
-  height: 32px !important;
+  width: 44px !important;
+  height: 44px !important;
   min-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -896,15 +871,6 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp
   transition: background-color 0.15s ease, border-color 0.15s ease !important;
 }
 
-/* A larger touch target on phones without a larger icon. */
-@media (pointer: coarse) {
-  html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: -6px !important;
-  }
-}
-
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-more:hover,
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal.is-open .acp-add-cal-more {
   border-color: var(--asme-c-accent) !important;
@@ -912,13 +878,19 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal.is-o
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal :is(.acp-add-cal-more, .acp-add-cal-option):focus-visible {
-  outline: 2px solid var(--asme-c-focus) !important;
-  outline-offset: 2px !important;
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: 3px !important;
+}
+
+/* Options touch each other, so their ring is drawn inside. */
+html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal .acp-add-cal-option:focus-visible {
+  outline-offset: -3px !important;
+  box-shadow: none !important;
 }
 
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal svg {
-  width: 17px !important;
-  height: 17px !important;
+  width: 19px !important;
+  height: 19px !important;
   fill: none !important;
   stroke: currentColor !important;
   stroke-width: 1.9 !important;
@@ -949,7 +921,7 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-menu
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-menu-label {
   padding: 4px 10px 2px !important;
   color: var(--asme-c-readable-muted) !important;
-  font-size: 10px !important;
+  font-size: var(--asme-text-xs) !important;
   font-weight: 800 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -959,13 +931,14 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-opti
   display: block !important;
   width: 100% !important;
   margin: 0 !important;
-  padding: 9px 10px !important;
+  min-height: 44px !important;
+  padding: 11px 10px !important;
   border: 0 !important;
   border-radius: 9px !important;
   background: transparent !important;
   color: var(--asme-c-heading) !important;
   font-family: inherit !important;
-  font-size: 13px !important;
+  font-size: var(--asme-text-sm) !important;
   font-weight: 600 !important;
   line-height: 1.25 !important;
   text-align: left !important;
@@ -982,7 +955,7 @@ html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-opti
 html body #page .entry-content :is(.asme-cal-page, .asme-home) .acp-add-cal-option .acp-add-cal-option-note {
   margin-top: 2px !important;
   color: var(--asme-c-readable-muted) !important;
-  font-size: 11px !important;
+  font-size: var(--asme-text-xs) !important;
   font-weight: 500 !important;
 }
 
@@ -1004,7 +977,7 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-height: 40px !important;
+  min-height: 44px !important;
   margin: 10px 0 0 !important;
   padding: 8px 18px !important;
   border: 1px solid var(--asme-c-border-strong) !important;
@@ -1022,8 +995,8 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:hover {
 }
 
 html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
-  outline: 2px solid var(--asme-c-focus) !important;
-  outline-offset: 2px !important;
+  outline: 3px solid var(--asme-c-focus) !important;
+  outline-offset: 3px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1036,8 +1009,15 @@ html body #page .entry-content .asme-cal-page .acp-subscribe-alt:focus-visible {
    heading, and wraps the Google Calendar embed in a <p> whose bottom margin
    left a strip under the calendar. */
 .asme-cal-page .acp-header-left>p:empty,
-.asme-cal-page .acp-upcoming-heading>div>p:empty {
+.asme-cal-page .acp-upcoming-heading>div>p:empty,
+.asme-cal-page .acp-upcoming-heading>p:empty {
   display: none;
+}
+
+/* It also wraps the "Chapter events" badge in a <p>, whose margin left a hole
+   under it on phones. */
+.asme-cal-page .acp-upcoming-heading>p {
+  margin: 0;
 }
 
 .asme-cal-page .acp-cal-card>p:has(>iframe) {
@@ -1089,6 +1069,129 @@ html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
    level with the help cards beside it. */
 @media (min-width: 1800px) {
   html body #page .entry-content .asme-cal-page #asmeCalendarFrame {
-    height: 825px;
+    height: 878px;
+  }
+}
+
+/* Pages pasted before December 2026 still hold three decorative "window dots". */
+.asme-cal-page .acp-cal-dot {
+  display: none;
+}
+
+/* WordPress puts a line break between the two subscribe links, which left a
+   40px hole between the buttons. */
+.asme-cal-page .acp-header-right br {
+  display: none;
+}
+
+/* Text sizes on this page's event cards (Home sets its own). Wide screens keep
+   the larger sizes from styles/widescreen.css. */
+html body #page .entry-content .asme-cal-page .acp-event-date span {
+  font-size: var(--asme-text-xs) !important;
+  letter-spacing: 0.06em !important;
+}
+
+@media (max-width: 1799px) {
+  html body #page .entry-content .asme-cal-page .acp-event-copy h3 {
+    font-size: var(--asme-text-lg) !important;
+  }
+
+  html body #page .entry-content .asme-cal-page .acp-event-copy p {
+    font-size: var(--asme-text-sm) !important;
+  }
+}
+
+/* A long date line breaks between the day and the time, not inside "6:30 PM". */
+.acp-event-card .acp-event-time {
+  white-space: nowrap;
+}
+
+@media (max-width: 374px) {
+  html body #page .entry-content .asme-cal-page .acp-event-card {
+    gap: 10px !important;
+    padding: 14px !important;
+  }
+
+  html body #page .entry-content .asme-cal-page .acp-event-copy h3 {
+    font-size: var(--asme-text-md) !important;
+  }
+}
+
+/* Long room names wrap instead of ending in "…". */
+html body #page .entry-content .asme-cal-page .acp-event-location {
+  white-space: normal !important;
+}
+
+html body #page .entry-content .asme-cal-page .acp-event-empty {
+  font-size: var(--asme-text-md) !important;
+}
+
+html body #page .entry-content .asme-cal-page .acp-view-button {
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  font-size: var(--asme-text-sm) !important;
+}
+
+/* Keyboard focus inside the embedded calendar (class set by
+   Calendar Integration.js). The ring goes around the card because the frame's
+   dark-mode filter would invert a ring drawn on the frame itself. */
+.asme-cal-page .acp-cal-card.is-calendar-focused {
+  outline: 3px solid var(--asme-c-focus);
+  outline-offset: 3px;
+}
+
+/* Phones: the embedded calendar waits behind one button, which
+   Calendar Integration.js adds along with .is-calendar-closed. */
+.asme-cal-page .acp-cal-open {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  html body #page .entry-content .asme-cal-page .acp-cal-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--asme-c-border-strong);
+    border-radius: var(--asme-r-control);
+    background: var(--asme-c-surface);
+    color: var(--asme-c-heading);
+    font: 700 var(--asme-text-md)/1.3 var(--asme-font-body);
+    cursor: pointer;
+  }
+
+  html body #page .entry-content .asme-cal-page .acp-cal-open:hover {
+    border-color: var(--asme-c-accent);
+  }
+
+  .asme-cal-page .acp-cal-topbar {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .asme-cal-page .acp-cal-label {
+    margin-left: 0;
+  }
+
+  .asme-cal-page .acp-cal-card.is-calendar-closed {
+    position: relative;
+  }
+
+  .asme-cal-page .is-calendar-closed .acp-cal-topbar {
+    border-bottom: 0;
+  }
+
+  .asme-cal-page .is-calendar-closed .acp-view-switch {
+    display: none;
+  }
+
+  /* Hidden but still laid out at its real size: Google's calendar measures
+     itself once, while loading, and would open blank from display: none. */
+  .asme-cal-page .is-calendar-closed #asmeCalendarFrame {
+    position: absolute;
+    visibility: hidden;
   }
 }

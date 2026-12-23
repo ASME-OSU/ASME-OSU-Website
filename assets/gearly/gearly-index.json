@@ -20,8 +20,21 @@
         "Leadership",
         "What's Next"
       ],
-      "text": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Sponsor interest open Join Events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews, career fairs, networking, internships, and evaluating offers. Open Career Guide → Featured Upcoming Event Explore the 2026–27 calendar Meetings, company sessions, socials, and competitions are already on the schedule. Calendar available ASME OSU View Calendar → About ASME OSU Build skills, connections, and community. ASME at Ohio State brings students interested in mechanical engineering together with employers, practical learning, service, leadership, and one another. Attend an event, meet the chapter, and choose the level of involvement that fits you. Learn about ASME OSU → Open the Career Guide ↗ (opens in a new tab) Get Involved Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join now → Events From company info sessions to socials and competitions, there is always something happening with ASME at OSU. See events → Leadership Meet the team behind OSU ASME and learn about opportunities to take on leadership roles within the chapter. Meet the team → Upcoming Events What's Next See the full calendar →",
+      "text": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Join ASME See events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews, career fairs, networking, internships, and evaluating offers. Open Career Guide → Featured Upcoming Event Explore the 2026–27 calendar Meetings, company sessions, socials, and competitions are already on the schedule. Calendar available ASME OSU View Calendar → About ASME OSU Build skills, connections, and community. ASME at Ohio State brings students interested in mechanical engineering together with employers, practical learning, service, leadership, and one another. Attend an event, meet the chapter, and choose the level of involvement that fits you. Learn about ASME OSU → Open the Career Guide ↗ (opens in a new tab) Get Involved Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join ASME → Events From company info sessions to socials and competitions, there is always something happening with ASME at OSU. See events → Leadership Meet the team behind OSU ASME and learn about opportunities to take on leadership roles within the chapter. Meet the team → Upcoming Events What's Next See the full calendar →",
       "sections": [
+        {
+          "id": "home:#ahDots",
+          "pageId": "home",
+          "selector": "#ahDots",
+          "title": "American Society ofMechanical Engineers",
+          "snippet": "",
+          "keywords": [
+            "american",
+            "society",
+            "ofmechanical",
+            "engineers"
+          ]
+        },
         {
           "id": "home:#asmeFeaturedEvent",
           "pageId": "home",
@@ -83,7 +96,7 @@
           "pageId": "home",
           "selector": "[data-gearly='home-get-involved']",
           "title": "Get Involved",
-          "snippet": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Sponsor interest open Join Events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews…",
+          "snippet": "American Society ofMechanical Engineers Ohio State’s student chapter for company talks, workshops, and socials. New members welcome Join ASME See events 466+Members 25+Events/yr 20+Partners Student SectionAchievement Award 2025–2026 Career Resource ASME Career Guide Resumes, interviews, career…",
           "keywords": [
             "get",
             "involved"
@@ -94,7 +107,7 @@
           "pageId": "home",
           "selector": "[data-gearly='home-join']",
           "title": "Join ASME",
-          "snippet": "Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join now →",
+          "snippet": "Join ASME Get chapter updates about company sessions, socials, and professional development opportunities. Join ASME →",
           "keywords": [
             "join",
             "asme"
@@ -145,60 +158,34 @@
         "dues"
       ],
       "headings": [
-        "Get connected with Ohio State's engineering community.",
+        "Join ASME at Ohio State.",
         "Join the newsletter.",
         "Quick updates.",
         "Get your welcome card.",
-        "Frequently Asked Questions"
+        "Frequently asked questions"
       ],
-      "text": "466+ Members 25+ Events / Year 2026 Chapter Achievement AwardASME recognition Join ASME OSU Get connected with Ohio State's engineering community. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways to get involved beyond attending events. 1 Email newsletterFull announcements 2 GroupMeFast updates 3Welcome cardYour Buckeye keepsake Step 1 · Email Newsletter Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help. Step 2 · GroupMe Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe Step 3 · Welcome cardGet your welcome card.Return after joining GroupMe to get your card and celebrate. Questions Frequently Asked Questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design, manufacturing, robotics, energy, aerospace, automotive, or professional development are welcome. Is there a membership fee? Joining the ASME OSU newsletter and GroupMe is free. ASME National membership is separate: freshmen and first-year students receive their first year free when they enter their expected graduation date during signup. Other students can use code SECTION at checkout for 25% off. Any costs for special events, trips, or optional activities will be shared ahead of time. What kinds of events does ASME OSU host? We host company info sessions, technical talks, networking events, socials, resume and career development events, leadership opportunities, and occasional collaborations with other student organizations. Can first-year students join? Yes. First-year students are encouraged to join early. ASME is a great way to meet other students, learn about engineering careers, and start building connections before internship recruiting begins. How will I hear about upcoming events? Sign up for the email newsletter for full announcements and join the ASME OSU GroupMe for quick reminders and day-of updates. You can also check the events calendar and follow ASME OSU on social media. How can I get more involved beyond attending events? Come to meetings, talk with current officers, volunteer at events, and watch for leadership applications or committee opportunities. We are always looking for students who want to help shape the chapter.",
+      "text": "466+ Members 25+ Events / Year 2026 Chapter Achievement AwardASME recognition Join ASME at Ohio State. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways to get involved beyond attending events. Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help. Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe Get your welcome card.Return after joining GroupMe to get your card and celebrate. Frequently asked questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design, manufacturing, robotics, energy, aerospace, automotive, or professional development are welcome. Is there a membership fee? Joining the ASME OSU newsletter and GroupMe is free. ASME National membership is separate: freshmen and first-year students receive their first year free when they enter their expected graduation date during signup. Other students can use code SECTION at checkout for 25% off. Any costs for special events, trips, or optional activities will be shared ahead of time. What kinds of events does ASME OSU host? We host company info sessions, technical talks, networking events, socials, resume and career development events, leadership opportunities, and occasional collaborations with other student organizations. Can first-year students join? Yes. First-year students are encouraged to join early. ASME is a great way to meet other students, learn about engineering careers, and start building connections before internship recruiting begins. How will I hear about upcoming events? Sign up for the email newsletter for full announcements and join the ASME OSU GroupMe for quick reminders and day-of updates. You can also check the events calendar and follow ASME OSU on social media. How can I get more involved beyond attending events? Come to meetings, talk with current officers, volunteer at events, and watch for leadership applications or committee opportunities. We are always looking for students who want to help shape the chapter.",
       "sections": [
         {
           "id": "join:[data-gearly='join-community']",
           "pageId": "join",
           "selector": "[data-gearly='join-community']",
-          "title": "Get connected with Ohio State's engineering community.",
-          "snippet": "Join ASME OSU Get connected with Ohio State's engineering community. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways t…",
+          "title": "Join ASME at Ohio State.",
+          "snippet": "Join ASME at Ohio State. Meet employers, build friendships, and find your next opportunity with ASME OSU. Industry EventsMeet employers and learn about engineering careers. CommunityConnect with other mechanical engineering students. LeadershipFind ways to get involved beyond attending events.",
           "keywords": [
-            "get",
-            "connected",
-            "with",
+            "join",
+            "asme",
+            "at",
             "ohio",
-            "state",
-            "engineering",
-            "community"
+            "state"
           ]
         },
         {
-          "id": "join:#joinNewsletterStep",
+          "id": "join:#joinStepsStatus",
           "pageId": "join",
-          "selector": "#joinNewsletterStep",
+          "selector": "#joinStepsStatus",
           "title": "Join the newsletter.",
-          "snippet": "1 Email newsletterFull announcements",
-          "keywords": [
-            "join",
-            "the",
-            "newsletter"
-          ]
-        },
-        {
-          "id": "join:#joinGroupMeProgress",
-          "pageId": "join",
-          "selector": "#joinGroupMeProgress",
-          "title": "Join the newsletter.",
-          "snippet": "2 GroupMeFast updates",
-          "keywords": [
-            "join",
-            "the",
-            "newsletter"
-          ]
-        },
-        {
-          "id": "join:#joinWelcomeProgress",
-          "pageId": "join",
-          "selector": "#joinWelcomeProgress",
-          "title": "Join the newsletter.",
-          "snippet": "3Welcome cardYour Buckeye keepsake",
+          "snippet": "",
           "keywords": [
             "join",
             "the",
@@ -210,7 +197,7 @@
           "pageId": "join",
           "selector": "#newsletter-signup",
           "title": "Join the newsletter.",
-          "snippet": "Step 1 · Email Newsletter Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help.",
+          "snippet": "Join the newsletter. Get chapter news, events, and opportunities by email. Chapter updates are free. ASME National membership is separate. Please enable JavaScript to sign up here, or email asme@osu.edu for help.",
           "keywords": [
             "join",
             "the",
@@ -222,7 +209,7 @@
           "pageId": "join",
           "selector": "#joinGroupMeStep",
           "title": "Quick updates.",
-          "snippet": "Step 2 · GroupMe Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe",
+          "snippet": "Quick updates. Event reminders and chapter conversation, all in one place. Join, then come back for Step 3.Continue to GroupMe",
           "keywords": [
             "quick",
             "updates"
@@ -245,7 +232,7 @@
           "pageId": "join",
           "selector": "#asme-groupme-return",
           "title": "Get your welcome card.",
-          "snippet": "Step 3 · Welcome cardGet your welcome card.Return after joining GroupMe to get your card and celebrate.",
+          "snippet": "Get your welcome card.Return after joining GroupMe to get your card and celebrate.",
           "keywords": [
             "get",
             "your",
@@ -258,7 +245,7 @@
           "pageId": "join",
           "selector": "#asme-groupme-return-title",
           "title": "Get your welcome card.",
-          "snippet": "Step 3 · Welcome cardGet your welcome card.Return after joining GroupMe to get your card and celebrate.",
+          "snippet": "Get your welcome card.Return after joining GroupMe to get your card and celebrate.",
           "keywords": [
             "get",
             "your",
@@ -283,8 +270,8 @@
           "id": "join:[data-gearly='join-faq']",
           "pageId": "join",
           "selector": "[data-gearly='join-faq']",
-          "title": "Frequently Asked Questions",
-          "snippet": "Questions Frequently Asked Questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design,…",
+          "title": "Frequently asked questions",
+          "snippet": "Frequently asked questions New to ASME OSU? Here are a few quick answers before you join. Do I need to be a mechanical engineering major to join? No. ASME OSU is especially focused on mechanical engineering, but students from related engineering majors and anyone interested in design, manufacturing…",
           "keywords": [
             "frequently",
             "asked",
@@ -346,21 +333,14 @@
       "headings": [
         "Leadership",
         "2026–2027 Executive Board",
-        "President",
         "Matthew Allen",
-        "Vice PresidentCorporate Liaison",
         "Jessica Wilson",
-        "Treasurer",
         "Aliyah Beitzel",
-        "Administrator",
         "Kasper Szymczak",
-        "Social Chair",
         "Max Sabio",
-        "Webmaster",
         "Margaux Rasalan",
-        "E-CouncilRepresentative",
         "Kyle Sandborn",
-        "Officer roles & responsibilities",
+        "What each officer does",
         "President",
         "Vice President / Corporate Liaison",
         "Treasurer",
@@ -370,30 +350,23 @@
         "E-Council Representative",
         "Past executive boards",
         "2025–2026 Executive Board",
-        "President",
         "Aiden Naseman",
-        "Vice President / Corporate Liaison",
         "Matthew Allen",
-        "Treasurer",
         "Ryan Joseph",
-        "Administrator",
         "Nicholas Centa",
-        "Social Chair",
         "Amin Abdual",
-        "Webmaster",
         "Margaux Rasalan",
-        "E-Council Representative",
         "Shuan Sekura",
         "Lead the next chapter."
       ],
-      "text": "LeadershipMeet the students leading ASME at Ohio State.2026–2027 Executive BoardPresidentMatthew AllenVice PresidentCorporate LiaisonJessica WilsonTreasurerAliyah BeitzelAdministratorKasper SzymczakSocial ChairMax SabioWebmasterMargaux RasalanE-CouncilRepresentativeKyle SandbornOfficer roles & responsibilitiesHow each officer helps our chapter run.PresidentLeads chapter meetings, coordinates the officer team, and appoints committees with the board’s approval.Vice President / Corporate LiaisonSupports the President and builds industry partnerships, bringing in sponsors and recognizing their support for the chapter.TreasurerKeeps chapter finances organized, from advisor-approved payments and purchase orders to sponsor invoices and financial records.AdministratorCoordinates meeting spaces and chapter merchandise, making sure rooms are reserved and orders reach members.Social ChairBrings members together through social events, coordinating plans, promotion, and budgets with the President and Treasurer.WebmasterMaintains the chapter website and social accounts so members can find events, officer contacts, and current information.E-Council RepresentativeConnects ASME with Engineering Council, shares meeting updates, maintains chapter registration, and coordinates funding requests with the Treasurer.CHAPTER HISTORYPast executive boards2017–2026 Past Executive Boards 2025–2026 Executive Board President Aiden Naseman Vice President / Corporate Liaison Matthew Allen Treasurer Ryan Joseph Administrator Nicholas Centa Social Chair Amin Abdual Webmaster Margaux Rasalan E-Council Representative Shuan Sekura Lead the next chapter.Officer selection takes place each spring. Watch chapter announcements for applications, interviews, and dates.Ask about officer positions",
+      "text": "LeadershipMeet the students leading ASME at Ohio State.2026–2027 Executive BoardPresidentMatthew AllenVice President / Corporate LiaisonJessica WilsonTreasurerAliyah BeitzelAdministratorKasper SzymczakSocial ChairMax SabioWebmasterMargaux RasalanE-Council RepresentativeKyle SandbornWhat each officer doesPresidentLeads chapter meetings, coordinates the officer team, and appoints committees with the board’s approval.Vice President / Corporate LiaisonSupports the President and builds industry partnerships, bringing in sponsors and recognizing their support for the chapter.TreasurerKeeps chapter finances organized, from advisor-approved payments and purchase orders to sponsor invoices and financial records.AdministratorCoordinates meeting spaces and chapter merchandise, making sure rooms are reserved and orders reach members.Social ChairBrings members together through social events, coordinating plans, promotion, and budgets with the President and Treasurer.WebmasterMaintains the chapter website and social accounts so members can find events, officer contacts, and current information.E-Council RepresentativeConnects ASME with Engineering Council, shares meeting updates, maintains chapter registration, and coordinates funding requests with the Treasurer.CHAPTER HISTORYPast executive boards2017–2026 Past Executive Boards 2025–2026 Executive Board President Aiden Naseman Vice President / Corporate Liaison Matthew Allen Treasurer Ryan Joseph Administrator Nicholas Centa Social Chair Amin Abdual Webmaster Margaux Rasalan E-Council Representative Shuan Sekura Lead the next chapter.Officer selection takes place each spring. Watch chapter announcements for applications, interviews, and dates.Ask about officer roles",
       "sections": [
         {
           "id": "leadership:#asme-leadership",
           "pageId": "leadership",
           "selector": "#asme-leadership",
           "title": "Leadership",
-          "snippet": "LeadershipMeet the students leading ASME at Ohio State.2026–2027 Executive BoardPresidentMatthew AllenVice PresidentCorporate LiaisonJessica WilsonTreasurerAliyah BeitzelAdministratorKasper SzymczakSocial ChairMax SabioWebmasterMargaux RasalanE-CouncilRepresentativeKyle SandbornOfficer roles &…",
+          "snippet": "LeadershipMeet the students leading ASME at Ohio State.2026–2027 Executive BoardPresidentMatthew AllenVice President / Corporate LiaisonJessica WilsonTreasurerAliyah BeitzelAdministratorKasper SzymczakSocial ChairMax SabioWebmasterMargaux RasalanE-Council RepresentativeKyle SandbornWhat each office…",
           "keywords": [
             "leadership"
           ]
@@ -428,12 +401,13 @@
           "id": "leadership:#role-guide-title",
           "pageId": "leadership",
           "selector": "#role-guide-title",
-          "title": "Officer roles & responsibilities",
-          "snippet": "Officer roles & responsibilities",
+          "title": "What each officer does",
+          "snippet": "What each officer does",
           "keywords": [
+            "what",
+            "each",
             "officer",
-            "roles",
-            "responsibilities"
+            "does"
           ]
         },
         {
@@ -476,6 +450,7 @@
       ],
       "headings": [
         "Member Resources",
+        "Start here",
         "Getting Started",
         "Events & Calendar",
         "Professional Development",
@@ -484,17 +459,39 @@
         "Contact & Chapter Admin",
         "Questions about membership?"
       ],
-      "text": "ASME OSU · Members Member Resources Everything you need as an ASME OSU member — national membership, career tools, forms, and professional development links in one place. New to ASME OSU? ASME National membership is separate from ASME OSU newsletter and GroupMe signup. Freshmen and first-year students receive their first year free; other students can use code SECTION at checkout for 25% off. Getting Started Join ASME National Freshmen and first-year students receive their first year free. Enter your expected graduation date accurately during signup. All other students can use code SECTION at checkout for 25% off. Opens in a new tab Join OSU Chapter Sign up for ASME OSU's mailing list and chapter roster to get event invites, newsletters, and announcements. Career Packet ASME OSU's interactive career development guide — resume tips, interview prep, and internship strategy built for ME students. Opens in a new tab Member Points Earn points for attending events, volunteering, and contributing to the chapter — then track your standing on the semester leaderboard. Chapter Leadership Meet the 2026–2027 executive board and committee chairs — your point of contact for events, projects, and questions. Events & Calendar Event Calendar All upcoming ASME OSU events. Add to your Google Calendar with one click so you never miss an info session or GBM. Event Photos & Recaps See current Instagram updates and photos from ASME OSU events, company sessions, competitions, and community activities. OSU MAE Events Department seminars, research talks, career events, workshops, and other Mechanical and Aerospace Engineering programs at Ohio State. Opens in a new tab Professional Development Career tools Start with the resources members use most for résumés, recruiting, and internships. Submit to the Résumé Book Share your résumé with ASME OSU for inclusion in the chapter résumé book provided to participating sponsors and recruiting partners. Opens in a new tab ECS Career Advising Engineering Career Services advising for resumes, cover letters, LinkedIn, Handshake, interviews, and career fair prep. Opens in a new tab Handshake Ohio State's job and career-fair platform for internship postings, on-campus interviews, employer events, and recruiting updates. Opens in a new tab Co-ops & Internships ECS resources for engineering co-ops, internships, research experience, and the Professional Experience Program. Opens in a new tab ASME Student Resources National ASME student opportunities — career resources, competitions, scholarships, and early career programs. Opens in a new tab ASME OSU LinkedIn Follow the chapter LinkedIn for event announcements, member spotlights, and to show your ASME affiliation to recruiters. Opens in a new tab Career data Use Ohio State outcomes and wage data to benchmark offers and plan your search. Career Employment & Starting Salaries College of Engineering career outcomes and starting salary dashboard, provided by OSU Career Services. Opens in a new tab Co-op & Internship Hourly Wages Hourly wage data for engineering co-ops and internships, provided by OSU Career Services. Opens in a new tab Contact & Chapter Admin Contact the Board Questions about membership, events, or partnerships? Email the executive board directly at asme@osu.edu. Chapter Newsletter ASME OSU's bi-weekly newsletter — recaps, upcoming events, and chapter updates delivered to your inbox every other week. Questions about membership? Reach out to the board or check our FAQ on the Join page. Join ASME → Email Us Last updated: July 2026 · Spot something outdated? Let the board know.",
+      "text": "ASME OSU · Members Member Resources Everything you need as an ASME OSU member — national membership, career tools, forms, and professional development links in one place. Start here Join OSU Chapter Sign up for ASME OSU's mailing list and chapter roster to get event invites, newsletters, and announcements. Join the chapter Career Packet ASME OSU's interactive career guide: resume tips, interview prep, and internship strategy built for ME students. Open the career guideOpens in a new tab Member Points Earn points for attending events, volunteering, and contributing, then track your standing on the semester leaderboard. View member points Getting Started New to ASME OSU? ASME National membership is separate from ASME OSU newsletter and GroupMe signup. Freshmen and first-year students receive their first year free; other students can use code SECTION at checkout for 25% off. Enter your expected graduation date accurately when you sign up. Join ASME NationalFree for first-year students, or 25% off with code SECTION. Opens in a new tab Chapter LeadershipMeet the 2026–2027 executive board and find who to contact. Events & Calendar Event CalendarAll upcoming ASME OSU events, info sessions, and GBMs.Subscribe in Google Calendar ↗ Event Photos & RecapsInstagram updates and photos from ASME OSU events. OSU MAE EventsDepartment seminars, research talks, career events, and workshops. Opens in a new tab Professional Development Career tools Start with the resources members use most for résumés, recruiting, and internships. Submit to the Résumé BookShare your résumé with participating sponsors and recruiting partners. Opens in a new tab ECS Career AdvisingEngineering Career Services advising on resumes, interviews, and career fairs. Opens in a new tab HandshakeOhio State's platform for internship postings, interviews, and career fairs. Opens in a new tab Co-ops & InternshipsECS resources for co-ops, internships, and research experience. Opens in a new tab ASME Student ResourcesNational ASME student opportunities, scholarships, and competitions. Opens in a new tab ASME OSU LinkedInFollow for news and to show recruiters your ASME affiliation. Opens in a new tab Career data Use Ohio State outcomes and wage data to benchmark offers and plan your search. Career Employment & Starting SalariesCollege of Engineering career outcomes and starting salaries. Opens in a new tab Co-op & Internship Hourly WagesHourly wage data for engineering co-ops and internships. Opens in a new tab Contact & Chapter Admin Contact the BoardEmail asme@osu.edu about membership, events, or partnerships. Chapter NewsletterRecaps and upcoming events, emailed every other week. Questions about membership? Reach out to the board or check our FAQ on the Join page. Join ASME → Email Us Last updated: July 2026 · Spot something outdated? Let the board know.",
       "sections": [
         {
           "id": "resources:[data-gearly='member-resources']",
           "pageId": "resources",
           "selector": "[data-gearly='member-resources']",
           "title": "Member Resources",
-          "snippet": "ASME OSU · Members Member Resources Everything you need as an ASME OSU member — national membership, career tools, forms, and professional development links in one place. New to ASME OSU? ASME National membership is separate from ASME OSU newsletter and GroupMe signup. Freshmen and first-year…",
+          "snippet": "ASME OSU · Members Member Resources Everything you need as an ASME OSU member — national membership, career tools, forms, and professional development links in one place. Start here Join OSU Chapter Sign up for ASME OSU's mailing list and chapter roster to get event invites, newsletters, and…",
           "keywords": [
             "member",
             "resources"
+          ]
+        },
+        {
+          "id": "resources:#start-here",
+          "pageId": "resources",
+          "selector": "#start-here",
+          "title": "Start here",
+          "snippet": "Start here Join OSU Chapter Sign up for ASME OSU's mailing list and chapter roster to get event invites, newsletters, and announcements. Join the chapter Career Packet ASME OSU's interactive career guide: resume tips, interview prep, and internship strategy built for ME students. Open the career…",
+          "keywords": [
+            "start",
+            "here"
+          ]
+        },
+        {
+          "id": "resources:#start-here-title",
+          "pageId": "resources",
+          "selector": "#start-here-title",
+          "title": "Start here",
+          "snippet": "Start here",
+          "keywords": [
+            "start",
+            "here"
           ]
         },
         {
@@ -502,7 +499,7 @@
           "pageId": "resources",
           "selector": "#getting-started",
           "title": "Getting Started",
-          "snippet": "Getting Started Join ASME National Freshmen and first-year students receive their first year free. Enter your expected graduation date accurately during signup. All other students can use code SECTION at checkout for 25% off. Opens in a new tab Join OSU Chapter Sign up for ASME OSU's mailing list…",
+          "snippet": "Getting Started New to ASME OSU? ASME National membership is separate from ASME OSU newsletter and GroupMe signup. Freshmen and first-year students receive their first year free; other students can use code SECTION at checkout for 25% off. Enter your expected graduation date accurately when you sig…",
           "keywords": [
             "getting",
             "started"
@@ -524,7 +521,7 @@
           "pageId": "resources",
           "selector": "#events-calendar",
           "title": "Events & Calendar",
-          "snippet": "Events & Calendar Event Calendar All upcoming ASME OSU events. Add to your Google Calendar with one click so you never miss an info session or GBM. Event Photos & Recaps See current Instagram updates and photos from ASME OSU events, company sessions, competitions, and community activities. OSU MAE…",
+          "snippet": "Events & Calendar Event CalendarAll upcoming ASME OSU events, info sessions, and GBMs.Subscribe in Google Calendar ↗ Event Photos & RecapsInstagram updates and photos from ASME OSU events. OSU MAE EventsDepartment seminars, research talks, career events, and workshops. Opens in a new tab",
           "keywords": [
             "events",
             "calendar"
@@ -546,7 +543,7 @@
           "pageId": "resources",
           "selector": "#professional-dev",
           "title": "Professional Development",
-          "snippet": "Professional Development Career tools Start with the resources members use most for résumés, recruiting, and internships. Submit to the Résumé Book Share your résumé with ASME OSU for inclusion in the chapter résumé book provided to participating sponsors and recruiting partners. Opens in a new tab…",
+          "snippet": "Professional Development Career tools Start with the resources members use most for résumés, recruiting, and internships. Submit to the Résumé BookShare your résumé with participating sponsors and recruiting partners. Opens in a new tab ECS Career AdvisingEngineering Career Services advising on…",
           "keywords": [
             "professional",
             "development"
@@ -568,7 +565,7 @@
           "pageId": "resources",
           "selector": "#forms-admin",
           "title": "Contact & Chapter Admin",
-          "snippet": "Contact & Chapter Admin Contact the Board Questions about membership, events, or partnerships? Email the executive board directly at asme@osu.edu. Chapter Newsletter ASME OSU's bi-weekly newsletter — recaps, upcoming events, and chapter updates delivered to your inbox every other week.",
+          "snippet": "Contact & Chapter Admin Contact the BoardEmail asme@osu.edu about membership, events, or partnerships. Chapter NewsletterRecaps and upcoming events, emailed every other week.",
           "keywords": [
             "contact",
             "chapter",
@@ -727,7 +724,7 @@
         "competitions"
       ],
       "headings": [
-        "Build your engineering network before graduation.",
+        "Build your engineering network.",
         "Use ASME in the way that helps you most.",
         "Meet Employers",
         "Build Practical Skills",
@@ -743,7 +740,7 @@
         "Contribute",
         "See what ASME OSU is like for yourself."
       ],
-      "text": "Ohio State ASME Student Chapter Build your engineering network before graduation. Our mission is to connect Ohio State students with industry, practical experience, and a supportive engineering community so they can grow as professionals and leaders. View Upcoming Events → Join the Chapter Student led All interested students welcome What Members Do Use ASME in the way that helps you most. Come to one event or help shape the chapter. There is a useful next step whether you are exploring engineering, preparing for recruiting, or ready to lead. 01 Meet Employers Hear directly from engineers and recruiters through company sessions, technical talks, and networking events. 02 Build Practical Skills Practice career skills, learn beyond the classroom, and take part in workshops, projects, and competitions. 03 Find Your Community Meet students across class years through socials, outreach, service, and chapter collaborations. 04 Lead and Serve Volunteer, organize events, support other members, and pursue committee or executive-board roles. Chapter in Action Professional growth feels better with a community. You do not need to be a mechanical engineering major or arrive with experience. Start with an event that interests you, meet a few people, and build from there. Industry conversations Hands-on challenges Community beyond class Chapter Impact An active network on campus and beyond. These figures summarize the community and programming that members can plug into throughout the academic year. 466+ Students in Our Community 25+ Events Each Year 20+ Industry Relationships 2026 National Recognition National Recognition 2026 Student Section Achievement Award ASME recognized the Ohio State student section for strong programming, member engagement, industry connections, and service. The award reflects the work of the students, partners, and volunteers who keep the chapter moving. What a Semester Looks Like A simple path from first event to real involvement. There is no single required path. This is how many members turn a first visit into useful relationships, experience, and leadership. 01 Discover Join the mailing list and choose an event that matches your interests. 02 Connect Meet members, officers, engineers, and recruiters in a low-pressure setting. 03 Participate Return for a workshop, social, project, outreach activity, or company session. 04 Contribute Volunteer, share an idea, help run an event, or explore a leadership role. Your Next Step See what ASME OSU is like for yourself. Start with an upcoming event or join the chapter mailing list. Companies interested in supporting student engineers can also connect with our corporate team. View Upcoming Events → Join ASME OSU Interested in partnering with the chapter? Explore sponsorship →",
+      "text": "Ohio State ASME Student Chapter Build your engineering network. Our mission is to connect Ohio State students with industry, practical experience, and a supportive engineering community so they can grow as professionals and leaders. Join ASME View Upcoming Events → Student led All interested students welcome What Members Do Use ASME in the way that helps you most. Come to one event or help shape the chapter. There is a useful next step whether you are exploring engineering, preparing for recruiting, or ready to lead. Meet Employers Hear from engineers and recruiters at company sessions, technical talks, and networking events. Build Practical Skills Practice career skills and join workshops, projects, and competitions. Find Your Community Meet students across class years through socials, outreach, and service. Lead and Serve Volunteer, organize events, and pursue committee or executive-board roles. Chapter in Action Professional growth feels better with a community. You do not need to be a mechanical engineering major or arrive with experience. Start with an event that interests you, meet a few people, and build from there. Industry conversations Hands-on challenges Community beyond class Chapter Impact An active network on campus and beyond. These figures summarize the community and programming that members can plug into throughout the academic year. 466+ Students in Our Community 25+ Events Each Year 20+ Industry Relationships 2026 National Recognition National Recognition 2026 Student Section Achievement Award ASME recognized the Ohio State student section for strong programming, member engagement, industry connections, and service. The award reflects the work of the students, partners, and volunteers who keep the chapter moving. What a Semester Looks Like A simple path from first event to real involvement. There is no single required path. This is how many members turn a first visit into useful relationships, experience, and leadership. 01 Discover Join the mailing list and choose an event that matches your interests. 02 Connect Meet members, officers, engineers, and recruiters in a low-pressure setting. 03 Participate Return for a workshop, social, project, outreach activity, or company session. 04 Contribute Volunteer, share an idea, help run an event, or explore a leadership role. Your Next Step See what ASME OSU is like for yourself. Start with an upcoming event or join the chapter mailing list. Companies interested in supporting student engineers can also connect with our corporate team. Join ASME View Upcoming Events → Interested in partnering with the chapter? Explore sponsorship →",
       "sections": [
         {
           "id": "about:[data-gearly='about-audiences']",
@@ -830,7 +827,7 @@
           "pageId": "about",
           "selector": "[data-gearly='about-see-asme']",
           "title": "See what ASME OSU is like for yourself.",
-          "snippet": "Your Next Step See what ASME OSU is like for yourself. Start with an upcoming event or join the chapter mailing list. Companies interested in supporting student engineers can also connect with our corporate team. View Upcoming Events → Join ASME OSU Interested in partnering with the chapter? Explor…",
+          "snippet": "Your Next Step See what ASME OSU is like for yourself. Start with an upcoming event or join the chapter mailing list. Companies interested in supporting student engineers can also connect with our corporate team. Join ASME View Upcoming Events → Interested in partnering with the chapter? Explore…",
           "keywords": [
             "see",
             "what",
@@ -858,19 +855,32 @@
         "Our Sponsors",
         "Pratt & Whitney | An RTX Business",
         "PPG",
-        "HRST, Inc.",
+        "Featured Sponsors",
         "OSU College of Engineering",
         "ExxonMobil",
         "LyondellBasell",
-        "CMTA",
         "Caterpillar",
         "ASME Sections",
         "R.R.I.C. Associates",
+        "HRST, Inc.",
+        "CMTA",
         "Company Partners",
         "Interested in sponsoring ASME OSU?"
       ],
-      "text": "Corporate Partners Our Sponsors & Partners ASME OSU is grateful for the companies and organizations that support our student chapter, professional development events, technical programming, and community-building opportunities. Primary Supporters Our Sponsors These organizations directly fund and support the ASME OSU chapter, making our events and programming possible. Brutus Sponsor Pratt & Whitney | An RTX Business Supporting ASME OSU through recruiting events, info sessions, and chapter sponsorship. Brutus Sponsor PPG A leading Brutus-level contributor supporting ASME OSU student programming, professional development, and chapter initiatives. Featured Sponsors HRST, Inc. Supporting ASME OSU student programming and professional development. OSU College of Engineering Providing resources and support to help ASME OSU deliver professional development and technical programming. ExxonMobil Supporting ASME OSU student programming, professional development, and connections to the energy industry. LyondellBasell Supporting ASME OSU student programming, professional development, and connections to the chemicals and manufacturing industries. CMTA Supporting ASME OSU student programming, professional development, and connections to high-performance building engineering. Caterpillar Supporting ASME OSU student programming and professional development. ASME Sections Connecting our chapter with the broader ASME network of engineers, resources, and national competitions. R.R.I.C. Associates A family-owned CNC machinery specialist with 35+ years of manufacturing industry experience. Industry Partners Company Partners These companies engage with our members through info sessions, recruiting events, technical talks, and networking opportunities. NASA Ford Honeywell Timken CDM Smith Energy Infrastructure Council U.S. Navy Honda GE Aerospace MathWorks M.C. Dean Priority Designs General Motors SpaceX GE Vernova Lincoln Electric Young Pipeline Professionals USA TSMC Partner With Us Interested in sponsoring ASME OSU? Connect with our chapter to support student engineers, attend events, and build relationships with future mechanical engineering professionals. View Sponsorship Tiers →",
-      "sections": []
+      "text": "Corporate Partners Our Sponsors & Partners ASME OSU is grateful for the companies and organizations that support our student chapter, professional development events, technical programming, and community-building opportunities. Primary Supporters Our Sponsors These organizations directly fund and support the ASME OSU chapter, making our events and programming possible. Brutus Sponsor Pratt & Whitney | An RTX Business Supporting ASME OSU through recruiting events, info sessions, and chapter sponsorship. Brutus Sponsor PPG A leading Brutus-level contributor supporting ASME OSU student programming, professional development, and chapter initiatives. Featured Sponsors OSU College of Engineering Block O sponsor About OSU College of Engineering Providing resources and support to help ASME OSU deliver professional development and technical programming. ExxonMobil Buckeye sponsor About ExxonMobil Supporting ASME OSU student programming, professional development, and connections to the energy industry. LyondellBasell Buckeye sponsor About LyondellBasell Supporting ASME OSU student programming, professional development, and connections to the chemicals and manufacturing industries. Caterpillar Scarlet sponsor About Caterpillar Supporting ASME OSU student programming and professional development. ASME Sections Scarlet sponsor About ASME Sections Connecting our chapter with the broader ASME network of engineers, resources, and national competitions. R.R.I.C. Associates Scarlet sponsor About R.R.I.C. Associates A family-owned CNC machinery specialist with 35+ years of manufacturing industry experience. HRST, Inc. Gray sponsor About HRST, Inc. Supporting ASME OSU student programming and professional development. CMTA Gray sponsor About CMTA Supporting ASME OSU student programming, professional development, and connections to high-performance building engineering. Industry Partners Company Partners These companies engage with our members through info sessions, recruiting events, technical talks, and networking opportunities. NASA Ford Honeywell Timken CDM Smith Energy Infrastructure Council U.S. Navy Honda GE Aerospace MathWorks M.C. Dean Priority Designs General Motors SpaceX GE Vernova Lincoln Electric Young Pipeline Professionals USA TSMC Partner With Us Interested in sponsoring ASME OSU? Connect with our chapter to support student engineers, attend events, and build relationships with future mechanical engineering professionals. View Sponsorship Tiers →",
+      "sections": [
+        {
+          "id": "sponsors:#featured-sponsors",
+          "pageId": "sponsors",
+          "selector": "#featured-sponsors",
+          "title": "Featured Sponsors",
+          "snippet": "Primary Supporters Our Sponsors These organizations directly fund and support the ASME OSU chapter, making our events and programming possible. Brutus Sponsor Pratt & Whitney | An RTX Business Supporting ASME OSU through recruiting events, info sessions, and chapter sponsorship. Brutus Sponsor PPG …",
+          "keywords": [
+            "featured",
+            "sponsors"
+          ]
+        }
+      ]
     },
     {
       "id": "sponsorship",
@@ -893,7 +903,7 @@
         "Ready to contribute?",
         "Become a Sponsor"
       ],
-      "text": "Partner With ASME OSU Sponsor the next generation of mechanical engineers. Corporate sponsorship helps ASME OSU host professional development events, company info sessions, technical programming, and student leadership opportunities across the year. Contact ASME OSU → 466+ student members 25+ events each year 20+ company partners Why Sponsor Connect directly with motivated engineering students. ASME OSU gives companies a direct line to mechanical engineering students actively seeking internships, full-time roles, technical insight, mentorship, and professional connections. Recruiting Access Meet students through info sessions, networking events, resume-focused programming, and chapter meetings throughout the year. Brand Visibility Showcase your company to one of Ohio State's most active engineering student communities — on our website, newsletter, and at events. Student Development Support technical growth, professional development, leadership, and outreach opportunities that directly benefit our members. Partner Testimonials What Our Partners Say Hear from industry partners who work with ASME at Ohio State. Our numbers of Mechanical Engineer applications were significantly up this year. Read full testimonialShow less Thank you for all the work you did in preparation for the ASME Info Session. We were well informed of all the necessary details, which prepared us to have an excellent evening with the students. I will share that our numbers of Mechanical Engineer applications were significantly up this year in comparison to my prior 5 years of recruiting. ExxonMobil Representative We really appreciated their engagement. We would love to come back for another event. Read full testimonialShow less Thank you again for having us. It was great getting to talk with folks and we really appreciated their engagement. We would love to come back for another event. Caterpillar Representative I was highly impressed by the insightful questions and the overall enthusiasm. Read full testimonialShow less It was a pleasure connecting with the students at The Ohio State during the career week. I was highly impressed by the accomplishments, the level of engagement, the insightful questions and the overall enthusiasm from both the ASME and the MSE club. I would like to extend my thanks to you all for your hard work in coordinating, setting up and promoting this event on campus. Everything went smoothly. TSMC Representative Investment Levels Sponsorship Tiers All tiers are annual. Custom arrangements including equipment donations, project funding, and multi-year partnerships are always welcome. See our current sponsors → Gray $250 Logo on ASME website Logo in email newsletter Certificate of sponsorship Scarlet $500 Logo on ASME website Logo in email newsletter Certificate of sponsorship Full resume book access Buckeye $1,000 Logo on ASME website Logo in email newsletter Social media post (1×) Sponsored info session Priority job posting Company tour opportunity Block O $2,500 Top website placement Featured newsletter logo Premier banner placement Named award or scholarship Custom workshop Exec lunch with reps Brutus $5,000 Exclusive top website spot Newsletter feature article Networking Night title sponsor Dedicated recruiting pipeline First right of refusal All Block O benefits Custom Let's Talk Design challenge sponsorship Equipment / tool donations Multi-year partnership rates Project or capstone funding Conference travel support Fully in-kind contributions One-time support Ready to contribute? Use our secure Zeffy form to help fund ASME OSU's 2026–2027 student programming. Open donation form Zeffy checkout tipUnselect “Donate to Zeffy” and enter $0 for its optional contribution. Start The Conversation Become a Sponsor Fill out this quick form and our team will reach out within 2–3 business days to discuss partnership opportunities. Company Name * Contact Name * Your Email Address * Sponsorship Tier of Interest — Select a tier — Gray — $250 Scarlet — $500 Buckeye — $1,000 Block O — $2,500 Brutus — $5,000 Custom / Let's Talk Brief Message (Optional) Open email draft →",
+      "text": "Partner With ASME OSU Sponsor the next generation of mechanical engineers. Corporate sponsorship helps ASME OSU host professional development events, company info sessions, technical programming, and student leadership opportunities across the year. Contact ASME OSU → 466+ student members 25+ events each year 20+ company partners Why Sponsor Connect directly with motivated engineering students. ASME OSU gives companies a direct line to mechanical engineering students actively seeking internships, full-time roles, technical insight, mentorship, and professional connections. Recruiting Access Meet students through info sessions, networking events, resume-focused programming, and chapter meetings throughout the year. Brand Visibility Showcase your company to one of Ohio State's most active engineering student communities — on our website, newsletter, and at events. Student Development Support technical growth, professional development, leadership, and outreach opportunities that directly benefit our members. Partner Testimonials What Our Partners Say Hear from industry partners who work with ASME at Ohio State. Our numbers of Mechanical Engineer applications were significantly up this year. Read full testimonialShow less Thank you for all the work you did in preparation for the ASME Info Session. We were well informed of all the necessary details, which prepared us to have an excellent evening with the students. I will share that our numbers of Mechanical Engineer applications were significantly up this year in comparison to my prior 5 years of recruiting. ExxonMobil Representative We really appreciated their engagement. We would love to come back for another event. Read full testimonialShow less Thank you again for having us. It was great getting to talk with folks and we really appreciated their engagement. We would love to come back for another event. Caterpillar Representative I was highly impressed by the insightful questions and the overall enthusiasm. Read full testimonialShow less It was a pleasure connecting with the students at The Ohio State during the career week. I was highly impressed by the accomplishments, the level of engagement, the insightful questions and the overall enthusiasm from both the ASME and the MSE club. I would like to extend my thanks to you all for your hard work in coordinating, setting up and promoting this event on campus. Everything went smoothly. TSMC Representative Investment Levels Sponsorship Tiers All tiers are annual. Custom arrangements including equipment donations, project funding, and multi-year partnerships are always welcome. See our current sponsors → Gray $250 Logo on ASME website Logo in email newsletter Certificate of sponsorship Scarlet $500 Logo on ASME website Logo in email newsletter Certificate of sponsorship Full resume book access Buckeye $1,000 Logo on ASME website Logo in email newsletter Social media post (1×) Sponsored info session Priority job posting Company tour opportunity Block O $2,500 Top website placement Featured newsletter logo Premier banner placement Named award or scholarship Custom workshop Exec lunch with reps Brutus $5,000 Exclusive top website spot Newsletter feature article Networking Night title sponsor Dedicated recruiting pipeline First right of refusal All Block O benefits Custom Let's Talk Design challenge sponsorship Equipment / tool donations Multi-year partnership rates Project or capstone funding Conference travel support Fully in-kind contributions One-time support Ready to contribute? Use our secure Zeffy form to help fund ASME OSU's 2026–2027 student programming. Open donation form Zeffy checkout tipUnselect “Donate to Zeffy” and enter $0 for its optional contribution. Start The Conversation Become a Sponsor Fill out this quick form and our team will reach out within 2–3 business days to discuss partnership opportunities. Company Name Contact Name Your Email Address Sponsorship Tier of Interest — Select a tier — Gray — $250 Scarlet — $500 Buckeye — $1,000 Block O — $2,500 Brutus — $5,000 Custom / Let's Talk Brief Message (Optional) Open email draft →",
       "sections": [
         {
           "id": "sponsorship:[data-gearly='sponsor-benefits']",

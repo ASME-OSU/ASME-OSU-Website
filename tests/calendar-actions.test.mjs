@@ -230,3 +230,46 @@ test('the calendar-file option says it also opens the device\'s own calendar app
     assert.equal(document.querySelector('.acp-add-cal [data-calendar="google"] .acp-add-cal-option-note'), null);
   } finally { dom.window.close(); }
 });
+
+test('tabbing out of an open menu closes it; opening another menu keeps that one open', async () => {
+  const { dom, document } = await load(calendarPage);
+  try {
+    const [first, second] = document.querySelectorAll('.acp-add-cal');
+    first.querySelector('.acp-add-cal-more').click();
+    first.querySelectorAll('.acp-add-cal-option')[1].focus();
+    assert.equal(first.querySelector('.acp-add-cal-more').getAttribute('aria-expanded'), 'true', 'moving inside the menu keeps it open');
+    second.querySelector('.acp-add-cal-more').focus();
+    assert.equal(first.querySelector('.acp-add-cal-more').getAttribute('aria-expanded'), 'false');
+    assert.equal(first.querySelector('.acp-add-cal-menu').hidden, true);
+    first.querySelector('.acp-add-cal-more').click();
+    second.querySelector('.acp-add-cal-more').click();
+    assert.equal(second.querySelector('.acp-add-cal-menu').hidden, false);
+  } finally { dom.window.close(); }
+});
+
+test('the full calendar starts closed behind the first control in its card', async () => {
+  const { dom, document } = await load(calendarPage);
+  try {
+    const card = document.querySelector('.acp-cal-card');
+    const button = card.querySelector('.acp-cal-open');
+    assert.equal(card.querySelector('a, button, summary'), button, 'Gearly focuses the first control');
+    assert.equal(card.classList.contains('is-calendar-closed'), true);
+    assert.equal(button.getAttribute('aria-expanded'), 'false');
+    button.click();
+    assert.equal(card.classList.contains('is-calendar-closed'), false);
+    assert.equal(button.getAttribute('aria-expanded'), 'true');
+  } finally { dom.window.close(); }
+});
+
+test('Home hides a featured description that only repeats the title', async () => {
+  const markup = ['asmeFeaturedTitle', 'asmeFeaturedDescription', 'asmeFeaturedDate', 'asmeFeaturedLocation'].map(id => `<p id="${id}"></p>`).join('');
+  const original = { title: events[0].title, description: events[0].description };
+  try {
+    for (const [title, description, hidden] of [['ASME ice skating event', 'Ice Skating', true], ['ASME ice skating event', 'Ice skating at 5 PM', false]]) {
+      Object.assign(events[0], { title, description });
+      const { dom, document } = await load(markup, { url: 'https://org.osu.edu/asme/' });
+      assert.equal(document.getElementById('asmeFeaturedDescription').hidden, hidden, description);
+      dom.window.close();
+    }
+  } finally { Object.assign(events[0], original); }
+});

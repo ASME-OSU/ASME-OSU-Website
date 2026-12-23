@@ -6,8 +6,8 @@ import { JSDOM } from 'jsdom';
 const html = fs.readFileSync('Join Page.html', 'utf8');
 const script = fs.readFileSync('Join Page Integration.js', 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
-function setup(fetch, fastTimeout = false) {
-  const dom = new JSDOM(html, { url: 'https://org.osu.edu/asme/join/', runScripts: 'outside-only' });
+function setup(fetch, fastTimeout = false, { hash = '', page = html } = {}) {
+  const dom = new JSDOM(page, { url: 'https://org.osu.edu/asme/join/' + hash, runScripts: 'outside-only' });
   const w = dom.window;
   w.fetch = fetch;
   w.HTMLElement.prototype.scrollIntoView = () => {};
@@ -21,6 +21,8 @@ function setup(fetch, fastTimeout = false) {
   for (const [name, value] of Object.entries({ FIRSTNAME: 'Test', LASTNAME: 'Member', OSU_NUMBER: 'test.1', EMAIL: 'test.1@osu.edu', GRADUATION_YEAR: '2028' })) form.elements.namedItem(name).value = value;
   return { dom, w, form, button: form.querySelector('button'), status: w.document.querySelector('#asmeNewsletterStatus'), submit() { return form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); } };
 }
+const openSteps = w => [...w.document.querySelectorAll('[data-join-step][data-open="true"]')].map(card => card.dataset.joinStep);
+const toggle = (w, step) => w.document.querySelector(`[data-join-step="${step}"] .join-step-toggle`);
 test('confirmed acceptance stays inline and advances the existing wrapper once', async () => {
   let calls = 0;
   const s = setup(async (url, options) => {
@@ -42,6 +44,9 @@ test('confirmed acceptance stays inline and advances the existing wrapper once',
   assert.equal(s.form.hasAttribute('target'), false);
   assert.equal(s.w.document.querySelector('#joinNewsletterStep').classList.contains('is-complete'), true);
   assert.equal(s.w.document.activeElement.id, 'joinGroupMeButton');
+  assert.deepEqual(openSteps(s.w), ['groupme']);
+  assert.equal(s.w.document.querySelector('#joinNewsletterStep small').textContent, 'Signed up');
+  assert.match(s.w.document.querySelector('#joinStepsStatus').textContent, /signed up/);
   s.submit();
   assert.equal(calls, 1);
   s.dom.window.close();
@@ -131,7 +136,7 @@ test('confirmation keeps focus on another control when users leave the form whil
   try {
     s.button.focus();
     s.submit();
-    const movedFocus = s.w.document.getElementById('joinGroupMeProgress');
+    const movedFocus = s.w.document.querySelector('#asme-groupme-return .join-step-toggle');
     movedFocus.focus();
     finish({ ok: true, json: async () => ({ success: true }) });
     await tick();
@@ -158,5 +163,56 @@ test('signup still completes when analytics is missing or throws', async () => {
   s.w.gaplusu = () => { throw new Error('blocked'); };
   s.submit(); await tick();
   assert.match(s.status.className, /--success/);
+  s.dom.window.close();
+});
+
+test('steps are written open, closed by the script, and never locked shut', () => {
+  const before = new JSDOM(html).window.document;
+  assert.equal(before.querySelectorAll('.join-step-toggle[aria-expanded="true"]').length, 3);
+  assert.equal(before.querySelector('[data-open]'), null);
+  for (const card of before.querySelectorAll('[data-join-step]')) {
+    assert.equal(card.querySelector('a[href],button,input'), card.querySelector('.join-step-toggle'), 'the row comes first in its card');
+  }
+  const { w, dom } = setup(async () => {});
+  assert.deepEqual(openSteps(w), ['newsletter']);
+  toggle(w, 'groupme').click();
+  assert.deepEqual(openSteps(w), ['groupme']);
+  assert.equal(toggle(w, 'newsletter').getAttribute('aria-expanded'), 'false');
+  toggle(w, 'welcome').click();
+  assert.deepEqual(openSteps(w), ['welcome']);
+  assert.match(toggle(w, 'welcome').textContent, /Unlocks after GroupMe/);
+  toggle(w, 'welcome').click();
+  assert.deepEqual(openSteps(w), []);
+  dom.window.close();
+});
+for (const [hash, step] of [['#newsletter-signup', 'newsletter'], ['#joinGroupMeStep', 'groupme'], ['#joinGroupMeButton', 'groupme'], ['#asme-groupme-return', 'welcome'], ['#unknown', 'newsletter']]) {
+  test(`an address ending in ${hash} opens the ${step} step`, () => {
+    const { w, dom } = setup(async () => {}, false, { hash });
+    assert.deepEqual(openSteps(w), [step]);
+    dom.window.close();
+  });
+}
+test('the welcome step opens once the celebration script unlocks it', async () => {
+  const { w, dom } = setup(async () => {});
+  toggle(w, 'groupme').click();
+  w.document.querySelector('#joinGroupMeButton').focus();
+  const card = w.document.querySelector('#asme-groupme-return');
+  card.querySelector('.asme-return-confirm').disabled = false;
+  card.classList.add('is-ready');
+  // celebration.js redraws this row with its own words
+  w.document.querySelector('#joinWelcomeProgress small').textContent = 'Your Buckeye keepsake';
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.deepEqual(openSteps(w), ['welcome']);
+  assert.match(toggle(w, 'welcome').textContent, /Ready for you/);
+  assert.equal(w.document.activeElement, card.querySelector('.asme-return-confirm'));
+  dom.window.close();
+});
+test('the earlier page markup, without step rows, still signs up', async () => {
+  const old = new JSDOM(html);
+  old.window.document.querySelectorAll('.join-step-head').forEach(row => row.remove());
+  const s = setup(async () => ({ ok: true, json: async () => ({ success: true }) }), false, { page: old.serialize() });
+  s.submit(); await tick();
+  assert.match(s.status.className, /--success/);
+  assert.equal(s.w.document.querySelector('[data-open]'), null);
   s.dom.window.close();
 });

@@ -316,3 +316,45 @@ test('late header CSS recovers the CMS fallback without reloading or duplicating
     assert.equal(s.d.querySelector('.asme-hd-menu-toggle').getAttribute('aria-expanded'),'true');
   } finally {s.close();}
 });
+
+test('only Join leaves the desktop row, and the logo is named by its visible words',()=>{
+  const s=setup();
+  try {
+    assert.deepEqual([...s.d.querySelectorAll('.asme-hd-item--menu-only')].map(x=>x.textContent),['Join']);
+    assert.match(css,/@media \(min-width:1200px\) \{[^@]*\.asme-hd-item--menu-only \{display:none;\}/);
+    const brand=s.d.querySelector('.asme-hd-brand');
+    assert.equal(brand.getAttribute('aria-label'),'ASME at Ohio State, home');
+    assert.equal(brand.getAttribute('aria-current'),'page');
+    assert.equal(s.d.querySelector('.asme-hd-join').hasAttribute('aria-current'),false);
+  } finally {s.close();}
+});
+test('on the Join page the Join button marks the page and goes to the form',()=>{
+  const s=setup({url:'https://org.osu.edu/asme/join/',prepare(d){
+    d.querySelector('[aria-current="page"]').removeAttribute('aria-current');
+    const form=d.createElement('div');form.id='newsletter-signup';form.scrollIntoView=()=>{form.dataset.scrolled='true';};d.querySelector('main').append(form);
+  }});
+  try {
+    const join=s.d.querySelector('.asme-hd-join');
+    assert.equal(join.getAttribute('href'),'#newsletter-signup');
+    assert.equal(join.getAttribute('aria-current'),'page');
+    // Join Page Integration.js opens the linked step on hashchange.
+    let opened='';s.d.defaultView.addEventListener('hashchange',()=>{opened=s.d.defaultView.location.hash;});
+    join.click();
+    assert.equal(opened,'#newsletter-signup');
+    assert.equal(s.d.activeElement.id,'newsletter-signup');
+    assert.equal(s.d.activeElement.dataset.scrolled,'true');
+  } finally {s.close();}
+});
+test('a desktop dropdown closes when focus moves past its last link',()=>{
+  const s=setup({prepare(d){d.defaultView.matchMedia=()=>({matches:false,addEventListener(){}});}});
+  try {
+    s.d.querySelector('.asme-hd-menu-toggle').click(); // jsdom shows the links only with the menu open
+    const trigger=s.d.querySelector('[aria-controls="asme-header-corporate"]');
+    trigger.click();
+    const links=s.d.querySelectorAll('#asme-header-corporate a');
+    links[0].focus();links[1].focus();
+    assert.equal(trigger.getAttribute('aria-expanded'),'true');
+    s.d.querySelector('.asme-hd-brand').focus();
+    assert.equal(trigger.getAttribute('aria-expanded'),'false');
+  } finally {s.close();}
+});

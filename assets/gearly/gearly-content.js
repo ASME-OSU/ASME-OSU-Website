@@ -33,9 +33,9 @@
       var years = heading.match(/(\d{4})\s*[–—-]\s*(\d{4})/);
       if (!years) return null;
       var officers = Array.from(element.querySelectorAll('.lb-grid > article.leader-card, .team-grid > article.team-person')).map(function (card) {
-        var roleElement = card.querySelector('.team-role, h3');
+        var roleElement = card.querySelector('.team-role') || card.querySelector('h3');
         var role = clean(roleElement?.getAttribute('aria-label') || roleElement?.textContent);
-        var name = clean(card.querySelector('.officer-name, h4')?.textContent);
+        var name = clean((card.querySelector('.officer-name') || card.querySelector('h4'))?.textContent);
         if (!role || !name) return null;
         var officer = { role: role, roleId: roleFor(role, roles), name: name };
         if (current) {

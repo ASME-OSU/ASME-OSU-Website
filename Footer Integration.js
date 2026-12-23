@@ -316,9 +316,10 @@
   }
 
   function prepareBlogArchive() {
-    var main = document.body.classList.contains('blog') && document.querySelector('main');
+    var list = document.body.classList;
+    var main = (list.contains('blog') || list.contains('search')) && document.querySelector('main');
     if (!main) return;
-    if (!main.querySelector('h1')) {
+    if (list.contains('blog') && !main.querySelector('h1')) {
       var intro = document.createElement('header');
       intro.className = 'asme-blog-intro';
       var title = document.createElement('h1');
@@ -345,6 +346,39 @@
     });
   }
 
+  // A post's header image is often the same flyer its text shows again.
+  // Hide the header copy when both come from one uploaded file.
+  function hideRepeatedPostImage() {
+    if (!document.body.classList.contains('single-post')) return;
+    var header = document.querySelector('article .featured-image');
+    var image = header && header.querySelector('img');
+    if (!image) return;
+    function file(img) { return (img.getAttribute('src') || '').split('?')[0].replace(/-\d+x\d+(?=\.[a-z]+$)/i, ''); }
+    var repeated = Array.prototype.some.call(document.querySelectorAll('article .entry-content img'), function (img) {
+      return file(img) === file(image);
+    });
+    header.classList.toggle('is-repeated', repeated);
+  }
+
+  // Say when a link opens a new tab. Added here, not in each page, so the
+  // phrase stays out of the page text Gearly searches.
+  function announceNewTabs() {
+    document.querySelectorAll('.entry-content a[target="_blank"]').forEach(function (link) {
+      var label = link.getAttribute('aria-label');
+      if (/new (tab|window)/i.test(link.textContent + ' ' + (label || ''))) return;
+      if (label) {
+        link.setAttribute('aria-label', label + ' (opens in a new tab)');
+        return;
+      }
+      var named = link.textContent.trim() || Array.prototype.some.call(link.querySelectorAll('img[alt]'), function (img) { return img.alt.trim(); });
+      if (!named) return;
+      var note = document.createElement('span');
+      note.className = 'asme-sr-only';
+      note.textContent = ' (opens in a new tab)';
+      link.appendChild(note);
+    });
+  }
+
   // Upgrade the existing CMS hero in place. The authored Home template matches
   // these values too; neither delivery path replaces slides or their controls.
   function refineHomeHero() {
@@ -363,12 +397,12 @@
     var subtitle = hero.querySelector('.ah-sub');
     if (subtitle) subtitle.textContent = 'Ohio State’s student chapter for company talks, workshops, and socials.';
     var events = hero.querySelector('.ah-btns .ah-btn-o');
-    if (events) events.textContent = 'Events';
+    if (events) events.textContent = 'See events';
     var awardLabel = hero.querySelector('[data-spotlight-slide="0"] .ah-badge-label');
     if (awardLabel) awardLabel.remove();
   }
 
-  // Page not found: send common guessed addresses (/gallery/, /events/ …) to
+  // Page not found, and a search with no results: send common guessed addresses (/gallery/, /events/ …) to
   // the real page, and otherwise replace the theme's bare "Oops!" message
   // with a branded panel of the main destinations.
   var NOT_FOUND_REDIRECTS = {
@@ -393,20 +427,21 @@
   }
 
   function improveNotFoundPage() {
-    if (!document.body || !document.body.classList.contains('error404')) return;
-    if (notFoundRedirect()) return;
+    var emptySearch = document.body && document.body.classList.contains('search-no-results');
+    if (!emptySearch && !(document.body && document.body.classList.contains('error404'))) return;
+    if (!emptySearch && notFoundRedirect()) return;
     var article = document.querySelector('#main .inside-article');
     var content = article && article.querySelector('.entry-content');
     if (!article || !content || article.classList.contains('asme-not-found')) return;
     article.classList.add('asme-not-found');
     var heading = article.querySelector('.entry-title');
-    if (heading) heading.textContent = 'We couldn’t find that page.';
+    if (heading) heading.textContent = emptySearch ? 'No results for that search.' : 'We couldn’t find that page.';
     var eyebrow = document.createElement('span');
     eyebrow.className = 'asme-not-found-eyebrow';
-    eyebrow.textContent = 'Error 404 · Page not found';
+    eyebrow.textContent = emptySearch ? 'Search · Nothing found' : 'Error 404 · Page not found';
     if (heading && heading.parentNode) heading.parentNode.insertBefore(eyebrow, heading);
     var intro = content.querySelector(':scope > p');
-    if (intro) intro.textContent = 'The link may be old or mistyped. Try one of these pages, or search the site below.';
+    if (intro) intro.textContent = emptySearch ? 'Try a shorter or different word below, or start from one of these pages.' : 'The link may be old or mistyped. Try one of these pages, or search the site below.';
     var links = [
       ['Home', '', 'Start at the chapter homepage', '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>'],
       ['Events', 'calendar/', 'See what is coming up next', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>'],
@@ -437,6 +472,8 @@
     setupSkipLink();
     removeEmptySponsorLinks();
     prepareBlogArchive();
+    hideRepeatedPostImage();
+    announceNewTabs();
     window.setTimeout(normalizeFooterSpacing, 0);
     // The footer tags reveals on DOMContentLoaded, which fires after this
     // deferred script runs, so wait for it (or for load, if it has passed).

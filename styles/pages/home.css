@@ -228,13 +228,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex: 0 0 68px;
-  width: 68px;
-  height: 68px;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
   padding: 0;
   margin: 0;
   border-radius: 50%;
-  background-color: rgba(255,255,255,.065);
+  background-color: rgba(6,16,35,.38); /* keeps the labels readable over every photo */
   background-image: linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.012));
   border: 1px solid rgba(255,255,255,.32);
   -webkit-backdrop-filter: blur(3px) saturate(1.15);
@@ -246,17 +246,18 @@
   display: block;
   font-weight: 700;
   font-size: 20px;
-  line-height: 1.25;
+  line-height: 1.15;
 }
 
 .asme-home .ah-stat-l {
   letter-spacing: 0;
-  margin-top: 2px;
+  margin-top: 1px;
   text-align: center;
-  text-transform: uppercase;
+  text-transform: none;
   word-spacing: normal;
-  font-size: 8px;
-  line-height: 1.5;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .asme-home .ah-hero-right {
@@ -309,16 +310,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 118px;
-  height: 118px;
+  flex: 0 0 auto;
+  width: 88px;
+  height: 88px;
   background: rgba(255,255,255,0.12);
   border: 1px solid rgba(255,255,255,0.22);
-  border-radius: 28px;
+  border-radius: 24px;
 }
 
 .asme-home .ah-career-guide-icon>svg {
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   fill: none;
   stroke: var(--asme-c-on-accent);
   stroke-width: 1.7;
@@ -328,7 +330,7 @@
 
 .asme-home .ah-badge-label {
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 1.4px;
@@ -343,7 +345,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
 
 .asme-home .ah-career-guide-copy {
   max-width: 245px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
   text-align: center;
 }
@@ -352,13 +354,16 @@ html body #page .entry-content .asme-home .ah-btn-o {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 15px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 9px 16px;
+  white-space: nowrap;
   background: var(--asme-c-on-accent);
   border: 0;
   border-radius: 999px;
   box-shadow: none;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1;
   text-decoration: none;
 }
@@ -371,7 +376,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
 .asme-home .ah-spotlight-dots {
   display: flex;
   justify-content: center;
-  margin-top: 10px;
+  margin-top: 0;
   align-items: center;
 }
 
@@ -485,7 +490,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
   min-width: 0;
 }
 
-.asme-home>div:nth-child(3)>div:nth-child(5)>h2:nth-child(2) {
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>h2.ah-section-title {
   overflow-wrap: anywhere;
   font-size: clamp(32px,3.2vw,48px);
   margin: 0;
@@ -507,8 +512,8 @@ html body #page .entry-content .asme-home .ah-btn-o {
   margin: 18px 0 0;
 }
 
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(1),
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(3) {
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedDate,
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedLocation {
   -webkit-backdrop-filter: blur(12px) saturate(135%);
   display: inline-flex;
   align-items: center;
@@ -531,9 +536,9 @@ html body #page .entry-content .asme-home .ah-btn-o {
   backdrop-filter: none;
 }
 
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(1)::before,
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(1):hover::before,
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(1):focus-visible::before {
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedDate::before,
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedDate:hover::before,
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedDate:focus-visible::before {
   mask: url(data:image/svg+xml,%3Csvg\ xmlns=\'http://www.w3.org/2000/svg\'\ viewBox=\'0\ 0\ 24\ 24\'%3E%3Cg\ fill=\'none\'\ stroke=\'black\'\ stroke-width=\'2\'%3E%3Ccircle\ cx=\'12\'\ cy=\'12\'\ r=\'9\'/%3E%3Cpath\ d=\'M12\ 6v6l5\ 3\'/%3E%3C/g%3E%3C/svg%3E)center/contain no-repeat;
   color: var(--asme-c-accent);
   font-size: 14px;
@@ -547,9 +552,9 @@ html body #page .entry-content .asme-home .ah-btn-o {
   background: var(--event-accent);
 }
 
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(3)::before,
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(3):hover::before,
-.asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(3):focus-visible::before {
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedLocation::before,
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedLocation:hover::before,
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedLocation:focus-visible::before {
   -webkit-mask-position-x: center;
   -webkit-mask-position-y: center;
   mask-size: contain;
@@ -585,14 +590,13 @@ html body #page .entry-content .asme-home .ah-btn-o {
   z-index: 2;
   min-width: 168px;
   flex: 0 0 auto;
-  background: linear-gradient(165deg,#ce1236,#ba0c2f);
-  border: 1px solid #df2447;
-  color: var(--asme-c-on-accent);
-  box-shadow: 0 6px 18px rgb(130 5 30/18%);
+  background: var(--asme-c-surface);
+  border: 1px solid var(--asme-c-accent-text);
+  color: var(--asme-c-accent-text);
 }
 
 .asme-home .ah-featured-button:hover {
-  background-image: linear-gradient(165deg,rgb(223,25,62),rgb(197,13,50));
+  background: var(--asme-c-chip);
 }
 
 .asme-home .ah-about {
@@ -621,7 +625,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
   text-align: left;
 }
 
-.asme-home>div:nth-child(4)>div:nth-child(1)>h2:nth-child(2) {
+.asme-home>div.ah-about>div.ah-about-text>h2.ah-section-title {
   grid-column: 1;
   grid-row: 2;
   text-align: left;
@@ -632,11 +636,11 @@ html body #page .entry-content .asme-home .ah-btn-o {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 850;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
 }
@@ -650,9 +654,18 @@ html body #page .entry-content .asme-home .ah-btn-o {
   max-height: none;
 }
 
-.asme-home>h2:nth-child(5),
-.asme-home>div:nth-child(7)>div:nth-child(1)>h2:nth-child(2) {
+.asme-home>h2.ah-section-title,
+.asme-home>div.ah-calendar-section>div.ah-calendar-heading>h2.ah-section-title {
   margin: 0 0 16px;
+  font-size: var(--asme-text-2xl);
+}
+
+.asme-home>h2.ah-section-title {
+  margin-top: 32px;
+}
+
+.asme-home>div.ah-calendar-section>div.ah-calendar-heading>h2.ah-section-title {
+  margin-bottom: 8px;
 }
 
 .asme-home .ah-cards-grid {
@@ -684,7 +697,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
 
 .asme-home .ah-card>h3 {
   margin: 0 0 12px;
-  font-size: 28px;
+  font-size: var(--asme-text-xl);
   line-height: 1.15;
 }
 
@@ -705,6 +718,17 @@ html body #page .entry-content .asme-home .ah-btn-o {
 
 .asme-home .ah-card-button:hover {
   background: var(--osu-scarlet-dark);
+}
+
+/* One scarlet button per screen: Join ASME. The other two are outlines. */
+.asme-home .ah-card-button.ah-card-button--outline {
+  background: transparent;
+  border: 1px solid var(--asme-c-accent-text);
+  color: var(--asme-c-accent-text);
+}
+
+.asme-home .ah-card-button.ah-card-button--outline:hover {
+  background: var(--asme-c-chip);
 }
 
 .asme-home .ah-calendar-section {
@@ -770,7 +794,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
   color: var(--asme-c-muted)!important;
 }
 
-.asme-home>div:nth-child(3)>div:nth-child(5)>h2:nth-child(2) {
+.asme-home>div.ah-featured-event>div.ah-featured-event-copy>h2.ah-section-title {
   font-weight: 400!important;
   color: var(--event-text)!important;
 }
@@ -783,9 +807,9 @@ html body #page .entry-content .asme-home .ah-btn-o {
   transform: translateY(-2px)!important;
 }
 
-.asme-home>div:nth-child(4)>div:nth-child(1)>h2:nth-child(2),
-.asme-home>h2:nth-child(5),
-.asme-home>div:nth-child(7)>div:nth-child(1)>h2:nth-child(2) {
+.asme-home>div.ah-about>div.ah-about-text>h2.ah-section-title,
+.asme-home>h2.ah-section-title,
+.asme-home>div.ah-calendar-section>div.ah-calendar-heading>h2.ah-section-title {
   font-weight: 400!important;
 }
 
@@ -799,17 +823,17 @@ html body #page .entry-content .asme-home .ah-btn-o {
 }
 
 #page .asme-home .ah-status-pill {
-  color: rgba(255,255,255,0.86)!important;
+  color: #fff!important;
 }
 
 #page .asme-home .ah-btn-p:focus-visible,
 #page .asme-home .ah-btn-o:focus-visible {
-  outline: 2px solid #fff!important;
-  outline-offset: 4px!important;
+  outline: 3px solid #fff!important;
+  outline-offset: 3px!important;
 }
 
 #page .asme-home .ah-stat-l {
-  color: rgba(255,255,255,0.55)!important;
+  color: #fff!important;
 }
 
 #page .asme-home .ah-badge-label {
@@ -817,7 +841,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
 }
 
 #page .asme-home .ah-career-guide-copy {
-  color: rgba(255,255,255,0.76)!important;
+  color: #f1f5f9!important;
 }
 
 #page .asme-home .ah-career-guide-link {
@@ -831,19 +855,19 @@ html body #page .entry-content .asme-home .ah-btn-o {
 }
 
 #page .asme-home .ah-eyebrow-dark.ah-featured-eyebrow {
-  font-size: clamp(11px,1.15vw,15px)!important;
+  font-size: clamp(12px,1.15vw,15px)!important;
   font-weight: 600!important;
 }
 
-#page .asme-home>div:nth-child(3)>div:nth-child(5)>h2:nth-child(2) {
+#page .asme-home>div.ah-featured-event>div.ah-featured-event-copy>h2.ah-section-title {
   font-family: var(--asme-font-serif)!important;
   line-height: 1.12!important;
   letter-spacing: -.025em!important;
 }
 
 #page .asme-home .ah-featured-button:focus-visible {
-  outline: 3px solid var(--event-text)!important;
-  outline-offset: 5px!important;
+  outline: 3px solid var(--asme-c-focus)!important;
+  outline-offset: 3px!important;
 }
 
 html body #page .entry-content .asme-home .ah-title {
@@ -856,7 +880,7 @@ html body #page .entry-content .asme-home .ah-btn-o {
   box-sizing: border-box!important;
   padding: 10px 24px!important;
   border-radius: 999px!important;
-  font-size: 15px!important;
+  font-size: 16px!important;
   line-height: 1.2!important;
   font-weight: 700!important;
   min-height: 46px!important;
@@ -884,18 +908,13 @@ html body #page .entry-content .asme-home .ah-featured-button {
     align-items: start;
   }
 
-  .asme-home>div:nth-child(4)>div:nth-child(1)>h2:nth-child(2) {
+  .asme-home>div.ah-about>div.ah-about-text>h2.ah-section-title {
     max-width: 520px;
   }
 
-  .asme-home>h2:nth-child(5),
-  .asme-home>div:nth-child(7)>div:nth-child(1)>h2:nth-child(2) {
-    font-size: 22px;
-  }
-
   .asme-home .ah-card>p {
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
   }
 
 }
@@ -907,7 +926,7 @@ html body #page .entry-content .asme-home .ah-featured-button {
 
   .asme-home .ah-hero-dots,
   .asme-home .ah-spotlight-dots {
-    gap: 8px;
+    gap: 0;
   }
 
 }
@@ -1004,8 +1023,8 @@ html body #page .entry-content .asme-home .ah-featured-button {
   }
 
   .asme-home .ah-status-pill {
-    padding: 6px 10px;
-    font-size: 10px;
+    padding: 6px 11px;
+    font-size: 12px;
   }
 
   .asme-home .ah-btns {
@@ -1089,8 +1108,8 @@ html body #page .entry-content .asme-home .ah-featured-button {
     align-items: center;
   }
 
-  .asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(1),
-  .asme-home>div:nth-child(3)>div:nth-child(5)>div:nth-child(4)>span:nth-child(3) {
+  .asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedDate,
+  .asme-home>div.ah-featured-event>div.ah-featured-event-copy>div.ah-featured-meta>#asmeFeaturedLocation {
     justify-content: center;
   }
 
@@ -1112,7 +1131,7 @@ html body #page .entry-content .asme-home .ah-featured-button {
     margin-bottom: 16px;
   }
 
-  .asme-home>div:nth-child(4)>div:nth-child(1)>p:nth-child(4) {
+  .asme-home>div.ah-about>div.ah-about-text>p:has(>.ah-about-link) {
     text-align: center;
   }
 
@@ -1150,7 +1169,7 @@ html body #page .entry-content .asme-home .ah-featured-button {
 
 }
 
-@media (max-width: 819px) {
+@media (max-width: 699px) {
   .asme-home .ah-cards-grid {
     gap: 22px;
     grid-template-columns: 1fr;
@@ -1195,7 +1214,15 @@ html body #page .entry-content .asme-home .ah-featured-button {
   }
 
   .asme-home .ah-career-guide-icon {
-    margin: 2px auto 14px;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    margin: 0 auto 6px;
+  }
+
+  .asme-home .ah-career-guide-icon>svg {
+    width: 38px;
+    height: 38px;
   }
 
   .asme-home .ah-career-guide-copy {
@@ -1235,6 +1262,10 @@ html body #page .entry-content .asme-home .ah-featured-button {
 @media (min-width: 601px) and (max-width: 768px) {
   .asme-home .ah-about {
     text-align: center;
+  }
+
+  .asme-home .ah-about-link.ah-stable-career-link {
+    margin-inline-start: 8px;
   }
 
 }
@@ -1314,7 +1345,7 @@ html body #page .entry-content .asme-home .ah-featured-button {
 
   .asme-home .ah-status-pill {
     padding: 6px 11px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .asme-home .ah-hero-right {
@@ -1406,14 +1437,14 @@ html body #page .entry-content .asme-home .ah-featured-button {
 
 }
 
-@media (min-width: 820px) {
+@media (min-width: 700px) {
   .asme-home .ah-cards-grid {
     grid-template-columns: repeat(3,minmax(0,1fr));
   }
 
 }
 
-@media (min-width: 820px) and (max-width: 1100px) {
+@media (min-width: 700px) and (max-width: 1100px) {
   .asme-home .ah-cards-grid {
     gap: 14px;
   }
@@ -1449,7 +1480,11 @@ html body #page .entry-content .asme-home .ah-featured-button {
     margin-right: auto;
     margin-left: auto;
     margin-top: 0;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .asme-home .ah-career-guide-copy {
+    margin-top: 8px;
   }
 
   .asme-home .ah-about {
@@ -1510,12 +1545,12 @@ html body #page .entry-content .asme-home .ah-featured-button {
 
 @media (min-width: 1200px) {
   .asme-home .ah-hero-dots {
-    gap: 8px;
-    bottom: 6px;
+    gap: 0;
+    bottom: 0;
   }
 
   .asme-home .ah-spotlight-dots {
-    gap: 8px;
+    gap: 0;
   }
 
 }
@@ -1566,10 +1601,9 @@ html body #page .entry-content .asme-home .ah-featured-button {
     max-width: none;
   }
 
-  .asme-home>h2:nth-child(5) {
+  .asme-home>h2.ah-section-title {
     grid-column: 1/-1;
     min-width: 0;
-    font-size: 36px;
   }
 
   .asme-home .ah-cards-grid,
@@ -1580,7 +1614,8 @@ html body #page .entry-content .asme-home .ah-featured-button {
 
   /* The grid gap already spaces the sections; the stacked layout's margins
      doubled it (41px under "Get Involved", 80px above What's Next). */
-  .asme-home>h2:nth-child(5) {
+  .asme-home>h2.ah-section-title {
+    margin-top: 12px;
     margin-bottom: calc(16px - var(--asme-wide-gap));
   }
 
@@ -1592,12 +1627,8 @@ html body #page .entry-content .asme-home .ah-featured-button {
     margin-top: 0;
   }
 
-  .asme-home>div:nth-child(7)>div:nth-child(1)>h2:nth-child(2) {
-    font-size: 36px;
-  }
-
-  html body #page .entry-content .asme-home>div:nth-child(4)>div:nth-child(1)>p:nth-child(3),
-  html body #page .entry-content .asme-home>div:nth-child(4)>div:nth-child(1)>p:nth-child(4) {
+  html body #page .entry-content .asme-home>div.ah-about>div.ah-about-text>p:not(:has(>.ah-about-link)),
+  html body #page .entry-content .asme-home>div.ah-about>div.ah-about-text>p:has(>.ah-about-link) {
     font-size: 18px!important;
     line-height: 1.65!important;
   }
@@ -1680,8 +1711,8 @@ html body #page .entry-content .asme-home .ah-featured-button {
     background-color: #eef1f6;
   }
 
-  .asme-home>div:nth-child(4)>div:nth-child(1)>p:nth-child(3),
-  .asme-home>div:nth-child(4)>div:nth-child(1)>p:nth-child(4) {
+  .asme-home>div.ah-about>div.ah-about-text>p:not(:has(>.ah-about-link)),
+  .asme-home>div.ah-about>div.ah-about-text>p:has(>.ah-about-link) {
     color: #4b5563;
   }
 
@@ -1711,10 +1742,10 @@ html body #page .entry-content .asme-home .ah-featured-button {
     color: var(--asme-c-muted);
   }
 
-  .asme-home>div:nth-child(4)>div:nth-child(1)>h2:nth-child(2),
-  .asme-home>h2:nth-child(5),
+  .asme-home>div.ah-about>div.ah-about-text>h2.ah-section-title,
+  .asme-home>h2.ah-section-title,
   .asme-home .ah-card>h3,
-  .asme-home>div:nth-child(7)>div:nth-child(1)>h2:nth-child(2) {
+  .asme-home>div.ah-calendar-section>div.ah-calendar-heading>h2.ah-section-title {
     color: var(--asme-c-heading)!important;
   }
 
@@ -1829,8 +1860,8 @@ html body #page .entry-content .asme-home .ah-featured-button {
     background: var(--asme-c-surface);
   }
 
-  .asme-home>div:nth-child(4)>div:nth-child(1)>p:nth-child(3),
-  .asme-home>div:nth-child(4)>div:nth-child(1)>p:nth-child(4) {
+  .asme-home>div.ah-about>div.ah-about-text>p:not(:has(>.ah-about-link)),
+  .asme-home>div.ah-about>div.ah-about-text>p:has(>.ah-about-link) {
     color: #cbd5e1!important;
   }
 
@@ -1934,8 +1965,8 @@ body #page .asme-home .ah-about-text>p:not(:has(>.ah-about-link)) {
   align-self: center!important;
   max-width: 760px!important;
   margin: 0!important;
-  font-size: 14px!important;
-  line-height: 1.58!important;
+  font-size: 16px!important;
+  line-height: 1.6!important;
   text-align: left!important;
 }
 
@@ -1987,8 +2018,8 @@ body #page .asme-home .ah-about-text>p:has(>.ah-about-link) {
 
 @media (max-width: 600px) {
   body #page .asme-home .ah-about-text>p:not(:has(>.ah-about-link)) {
-    font-size: 13px!important;
-    line-height: 1.55!important;
+    font-size: 16px!important;
+    line-height: 1.6!important;
   }
 
 }
@@ -2164,7 +2195,9 @@ html body #page .entry-content .asme-home .ah-upcoming-grid>:is(br, p:empty) {
 
 html body #page .entry-content .asme-home .ah-upcoming-more {
   display: inline-flex !important;
-  margin: 16px 28px 26px !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  margin: 8px 28px 14px !important;
   color: var(--asme-c-link) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -2181,9 +2214,53 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
     padding: 8px 20px 0 !important;
   }
 
-  html body #page .entry-content .asme-home .ah-upcoming-more {
-    margin: 14px 20px 22px !important;
+  .asme-home .ah-calendar-heading {
+    padding: 20px 20px 8px;
   }
+
+  html body #page .entry-content .asme-home .ah-upcoming-more {
+    margin: 6px 20px 12px !important;
+  }
+}
+
+/* The cards' shared styles are sized for the Calendar page's narrow column. */
+html body #page .entry-content .asme-home .acp-event-date span {
+  font-size: 12px !important;
+  letter-spacing: 0.06em !important;
+}
+
+html body #page .entry-content .asme-home .acp-event-copy h3 {
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+}
+
+html body #page .entry-content .asme-home .acp-event-copy p {
+  font-size: 14px !important;
+}
+
+html body #page .entry-content .asme-home .acp-event-copy .acp-event-location {
+  white-space: normal !important;
+}
+
+html body #page .entry-content .asme-home .acp-event-empty {
+  font-size: 16px !important;
+}
+
+/* 44px to press with any pointer, without a larger button. */
+html body #page .entry-content .asme-home .acp-add-cal .acp-add-cal-more::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -6px !important;
+}
+
+html body #page .entry-content .asme-home .acp-add-cal-menu-label,
+html body #page .entry-content .asme-home .acp-add-cal-option .acp-add-cal-option-note {
+  font-size: 12px !important;
+}
+
+html body #page .entry-content .asme-home .acp-add-cal-option {
+  min-height: 44px !important;
+  font-size: 14px !important;
 }
 
 /* WordPress wraps each card's button in its own <p>. That paragraph kept the
@@ -2278,7 +2355,7 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
   }
 
   html body #page .entry-content .asme-home .acp-event-date span {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 
   html body #page .entry-content .asme-home .acp-event-date strong {
@@ -2286,11 +2363,11 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
   }
 
   html body #page .entry-content .asme-home .acp-event-copy h3 {
-    font-size: 18px !important;
+    font-size: 22px !important;
   }
 
   html body #page .entry-content .asme-home .acp-event-copy p {
-    font-size: 13px !important;
+    font-size: 16px !important;
   }
 
   html body #page .entry-content .asme-home .ah-about-link {
@@ -2307,7 +2384,7 @@ html body #page .entry-content .asme-home .ah-upcoming-more:hover {
    reach them. */
 @media (max-width: 599px) {
   html body #page .entry-content .asme-home .ah-hero-dots {
-    bottom: 16px;
+    bottom: 6px;
   }
 }
 
@@ -2342,7 +2419,6 @@ html body #page .entry-content .asme-home .ah-hero {
   --flip-border: #d2d7df;
   --flip-seam: #bac2ce;
   --flip-hinge: #9ca6b5;
-  --flip-label: #606a79;
   --flip-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
   --flip-fold-brightness: .8;
   --flip-unfold-brightness: .86;
@@ -2358,7 +2434,6 @@ html body #page .entry-content .asme-home .ah-hero {
     --flip-border: #445164;
     --flip-seam: #0c1523;
     --flip-hinge: #657184;
-    --flip-label: #aebccc;
     --flip-shadow: 0 3px 6px rgba(0, 0, 0, 0.20);
     --flip-fold-brightness: .55;
     --flip-unfold-brightness: .65;
@@ -2407,21 +2482,22 @@ html body #page .entry-content .asme-home .ah-hero {
 .asme-home .ah-countdown-label,
 .asme-home .ah-countdown-unit-label {
   display: block;
-  color: var(--flip-label);
+  color: var(--event-text); /* grey fell below 4.5:1 over the pink and grey bands */
   font-weight: 600;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .asme-home .ah-countdown-label {
-  font-size: 11px;
-  letter-spacing: .2em;
+  font-size: 12px;
+  letter-spacing: .16em;
+  color: var(--asme-c-readable-muted);
 }
 
 .asme-home .ah-countdown-unit-label {
-  font-size: 9.5px;
-  letter-spacing: .16em;
-  padding-left: .16em;
+  font-size: 12px;
+  letter-spacing: .06em;
+  padding-left: .06em;
 }
 
 .asme-home .ah-countdown-clock {
@@ -2646,13 +2722,6 @@ html body #page .entry-content .asme-home .ah-hero {
     --flip-group-gap: 8px;
   }
 
-  .asme-home .ah-countdown-label {
-    font-size: 10px;
-  }
-
-  .asme-home .ah-countdown-unit-label {
-    font-size: 8.5px;
-  }
 }
 
 /* Phones: stack, countdown centred over a full-width button. */
@@ -2669,5 +2738,135 @@ html body #page .entry-content .asme-home .ah-hero {
 
   .asme-home .ah-featured-side .ah-featured-button {
     width: 100%;
+  }
+}
+
+/* Pause buttons beside each row of dots. The footer script wraps the row and
+   adds the button, so without it the dots stay where they were. The button is
+   44px so it is easy to press; only its small icon shows. */
+.asme-home .ah-hero .ah-dot-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asme-home .ah-hero>.ah-dot-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  transform: translateX(-50%);
+}
+
+html body #page .entry-content .asme-home .ah-dot-controls>.ah-hero-dots {
+  position: static;
+  transform: none;
+}
+
+@media (max-width: 599px) {
+  .asme-home .ah-hero>.ah-dot-controls {
+    bottom: 6px;
+  }
+}
+
+html body #page .entry-content .asme-home .ah-pause {
+  position: relative;
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Just the icon, as quiet as the dots beside it. The disc shows on hover. */
+html body #page .entry-content .asme-home .ah-pause::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color .15s ease;
+}
+
+html body #page .entry-content .asme-home .ah-pause:hover::before {
+  background: rgba(255,255,255,.2);
+}
+
+html body #page .entry-content .asme-home .ah-pause>svg {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+  opacity: .7;
+}
+
+html body #page .entry-content .asme-home .ah-pause:is(:hover, :focus-visible)>svg {
+  opacity: 1;
+}
+
+/* The hero stays dark in both schemes, so its focus rings are white. The dots'
+   ring sits inside: the hero clips anything past its bottom edge. */
+html body #page .entry-content .asme-home .ah-hero :is(a, button):focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px !important;
+}
+
+html body #page .entry-content .asme-home .ah-hero :is(.ah-hero-dot, .ah-spotlight-dot, .ah-pause):focus-visible {
+  outline-offset: -4px !important;
+  border-radius: 999px !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body #page .entry-content .asme-home .ah-hero.is-paused .ah-hero-slide {
+    animation-play-state: paused !important;
+  }
+}
+
+/* The taller dot buttons must not make the desktop hero taller. */
+@media (min-width: 1200px) {
+  .asme-home .ah-spotlight {
+    margin-bottom: -10px;
+  }
+}
+
+/* Smallest phones: keep the two hero buttons side by side. */
+@media (max-width: 359px) {
+  html body #page .entry-content .asme-home .ah-btns {
+    gap: 8px;
+  }
+
+  html body #page .entry-content .asme-home :is(.ah-btn-p, .ah-btn-o) {
+    padding: 10px 15px !important;
+  }
+}
+
+/* Highlight card: clear, lit glass. The photo shows through softly blurred; the
+   filter lowers its brightness a little so white text reads over pale photos
+   without a dark tint, and the inner highlights draw the glass edge. */
+html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide {
+  border: 1px solid rgba(255,255,255,.42) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 38%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.12) 100%) !important;
+  -webkit-backdrop-filter: blur(9px) saturate(1.35) brightness(.7) !important;
+  backdrop-filter: blur(9px) saturate(1.35) brightness(.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 1px 0 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.2), inset 0 0 26px rgba(255,255,255,.1), 0 16px 36px rgba(2,8,23,.22) !important;
+  text-shadow: 0 1px 3px rgba(2,8,23,.45);
+}
+
+html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide .ah-career-guide-button {
+  text-shadow: none;
+}
+
+/* Phones: keep the date line clear of the 44px add-to-calendar button. */
+@media (max-width: 520px) {
+  html body #page .entry-content .asme-home .acp-event-card--addable .acp-event-copy h3 {
+    min-height: 34px;
   }
 }

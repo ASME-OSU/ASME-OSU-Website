@@ -11,6 +11,8 @@ test('legacy CMS hero is updated without replacing assets, destinations, or caro
   const hero=d.querySelector('.ah-hero');
   const originalHero=hero.innerHTML;
   const subtitle=hero.querySelector('.ah-sub').textContent;
+  const eventsLabel=hero.querySelector('.ah-btn-o').textContent;
+  assert.equal(eventsLabel,'See events');
   const belowFold=d.querySelector('.ah-featured-event').outerHTML;
   // Reproduce the previous CMS copy and WordPress's injected empty blocks.
   d.querySelector('.asme-home').classList.remove('asme-home-refined');
@@ -28,7 +30,7 @@ test('legacy CMS hero is updated without replacing assets, destinations, or caro
     await new Promise(resolve=>setTimeout(resolve,10));
     assert.equal(d.querySelector('.ah-eyebrow'),null);
     assert.equal(d.querySelector('.ah-sub').textContent,subtitle);
-    assert.equal(d.querySelector('.ah-btn-o').textContent,'Events');
+    assert.equal(d.querySelector('.ah-btn-o').textContent,eventsLabel);
     assert.equal(d.querySelector('[data-spotlight-slide="0"] .ah-badge-label'),null);
     assert.equal(d.querySelector('.ah-badge img'),award);
     assert.equal(award.src,awardSource);
@@ -47,4 +49,24 @@ test('homepage hero upgrade does not alter another page',async()=>{
   try {const before=dom.window.document.body.innerHTML;dom.window.eval(integration);
     await new Promise(resolve=>setTimeout(resolve,10));assert.equal(dom.window.document.body.innerHTML,before);
   } finally {dom.window.close();}
+});
+
+test('keyboard order in the hero reaches the two buttons before the photo dots',()=>{
+  const {window}=new JSDOM(home);
+  const d=window.document;
+  const order=[...d.querySelectorAll('.ah-btn-p,.ah-btn-o,#ahDots,#ahSpotlight')].map(e=>e.id||e.className);
+  assert.deepEqual(order,['ah-btn-p','ah-btn-o','ahDots','ahSpotlight']);
+  window.close();
+});
+
+test('the page has one scarlet card button, Join ASME',()=>{
+  const {window}=new JSDOM(home);
+  const solid=[...window.document.querySelectorAll('.ah-card-button:not(.ah-card-button--outline)')];
+  assert.deepEqual(solid.map(a=>a.textContent),['Join ASME →']);
+  window.close();
+});
+
+test('Home styles find elements by class or id, not by counting positions',()=>{
+  const css=fs.readFileSync('styles/pages/home.css','utf8');
+  assert.doesNotMatch(css,/>[a-z0-9]+:nth-child\(\d+\)/);
 });

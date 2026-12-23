@@ -100,3 +100,17 @@ test('carousel stays paused across focus moves, control clicks, and explicit pau
  v.document.body.tabIndex=-1;v.document.body.focus();shell.dispatchEvent(new v.window.MouseEvent('mouseleave'));
  await new Promise(r=>setTimeout(r,1));assert.equal(timers.size,0);v.window.close();
 });
+
+test('photo links that share a label are numbered', () => {
+  const view = setup(() => new Promise(() => {}), { configure(window) {
+    const gallery = window.document.createElement('div');
+    gallery.className = 'gallery';
+    gallery.innerHTML = '<figure class="gallery-item"><a><img></a></figure>'.repeat(13);
+    window.document.querySelector('.asme-gallery-page .asme-gallery-page').appendChild(gallery);
+  } });
+  const names = [...view.document.querySelectorAll('.gallery-item a')].map((link) => link.getAttribute('aria-label'));
+  assert.equal(new Set(names).size, 13);
+  assert.ok(names.includes('View photo: Horseshoe Social, photo 2 of 2'));
+  assert.ok(names.includes('View photo: Honda company visit'));
+  view.window.close();
+});

@@ -69,3 +69,31 @@ test('spotlight keeps the visitor selection, then rotates on from it once focus 
     assert.equal(dots[0].getAttribute('aria-selected'), 'true');
   } finally { s.close(); }
 });
+
+test('the pause button stops the highlights until play, which works while it has focus and hover', () => {
+  const s = setup();
+  try {
+    const pause = s.d.querySelector('.ah-pause');
+    assert.equal(pause.getAttribute('aria-label'), 'Pause ASME highlights');
+    assert.equal(pause.parentElement.querySelector('[role="tablist"]').nextElementSibling, pause, 'beside the dots, outside the tab list');
+    s.d.querySelector('#ahSpotlight').dispatchEvent(new s.w.Event('mouseenter'));
+    pause.focus();
+    pause.click();
+    assert.equal(s.intervals.size, 0);
+    assert.equal(pause.getAttribute('aria-label'), 'Play ASME highlights');
+    s.d.querySelector('#ahSpotlight').dispatchEvent(new s.w.Event('mouseleave'));
+    s.d.querySelector('#outside').focus();
+    s.flush();
+    assert.equal(s.intervals.size, 0, 'leaving does not restart what the visitor paused');
+    s.d.querySelector('#ahSpotlight').dispatchEvent(new s.w.Event('mouseenter'));
+    pause.focus();
+    pause.click();
+    assert.equal(s.intervals.size, 1, 'play starts at once');
+    assert.equal(s.d.activeElement, pause);
+  } finally { s.close(); }
+});
+
+test('no pause button for reduced motion', () => {
+  const s = setup(true);
+  try { assert.equal(s.d.querySelector('.ah-pause'), null); } finally { s.close(); }
+});

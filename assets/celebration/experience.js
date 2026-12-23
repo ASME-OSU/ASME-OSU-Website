@@ -832,11 +832,9 @@ const award=joinPage.querySelector('.join-proof-award');
 if(award)award.innerHTML='<span class="join-proof-award-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v5M9 18h6v3H9zM7 21h10"/></svg></span><span class="join-award-copy"><strong>2026 Chapter Achievement Award</strong><small>ASME recognition</small></span>';
 
 const intro=joinPage.querySelector('.join-intro');
-intro.querySelector('h1').textContent="Get connected with Ohio State's engineering community.";
 intro.querySelector(':scope > p').textContent='Meet employers, build friendships, and find your next opportunity with ASME OSU.';
 const formHeading=joinPage.querySelector('.join-form-heading');
 formHeading.querySelector('h2').textContent='Join the newsletter.';
-formHeading.querySelector('.join-form-purpose').textContent='Chapter news, events, and opportunities—straight to your inbox.';
 const groupCopy=trigger.closest('.join-groupme-step-copy');
 trigger.closest('.join-groupme-step').querySelector('.join-groupme-step-number')?.remove();
 // Put helper text before actions, so every card ends with its primary button.
@@ -917,7 +915,7 @@ confirmJoin.addEventListener('click',event=>{
   document.getElementById('asme-groupme-return-message').textContent='Replay the celebration or download your personalized card.';
   play();
   // Closing the experience should return to the permanent GroupMe link.
-  returnFocus=trigger;
+  returnFocus=confirmJoin;
 });
 
 try{const saved=Number(document.currentScript?.dataset.groupmePending||sessionStorage.getItem(pendingKey));if(saved&&Date.now()-saved<30*60*1000){pending=true;away=true;showReturnPanel();returnedFromGroupMe()}else savePending(false)}catch(error){}

@@ -53,3 +53,32 @@ test('ordinary pages are untouched', () => {
     assert.match(document.querySelector('.entry-title').textContent, /Oops/);
   } finally { dom.window.close(); }
 });
+
+test('a search with no results gets the same panel and never redirects', () => {
+  const markup = shell.replace('class="error404"', 'class="search search-no-results"').replace(/Oops![^<]*/, 'Nothing Found');
+  const { dom, document, navigations } = load('https://org.osu.edu/asme/gallery/?s=zzz', markup);
+  try {
+    assert.equal(navigations.length, 0);
+    assert.equal(document.querySelector('.entry-title').textContent, 'No results for that search.');
+    assert.equal(document.querySelectorAll('.asme-not-found-links a').length, 6);
+    assert.ok(document.querySelector('.search-form'));
+  } finally { dom.window.close(); }
+});
+
+test('new-tab links say so once, and a repeated post image is hidden', () => {
+  const markup = `<body class="single-post"><main id="main"><article>
+    <div class="featured-image"><img src="https://x.test/a/Flyer.png" alt=""></div>
+    <div class="entry-content"><img src="https://x.test/a/Flyer-300x300.png" alt="">
+      <a id="plain" target="_blank" href="#">Handshake</a>
+      <a id="told" target="_blank" href="#">Guide <span class="asme-sr-only">(opens in a new tab)</span></a>
+      <a id="labelled" target="_blank" href="#" aria-label="GE Aerospace"><img alt="" src="x.png"></a>
+      <a id="same" href="#">Join</a></div></article></main></body>`;
+  const { dom, document } = load('https://org.osu.edu/asme/2024/09/11/post/', markup);
+  try {
+    assert.equal(document.querySelector('#plain').textContent, 'Handshake (opens in a new tab)');
+    assert.equal(document.querySelector('#told').textContent.match(/new tab/g).length, 1);
+    assert.equal(document.querySelector('#labelled').getAttribute('aria-label'), 'GE Aerospace (opens in a new tab)');
+    assert.equal(document.querySelector('#same').textContent, 'Join');
+    assert.ok(document.querySelector('.featured-image').classList.contains('is-repeated'));
+  } finally { dom.window.close(); }
+});
