@@ -689,3 +689,40 @@ html body #page .entry-content .asme-gallery-page .gallery-instagram-carousel-bu
     color: var(--asme-c-accent-text) !important;
   }
 }
+
+/* Phones: "Featured post" and the date sit in a strip under the picture. Over
+   the picture they covered the flyer's own words. */
+@media (max-width: 700px) {
+  html body #page#page .entry-content .asme-gallery-page .gallery-instagram-media {
+    display: flex !important;
+    flex-direction: column;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    background: var(--asme-c-surface) !important;
+    text-decoration: none !important;
+  }
+
+  html body #page#page .entry-content .asme-gallery-page .gallery-instagram-media::after {
+    display: none !important;
+  }
+
+  html body #page#page .entry-content .asme-gallery-page .gallery-instagram-media img {
+    position: static !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+  }
+
+  html body #page#page .entry-content .asme-gallery-page .gallery-instagram-media-label {
+    position: static !important;
+    padding: 11px 14px;
+    color: var(--asme-c-muted) !important;
+  }
+
+  html body #page#page .entry-content .asme-gallery-page .gallery-instagram-media-label > span {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    color: var(--asme-c-heading);
+  }
+}

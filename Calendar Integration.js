@@ -1093,30 +1093,6 @@
     });
   }
 
-  // Phones start with the embedded calendar closed, because the event cards
-  // above it already list what is next. The script adds the button, so without
-  // scripts the calendar simply stays open; calendar.css applies the closed
-  // state only at phone widths. The button goes before the view switch: it must
-  // be the card's first control, which is where Gearly's tour puts focus.
-  function initCalendarDisclosure() {
-    var card = document.querySelector('.asme-cal-page .acp-cal-card');
-    var frame = document.getElementById('asmeCalendarFrame');
-    var views = card && card.querySelector('.acp-view-switch');
-    if (!frame || !views || card.querySelector('.acp-cal-open')) return;
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'acp-cal-open';
-    button.setAttribute('aria-controls', frame.id);
-    function setOpen(open) {
-      card.classList.toggle('is-calendar-closed', !open);
-      button.setAttribute('aria-expanded', open ? 'true' : 'false');
-      button.textContent = open ? 'Close the full calendar' : 'Open the full calendar';
-    }
-    button.addEventListener('click', function () { setOpen(card.classList.contains('is-calendar-closed')); });
-    setOpen(false);
-    views.insertAdjacentElement('beforebegin', button);
-  }
-
   // Browsers do not report keyboard focus inside another site's frame to CSS
   // (:focus and :focus-within stay false), so the ring around the calendar card
   // is a class: added when Tab moves focus into the frame, removed on return.
@@ -1167,7 +1143,6 @@
     removeBlogFromNavigation();
     removeWordPressInfoArtifacts();
     initViewSwitch();
-    initCalendarDisclosure();
     initCalendarFocusRing();
     removePreviewInterface();
     addAppleSubscribe();

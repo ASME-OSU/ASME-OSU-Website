@@ -36,11 +36,12 @@ Gallery, About Us, Leadership, Member Resources, Member Points, Sponsor ASME,
 Current Sponsors, Privacy Policy. Check each one on a phone afterward. On
 Calendar, tap "Open the full calendar" and make sure the calendar appears.
 
-## 4. Optional cleanup (Appearance → Widgets and page settings)
+## 4. Cleanup (done December 23, 2026)
 
-- Blog sidebar: remove the Meta, Recent Comments and Archives widgets.
-- Media Library: re-export the 10 large Gallery PNGs as JPG or WebP. Keep the
-  photo order in the `[gallery]` line the same.
-- Give each page a short search description if the SEO box is available.
-- Google Calendar: the February 3 "ASME hot chocolate event" has the description
-  "Ice Skating", which looks like a copy mistake.
+- Blog sidebar: Recent Comments, Archives and Meta moved to Inactive Widgets.
+- Gallery: the 10 large PNGs replaced with JPGs, same order. The originals are
+  still in the Media Library.
+- Privacy Policy has a search description. The Blog's is filled in, but the SEO
+  plugin does not print it on the posts page.
+- Still open: the February 3 "ASME hot chocolate event" has the description
+  "Ice Skating" in Google Calendar, which looks like a copy mistake.
