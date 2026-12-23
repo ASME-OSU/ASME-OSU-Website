@@ -26,8 +26,23 @@ test('upgrades the legacy footer while retaining destinations and adding GroupMe
   assert.match(footer.querySelector('.asme-footer-contact').textContent, /Scott Laboratory/);
   assert.ok(footer.querySelector('.asme-footer-groupme-icon'));
   assert.ok(footer.querySelector('.asme-footer-linkedin svg'));
-  assert.ok(footer.querySelector('.asme-footer-login'));
+  const signIn = footer.querySelector('.asme-footer-bottom > span > a.asme-footer-signin');
+  assert.equal(signIn.href, 'https://org.osu.edu/asme/wp-admin/');
+  assert.match(signIn.getAttribute('aria-label'), /^© 2026 ASME .* Officer sign-in$/);
+  assert.equal(footer.querySelector('.asme-footer-login'), null, 'the padlock is gone');
   assert.equal(footer.querySelector('.asme-footer-bottom').textContent.trim(), '© 2026 ASME Ohio State University Chapter. All rights reserved.');
+  dom.window.close();
+});
+
+test('the copyright line in the WordPress footer box becomes the sign-in link', () => {
+  const dom = new JSDOM(fs.readFileSync('Footer.html', 'utf8').replace(/<script>[\s\S]*?<\/script>/g, ''), { url: 'https://org.osu.edu/asme/', runScripts: 'outside-only' });
+  const { document } = dom.window;
+  dom.window.eval(script);
+  document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+  const links = document.querySelectorAll('.asme-footer-bottom a');
+  assert.equal(links.length, 1);
+  assert.equal(links[0].href, 'https://org.osu.edu/asme/wp-admin/');
+  assert.equal(links[0].textContent, '© 2026 ASME Ohio State University Chapter. All rights reserved.');
   dom.window.close();
 });
 
