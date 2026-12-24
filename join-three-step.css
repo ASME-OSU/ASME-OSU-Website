@@ -129,54 +129,71 @@ html body #page .entry-content > #asme-join-page-styles + p:has(+ .asme-join-pag
 }
 
 /* ---------- The three steps ----------
-   Each card opens with a row (.join-step-head) that names the step. The script
-   sets data-open on the card; without the script every step stays open.
+   One card. The step names (.join-step-head) sit in a row across its top and the
+   open step fills the space under them. Each name stays inside its own step in
+   the page, and is lifted into the row by position. The script sets data-open;
+   without the script the three steps follow each other under the row.
    States: is-current (next thing to do), is-complete, is-visited (GroupMe was
    opened), is-ready (step can be done now), is-newsletter-complete. */
 #page#page#page .asme-join-steps .join-process-area { display: block !important; }
 #page#page#page .asme-join-steps .join-flow-progress { display: none !important; }
-#page#page#page .asme-join-steps .join-process-content { display: flex !important; flex-direction: column !important; gap: 12px !important; }
+#page#page#page .asme-join-steps .join-process-content {
+  --join-tabs: 76px;
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  padding: var(--join-tabs) 0 0 !important;
+  border: 1px solid var(--asme-c-border) !important;
+  border-radius: 16px !important;
+  background: var(--asme-c-surface) !important;
+  box-shadow: var(--asme-elev-card) !important;
+}
 #page#page#page .asme-join-steps .join-process-content > :is(p, br) { display: none !important; }
 
 #page#page#page .asme-join-steps [data-join-step] {
+  position: static !important;
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
   align-content: start !important;
   gap: 0 32px !important;
+  box-sizing: border-box !important;
   width: auto !important;
   height: auto !important;
   min-width: 0 !important;
+  min-height: 0 !important;
   margin: 0 !important;
-  padding: 0 24px 24px !important;
-  border: 1px solid var(--asme-c-border) !important;
-  border-radius: 16px !important;
-  background: var(--asme-c-surface) !important;
+  padding: 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
   box-shadow: none !important;
   color: var(--asme-c-text);
-  scroll-margin-top: 104px;
+  transform: none !important;
+  scroll-margin-top: 184px;
 }
-#page#page#page .asme-join-steps [data-join-step][data-open="true"] { box-shadow: var(--asme-elev-card) !important; }
-#page#page#page .asme-join-steps [data-join-step="welcome"].is-ready:not(.is-complete) { border-color: #cc6b76 !important; }
-#page#page#page .asme-join-steps [data-join-step][data-open="false"] { padding-bottom: 0 !important; }
+#page#page#page .asme-join-steps [data-join-step][data-open="false"] { padding: 0 !important; }
 /* Extra #page: must beat every display rule below, whatever its order. */
 #page#page#page#page#page .asme-join-steps [data-join-step][data-open="false"] > :not(.join-step-head) { display: none !important; }
 #page#page#page .asme-join-steps [data-join-step] > :is(br, p:empty) { display: none !important; }
 
-#page#page#page .asme-join-steps .join-step-head { grid-column: 1 / -1; margin: 0 -24px 24px; scroll-margin-top: 104px; }
-#page#page#page .asme-join-steps [data-open="false"] > .join-step-head { margin-bottom: 0; }
+#page#page#page .asme-join-steps .join-step-head { position: absolute; top: 0; left: 0; width: calc(100% / 3); height: var(--join-tabs); margin: 0; scroll-margin-top: 104px; }
+#page#page#page .asme-join-steps [data-join-step="groupme"] > .join-step-head { left: calc(100% / 3); }
+#page#page#page .asme-join-steps [data-join-step="welcome"] > .join-step-head { left: calc(200% / 3); }
 #page#page#page .asme-join-steps .join-step-toggle {
   position: relative;
   display: flex !important;
   align-items: center;
   box-sizing: border-box;
   width: 100% !important;
-  min-height: 72px !important;
+  height: 100% !important;
+  min-height: 0 !important;
   margin: 0 !important;
-  padding: 14px 56px 14px 24px !important;
+  padding: 10px 20px !important;
   border: 0 !important;
   border-bottom: 1px solid var(--asme-c-border) !important;
-  border-radius: 15px 15px 0 0 !important;
-  background: transparent !important;
+  border-radius: 0 !important;
+  background: var(--asme-c-surface-alt) !important;
   box-shadow: none !important;
   color: inherit !important;
   font-family: var(--asme-font-body) !important;
@@ -186,22 +203,13 @@ html body #page .entry-content > #asme-join-page-styles + p:has(+ .asme-join-pag
   cursor: pointer;
   transform: none !important;
 }
-#page#page#page .asme-join-steps [data-open="false"] .join-step-toggle { border-bottom: 0 !important; border-radius: 15px !important; }
-#page#page#page .asme-join-steps [data-open] .join-step-toggle:hover { background: var(--asme-c-surface-alt) !important; }
-#page#page#page .asme-join-steps .join-step-toggle:focus-visible { outline: 3px solid var(--asme-c-focus) !important; outline-offset: 3px !important; }
-#page#page#page .asme-join-steps [data-open] .join-step-toggle::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 26px;
-  width: 9px;
-  height: 9px;
-  border: solid var(--asme-c-muted);
-  border-width: 0 2px 2px 0;
-  transform: translateY(-70%) rotate(45deg);
-  transition: transform 220ms var(--asme-ease);
-}
-#page#page#page .asme-join-steps [data-open="true"] .join-step-toggle::after { transform: translateY(-30%) rotate(225deg); }
+#page#page#page .asme-join-steps [data-join-step="newsletter"] .join-step-toggle { border-top-left-radius: 15px !important; }
+#page#page#page .asme-join-steps [data-join-step="welcome"] .join-step-toggle { border-top-right-radius: 15px !important; }
+#page#page#page .asme-join-steps [data-open="true"] .join-step-toggle { background: transparent !important; border-bottom-color: transparent !important; cursor: default; }
+#page#page#page .asme-join-steps [data-open="false"] .join-step-toggle:hover { background: var(--asme-c-surface) !important; }
+#page#page#page .asme-join-steps .join-step-toggle:focus-visible { z-index: 1; outline: 3px solid var(--asme-c-focus) !important; outline-offset: -3px !important; }
+/* The open step's name is underlined, like the current page in the menu. */
+#page#page#page .asme-join-steps [data-open="true"] .join-step-toggle::after { content: ''; position: absolute; right: 20px; bottom: 0; left: 20px; height: 2px; background: #ba0c2f; }
 
 #page#page#page .asme-join-steps .join-flow-progress-step {
   display: flex !important;
@@ -326,20 +334,59 @@ html body #page .entry-content > #asme-join-page-styles + p:has(+ .asme-join-pag
 #page#page#page .asme-join-steps .asme-return-confirm { border: 0; background: #c8102e; color: #fff !important; }
 #page#page#page .asme-join-steps .asme-return-confirm:disabled { background: #e3e6ec !important; color: #536176 !important; cursor: default; }
 
-/* Room for words beside the action: explanation left, form or button right. */
+/* Every step uses the card's full width: the form, or a picture band with the
+   words and button under it. The band takes the spare height, so steps 2 and 3
+   are the same size. */
 @media (min-width: 700px) {
-  #page#page#page .asme-join-steps [data-join-step] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) !important; }
-  #page#page#page .asme-join-steps [data-join-step] > noscript { grid-column: 1 / -1; }
-  #page#page#page .asme-join-steps :is(.join-groupme-step-icon, .join-welcome-visual) { margin-bottom: 0 !important; }
-  #page#page#page .asme-join-steps .join-welcome-visual { grid-column: 1; grid-row: 2 / span 5; }
-  #page#page#page .asme-join-steps #asme-groupme-return > :is(h3, #asme-groupme-return-message, .asme-return-reopen, .asme-return-confirm),
-  #page#page#page .asme-join-steps #asme-groupme-return > p > :is(.asme-return-reopen, .asme-return-confirm) { grid-column: 2; }
+  #page#page#page#page .asme-join-steps #newsletter-signup .join-form-purpose { max-width: none; }
+  #page#page#page .asme-join-steps :is([data-join-step="groupme"], [data-join-step="welcome"]):not([data-open="false"]) { align-content: stretch !important; }
+  #page#page#page .asme-join-steps [data-join-step="groupme"]:not([data-open="false"]) { grid-template-rows: minmax(200px, 1fr) auto !important; }
+  #page#page#page .asme-join-steps [data-join-step="welcome"]:not([data-open="false"]) { grid-template-rows: minmax(200px, 1fr) !important; grid-auto-rows: auto !important; }
+  #page#page#page .asme-join-steps :is(.join-groupme-step-icon, .join-welcome-visual) { height: 100% !important; border-radius: 12px !important; background: #eaf3ff !important; }
+  #page#page#page .asme-join-steps :is(.join-groupme-step-icon, .join-welcome-visual) { margin: 0 !important; }
+  #page#page#page .asme-join-steps .join-groupme-step-copy, #page#page#page .asme-join-steps #asme-groupme-return > h3 { margin-top: 20px !important; }
+  #page#page#page .asme-join-steps .join-welcome-visual { background: #fbecee !important; }
+  #page#page#page .asme-join-steps .join-groupme-logo { width: 124px !important; }
+  #page#page#page #asme-groupme-return .join-welcome-keepsake { max-width: 270px; }
+}
+/* One height for every step, so nothing jumps: the form is set a little tighter
+   here, and on wide screens the card ends level with the column on its left. */
+@media (min-width: 700px) {
+  #page#page#page .asme-join-steps [data-join-step]:not([data-open="false"]) { min-height: 503px !important; }
+  #page#page#page .asme-join-steps #newsletter-signup { grid-template-rows: auto 1fr !important; align-content: stretch !important; }
+  #page#page#page#page .asme-join-steps #newsletter-signup .join-form-purpose { margin-bottom: 13px !important; }
+  #page#page#page .asme-join-steps #asmeNewsletterForm { gap: 12px !important; align-content: space-between !important; }
+  #page#page#page .asme-join-steps .join-form-note { position: absolute; top: calc(var(--join-tabs) + 32px); right: 24px; }
+  #page#page#page .asme-join-steps .join-submit-wrap { padding-top: 0 !important; }
+  /* Signed up: a green band with a tick takes the place of the form. */
+  #page#page#page .asme-join-steps #newsletter-signup.is-newsletter-complete:not([data-open="false"]) { grid-template-rows: minmax(200px, 1fr) auto auto !important; align-content: stretch !important; }
+  #page#page#page .asme-join-steps #newsletter-signup.is-newsletter-complete::before {
+    content: '';
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: #e6f4ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23196541'/%3E%3Cpath d='m7 12.4 3.4 3.4L17.2 9' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 124px no-repeat;
+  }
+  #page#page#page .asme-join-steps #newsletter-signup.is-newsletter-complete[data-open="false"]::before { display: none; }
+}
+/* Beside the intro, the card stretches to the column on its left if that is taller. */
+@media (min-width: 1280px) {
+  #page#page#page .asme-join-steps > .join-stats-bar { margin-bottom: 0 !important; }
+  #page#page#page .asme-join-steps .join-process-area { align-self: stretch !important; }
+  #page#page#page .asme-join-steps .join-process-content { display: flex !important; flex-direction: column !important; min-height: 100% !important; height: 100% !important; }
+  #page#page#page .asme-join-steps [data-join-step][data-open="true"] { flex: 1 0 auto !important; }
+}
+@media (min-width: 700px) and (prefers-color-scheme: dark) {
+  #page#page#page .asme-join-steps #newsletter-signup.is-newsletter-complete::before { background-color: #17382e; }
 }
 @media (max-width: 699px) {
-  #page#page#page .asme-join-steps [data-join-step] { padding-inline: 16px !important; }
-  #page#page#page .asme-join-steps .join-step-head { margin: 0 -16px 16px; }
-  #page#page#page .asme-join-steps .join-step-toggle { min-height: 64px !important; padding: 12px 48px 12px 16px !important; }
-  #page#page#page .asme-join-steps [data-open] .join-step-toggle::after { right: 20px; }
+  #page#page#page .asme-join-steps .join-process-content { --join-tabs: 88px; }
+  #page#page#page .asme-join-steps [data-join-step]:not([data-open="false"]) { padding: 20px 16px !important; }
+  #page#page#page .asme-join-steps .join-step-toggle { justify-content: center; padding: 8px 4px !important; }
+  #page#page#page .asme-join-steps .join-flow-progress-step { flex-direction: column !important; gap: 4px !important; text-align: center !important; }
+  #page#page#page .asme-join-steps .join-flow-progress-step strong { font-size: 14px !important; line-height: 1.2 !important; }
+  /* No room for the second line; screen readers still get it. */
+  #page#page#page .asme-join-steps .join-flow-progress-step small { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%); white-space: nowrap; }
+  #page#page#page .asme-join-steps .join-flow-progress-number { flex-basis: 30px !important; width: 30px !important; height: 30px !important; }
   #page#page#page .asme-join-steps .join-form-heading { margin-bottom: 12px !important; }
   #page#page#page .asme-join-steps .join-form-purpose { margin: 0 !important; }
 }
@@ -353,13 +400,28 @@ html body #page .entry-content > #asme-join-page-styles + p:has(+ .asme-join-pag
   #page#page#page .asme-join-steps .is-complete .join-flow-progress-number { border-color: #196541 !important; background: #196541 !important; color: transparent !important; }
   #page#page#page .asme-join-steps .asme-return-confirm:disabled { background: #2b3b52 !important; color: #bdcbdc !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #page#page#page .asme-join-steps [data-open] .join-step-toggle::after { transition: none; }
+@media (min-width: 700px) and (prefers-color-scheme: dark) {
+  #page#page#page .asme-join-steps .join-groupme-step-icon { background: #16304f !important; }
+  #page#page#page .asme-join-steps .join-welcome-visual { background: #38202c !important; }
 }
 
-/* Until the script has set data-open, steps 2 and 3 show only their row, so the
-   page does not jump when they close. If the script never arrives they open. */
+/* The open step has the solid number. The next thing to do keeps a red ring when
+   another step is open; finished steps keep their green tick. */
+#page#page#page .asme-join-steps [data-open="true"] .join-flow-progress-step:not(.is-complete) .join-flow-progress-number { border-color: #ba0c2f !important; background: #ba0c2f !important; color: #fff !important; }
+#page#page#page .asme-join-steps [data-open="false"] .join-flow-progress-step.is-current:not(.is-complete) .join-flow-progress-number { border-color: #ba0c2f !important; background: transparent !important; color: #ba0c2f !important; }
+@media (prefers-color-scheme: dark) {
+  #page#page#page .asme-join-steps [data-open="false"] .join-flow-progress-step.is-current:not(.is-complete) .join-flow-progress-number { border-color: #ff8090 !important; color: #ff8090 !important; }
+}
+
+#page#page#page .asme-join-steps .join-field input { border-color: #a9b8ca !important; }
+@media (prefers-color-scheme: dark) {
+  #page#page#page .asme-join-steps .join-field input { border-color: #53677f !important; }
+  #page#page#page .asme-join-steps [data-open="true"] .join-step-toggle::after { background: #ff5c73; }
+}
+
+/* Until the script has set data-open, steps 2 and 3 show only their name in the
+   row, so the page does not jump. If the script never arrives they open. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  #page#page#page .asme-join-steps [data-join-step]:not([data-open], #newsletter-signup) { max-height: 74px; overflow: hidden; animation: join-step-fallback 1ms linear 4s forwards; }
+  #page#page#page .asme-join-steps [data-join-step]:not([data-open], #newsletter-signup) { max-height: 0; min-height: 0 !important; padding-block: 0 !important; overflow: hidden; animation: join-step-fallback 1ms linear 4s forwards; }
   @keyframes join-step-fallback { to { max-height: 1200px; } }
 }
