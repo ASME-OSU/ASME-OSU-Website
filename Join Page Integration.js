@@ -9,10 +9,10 @@
     } catch (error) { /* analytics must never break the form */ }
   }
 
-  // Which step is open after something happens; '' means all are closed.
-  // Only one step is open at a time and no step is ever locked shut.
+  // Which step the card shows after something happens. It always shows exactly
+  // one, and no step is ever locked shut.
   function nextOpenStep(open, event, step) {
-    if (event === 'toggle') return open === step ? '' : step;
+    if (event === 'toggle') return step;
     if (event === 'link') return step || open;
     if (event === 'signed-up') return 'groupme';
     if (event === 'card-ready') return 'welcome';
@@ -103,8 +103,8 @@
       var head = steps[name].toggle.parentElement;
       steps[name].toggle.addEventListener('click', function () {
         show(nextOpenStep(open, 'toggle', name));
-        // Keep the row in view when a taller step above it closes.
-        if (open === name) head.scrollIntoView({ block: 'nearest' });
+        // Keep the step names in view when the card changes height.
+        head.scrollIntoView({ block: 'nearest' });
       });
     });
 

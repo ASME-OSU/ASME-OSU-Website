@@ -483,6 +483,14 @@ test('Join marks the newsletter complete and unlocks the welcome card after Grou
   await page.locator('#asme-groupme-return .asme-return-confirm:enabled').waitFor();
   assert.equal(await page.locator('#joinGroupMeButton').isVisible(), false, 'step 2 closes');
   assert.match(await welcomeStep.locator('.join-step-toggle').innerText(), /Ready for you/);
+  // From tablets up, a finished step that is not showing takes no room, so the card keeps one height.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const heights = [];
+  for (const row of await page.locator('.join-step-toggle').all()) {
+    await row.click();
+    heights.push(await page.locator('.join-process-content').evaluate(card => card.getBoundingClientRect().height));
+  }
+  assert.ok(Math.max(...heights) - Math.min(...heights) < 2, 'card heights after signing up: ' + heights.join());
 });
 
 test('Join opens one step at a time, from the keyboard and from a link', { skip: live, timeout: 30_000 }, async t => {

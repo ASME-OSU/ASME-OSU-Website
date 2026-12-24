@@ -182,7 +182,7 @@ test('steps are written open, closed by the script, and never locked shut', () =
   assert.deepEqual(openSteps(w), ['welcome']);
   assert.match(toggle(w, 'welcome').textContent, /Unlocks after GroupMe/);
   toggle(w, 'welcome').click();
-  assert.deepEqual(openSteps(w), []);
+  assert.deepEqual(openSteps(w), ['welcome'], 'the one card is never left empty');
   dom.window.close();
 });
 for (const [hash, step] of [['#newsletter-signup', 'newsletter'], ['#joinGroupMeStep', 'groupme'], ['#joinGroupMeButton', 'groupme'], ['#asme-groupme-return', 'welcome'], ['#unknown', 'newsletter']]) {
