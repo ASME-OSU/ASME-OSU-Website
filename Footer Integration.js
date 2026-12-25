@@ -490,7 +490,9 @@
      if this cannot run. The video plays muted while it is on screen and stops
      when it is not. It waits for the play button when the visitor asks for less
      motion or less data. Sound starts the video over so the music starts with it,
-     plays through once, then goes back to muted. */
+     plays through once, then goes back to muted. The corner button opens the
+     video full screen with the browser's own controls. Android puts a large cast
+     icon over any video it can cast, so casting is offered only in full screen. */
   function setupPromoVideo() {
     var frame = document.querySelector('.asme-home .ah-promo[data-promo-video]');
     if (!frame || frame.querySelector('video')) return;
@@ -504,7 +506,8 @@
       play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
       pause: '<path d="M9 6v12M15 6v12"/>',
       muted: '<path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="m16 9.5 5 5m0-5-5 5"/>',
-      sound: '<path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/>'
+      sound: '<path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/>',
+      expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/>'
     };
 
     video.muted = true;
@@ -515,10 +518,21 @@
     video.loop = true;
     video.preload = 'none';
     video.disablePictureInPicture = true;
+    allowCasting(false);
     video.tabIndex = -1;
     video.setAttribute('aria-label', 'Chapter video, 30 seconds, music only: career fairs, guest speakers, pickleball, ice cream, game nights, and members together.');
     video.src = frame.getAttribute('data-promo-video');
 
+    function isCasting() {
+      return !!video.remote && video.remote.state !== undefined && video.remote.state !== 'disconnected';
+    }
+    function allowCasting(on) {
+      video.disableRemotePlayback = !on;
+      video.toggleAttribute('disableremoteplayback', !on);
+    }
+    function isFullscreen() {
+      return document.fullscreenElement === video || document.webkitFullscreenElement === video || video.webkitDisplayingFullscreen === true;
+    }
     function makeButton() {
       var button = document.createElement('button');
       button.type = 'button';
@@ -539,6 +553,10 @@
     controls.setAttribute('aria-label', 'Chapter video');
     controls.appendChild(playButton);
     controls.appendChild(soundButton);
+    var openFullscreen = video.requestFullscreen || video.webkitRequestFullscreen || video.webkitEnterFullscreen;
+    var expandButton = makeButton();
+    expandButton.classList.add('ah-promo-expand');
+    label(expandButton, 'expand', 'Watch full screen');
 
     function showState() {
       label(playButton, video.paused ? 'play' : 'pause', video.paused ? 'Play video' : 'Pause video');
@@ -567,6 +585,33 @@
       wantsPlay = true;
       play();
     });
+    expandButton.addEventListener('click', function () {
+      allowCasting(true);
+      video.controls = true;
+      wantsPlay = true;
+      play();
+      function refused() { if (!isFullscreen()) leaveFullscreen(); }
+      try {
+        var opened = openFullscreen.call(video);
+        if (opened && opened.catch) opened.catch(refused);
+      } catch (error) { refused(); }
+    });
+    function leaveFullscreen() {
+      video.controls = false;
+      // Turning casting off would end a cast the visitor just started.
+      if (!isCasting()) allowCasting(false);
+      wantsPlay = !video.paused;
+      update();
+    }
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (name) {
+      document.addEventListener(name, function () { if (video.controls && !isFullscreen()) leaveFullscreen(); });
+    });
+    video.addEventListener('webkitendfullscreen', leaveFullscreen);
+    if (video.remote && video.remote.addEventListener) {
+      video.remote.addEventListener('disconnect', function () { if (!isFullscreen()) allowCasting(false); });
+    }
+    // The full-screen controls can change the sound too: with sound it plays once.
+    video.addEventListener('volumechange', function () { video.loop = video.muted; });
     video.addEventListener('ended', function () {
       setSound(false);
       if (motionAllowed() && onScreen) play();
@@ -579,6 +624,7 @@
     video.addEventListener('error', function () {
       video.remove();
       controls.remove();
+      expandButton.remove();
       frame.classList.remove('has-started');
       if (poster) poster.removeAttribute('aria-hidden');
     });
@@ -587,8 +633,10 @@
     showState();
     frame.appendChild(video);
     frame.appendChild(controls);
+    if (openFullscreen) frame.appendChild(expandButton);
 
     function update() {
+      if (isFullscreen() || isCasting()) return;
       if (onScreen && !document.hidden) {
         if (wantsPlay && video.paused) play();
       } else if (!video.paused) video.pause();

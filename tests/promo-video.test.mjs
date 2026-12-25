@@ -21,6 +21,8 @@ function open({ reduced = false } = {}) {
   media.canPlayType = () => 'maybe';
   Object.defineProperty(media, 'paused', { configurable: true, get() { return this._playing !== true; } });
   media.play = function () { this._playing = true; this.dispatchEvent(new window.Event('play')); this.dispatchEvent(new window.Event('playing')); return Promise.resolve(); };
+  media.requestFullscreen = function () { window.document.testFullscreen = this; window.document.dispatchEvent(new window.Event('fullscreenchange')); return Promise.resolve(); };
+  Object.defineProperty(window.document, 'fullscreenElement', { configurable: true, get() { return this.testFullscreen || null; } });
   media.pause = function () { this._playing = false; this.dispatchEvent(new window.Event('pause')); };
   // jsdom reports the document as hidden unless it is told otherwise.
   Object.defineProperty(window.document, 'hidden', { configurable: true, get: () => false });
@@ -50,7 +52,7 @@ test('the video is muted, waits for the screen, and stops off screen', () => {
   assert.equal(video.paused, true);
   see(1);
   assert.equal(video.paused, false);
-  assert.deepEqual(buttons.map(button => button.getAttribute('aria-label')), ['Pause video', 'Turn sound on']);
+  assert.deepEqual(buttons.map(button => button.getAttribute('aria-label')), ['Pause video', 'Turn sound on', 'Watch full screen']);
   see(0);
   assert.equal(video.paused, true);
   see(1);
@@ -91,5 +93,23 @@ test('a video that cannot load leaves the still picture', () => {
   video.dispatchEvent(new window.Event('error'));
   assert.equal(frame.querySelector('video, button'), null);
   assert.ok(frame.querySelector('img'));
+  window.close();
+});
+
+test('casting is offered only in full screen, where the browser controls take over', () => {
+  const { video, buttons, see, window } = open();
+  see(1);
+  assert.equal(video.hasAttribute('disableremoteplayback'), true, 'no large cast icon on the page');
+  buttons[2].click();
+  assert.equal(window.document.fullscreenElement, video);
+  assert.equal(video.controls, true);
+  assert.equal(video.hasAttribute('disableremoteplayback'), false);
+  see(0);
+  assert.equal(video.paused, false, 'keeps playing while full screen');
+  window.document.testFullscreen = null;
+  window.document.dispatchEvent(new window.Event('fullscreenchange'));
+  assert.equal(video.controls, false);
+  assert.equal(video.hasAttribute('disableremoteplayback'), true);
+  assert.equal(video.paused, true, 'back to the page rule: stopped while off screen');
   window.close();
 });

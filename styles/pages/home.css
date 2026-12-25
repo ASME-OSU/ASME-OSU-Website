@@ -2868,8 +2868,8 @@ html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide .ah-caree
 }
 
 /* Chapter video beside the About text. The page holds a still picture;
-   Footer Integration.js adds the video and its two buttons over it. The buttons
-   sit in the top corner, where no shot in the video has a face. */
+   Footer Integration.js adds the video and its two buttons over it. Play and
+   sound sit in the top corner and full screen in the lower one, clear of faces. */
 html body #page .entry-content .asme-home .ah-promo {
   position: relative;
   min-width: 0;
@@ -2925,6 +2925,13 @@ html body #page .entry-content .asme-home .ah-promo-button {
   cursor: pointer;
 }
 
+html body #page .entry-content .asme-home .ah-promo-expand {
+  position: absolute;
+  z-index: 1;
+  right: 6px;
+  bottom: 6px;
+}
+
 html body #page .entry-content .asme-home .ah-promo-button span {
   display: grid;
   place-items: center;
@@ -2972,6 +2979,11 @@ html body #page .entry-content .asme-home .ah-promo-button svg {
   html body #page .entry-content .asme-home .ah-promo-button {
     align-items: start;
     width: 40px;
+  }
+
+  html body #page .entry-content .asme-home .ah-promo-expand {
+    right: 0;
+    align-items: end;
   }
 
   html body #page .entry-content .asme-home .ah-promo-button span {
