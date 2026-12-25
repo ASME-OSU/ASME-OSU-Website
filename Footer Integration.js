@@ -520,7 +520,7 @@
     video.disablePictureInPicture = true;
     allowCasting(false);
     video.tabIndex = -1;
-    video.setAttribute('aria-label', 'Chapter video, 30 seconds, music only: career fairs, guest speakers, pickleball, ice cream, game nights, and members together.');
+    video.setAttribute('aria-label', 'Chapter video, 33 seconds, music only: career fairs, guest speakers, pickleball, ice cream, game nights, and members together.');
     video.src = frame.getAttribute('data-promo-video');
 
     function isCasting() {
