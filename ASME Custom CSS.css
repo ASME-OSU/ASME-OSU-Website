@@ -21742,6 +21742,30 @@ html body #page .entry-content .asme-home .ah-promo-button svg {
   stroke-linejoin: round;
 }
 
+/* On phones the video is small, so its opening title comes close to the
+   corner. Smaller circles, held to the top of the same 44px tap area, stay
+   clear of it. */
+@media (max-width: 600px) {
+  html body #page .entry-content .asme-home .ah-promo-controls {
+    right: 0;
+  }
+
+  html body #page .entry-content .asme-home .ah-promo-button {
+    align-items: start;
+    width: 40px;
+  }
+
+  html body #page .entry-content .asme-home .ah-promo-button span {
+    width: 26px;
+    height: 26px;
+  }
+
+  html body #page .entry-content .asme-home .ah-promo-button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html body #page .entry-content .asme-home .ah-promo video,
   html body #page .entry-content .asme-home .ah-promo-button span {
