@@ -562,10 +562,20 @@
       label(playButton, video.paused ? 'play' : 'pause', video.paused ? 'Play video' : 'Pause video');
       label(soundButton, video.muted ? 'muted' : 'sound', video.muted ? 'Turn sound on' : 'Turn sound off');
     }
+    // The poster is the video's first frame, so autoplay starts without a jump.
+    // When the video is not going to start by itself, show the finished title card.
+    function showTitleCard() {
+      if (!poster || frame.classList.contains('has-started')) return;
+      if (poster.srcset) poster.srcset = poster.srcset.replace(/asme-promo-poster-/g, 'asme-promo-card-');
+      poster.src = poster.src.replace('asme-promo-poster-', 'asme-promo-card-');
+    }
     function play() {
       var started = video.play();
       // Browsers may refuse (for example in Low Power Mode): the play button stays.
-      if (started && started.catch) started.catch(showState);
+      if (started && started.catch) started.catch(function (error) {
+        if (error && error.name === 'NotAllowedError') showTitleCard();
+        showState();
+      });
     }
     function setSound(on) {
       video.muted = !on;
@@ -630,6 +640,7 @@
     });
     ['play', 'pause', 'volumechange'].forEach(function (name) { video.addEventListener(name, showState); });
 
+    if (!wantsPlay) showTitleCard();
     showState();
     frame.appendChild(video);
     frame.appendChild(controls);

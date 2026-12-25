@@ -113,3 +113,10 @@ test('casting is offered only in full screen, where the browser controls take ov
   assert.equal(video.paused, true, 'back to the page rule: stopped while off screen');
   window.close();
 });
+
+test('the still is the first frame, and the title card shows when nothing will play', () => {
+  assert.match(open().frame.querySelector('img').src, /asme-promo-poster-1280\.webp$/);
+  const still = open({ reduced: true }).frame.querySelector('img');
+  assert.match(still.src, /asme-promo-card-1280\.webp$/);
+  assert.doesNotMatch(still.srcset, /poster/);
+});
