@@ -645,10 +645,6 @@ html body #page .entry-content .asme-home .ah-btn-o {
   text-decoration: none;
 }
 
-.asme-home .ah-community-photo {
-  min-height: 0;
-}
-
 .asme-home .ah-about>p {
   min-height: 0;
   max-height: none;
@@ -2868,5 +2864,106 @@ html body #page .entry-content .asme-home .ah-badge.ah-spotlight-slide .ah-caree
 @media (max-width: 520px) {
   html body #page .entry-content .asme-home .acp-event-card--addable .acp-event-copy h3 {
     min-height: 34px;
+  }
+}
+
+/* Chapter video beside the About text. The page holds a still picture;
+   Footer Integration.js adds the video and its two buttons over it. The buttons
+   sit in the top corner, where no shot in the video has a face. */
+html body #page .entry-content .asme-home .ah-promo {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f7f1e8;
+}
+
+html body #page .entry-content .asme-home .ah-promo :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+}
+
+html body #page .entry-content .asme-home .ah-promo video {
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+html body #page .entry-content .asme-home .ah-promo.has-started video {
+  opacity: 1;
+}
+
+html body #page .entry-content .asme-home .ah-promo-controls {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  right: 6px;
+  display: flex;
+}
+
+/* 44px to tap, with a smaller round button drawn inside. */
+html body #page .entry-content .asme-home .ah-promo-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+html body #page .entry-content .asme-home .ah-promo-button span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(10,31,56,.62);
+  transition: background-color .2s ease;
+}
+
+html body #page .entry-content .asme-home .ah-promo-button:hover span {
+  background: rgba(10,31,56,.9);
+}
+
+html body #page .entry-content .asme-home .ah-promo-button:focus-visible {
+  outline: none;
+}
+
+html body #page .entry-content .asme-home .ah-promo-button:focus-visible span {
+  background: #0a1f38;
+  outline: 2px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px #0a1f38;
+}
+
+html body #page .entry-content .asme-home .ah-promo-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #page .entry-content .asme-home .ah-promo video,
+  html body #page .entry-content .asme-home .ah-promo-button span {
+    transition: none;
   }
 }
