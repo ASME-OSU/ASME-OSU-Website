@@ -486,10 +486,126 @@
     else content.insertBefore(nav, content.firstChild);
   }
 
+  /* Home: the chapter video. The page holds a still picture, so nothing is lost
+     if this cannot run. The video plays muted while it is on screen and stops
+     when it is not. It waits for the play button when the visitor asks for less
+     motion or less data. Sound starts the video over so the music starts with it,
+     plays through once, then goes back to muted. */
+  function setupPromoVideo() {
+    var frame = document.querySelector('.asme-home .ah-promo[data-promo-video]');
+    if (!frame || frame.querySelector('video')) return;
+    var poster = frame.querySelector('img');
+    var video = document.createElement('video');
+    if (!video.canPlayType || !video.canPlayType('video/mp4')) return;
+    var connection = navigator.connection;
+    var wantsPlay = motionAllowed() && !(connection && connection.saveData);
+    var onScreen = false;
+    var icons = {
+      play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
+      pause: '<path d="M9 6v12M15 6v12"/>',
+      muted: '<path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="m16 9.5 5 5m0-5-5 5"/>',
+      sound: '<path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.4a8 8 0 0 1 0 11.2"/>'
+    };
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.playsInline = true;
+    video.loop = true;
+    video.preload = 'none';
+    video.disablePictureInPicture = true;
+    video.tabIndex = -1;
+    video.setAttribute('aria-label', 'Chapter video, 30 seconds, music only: career fairs, guest speakers, pickleball, ice cream, game nights, and members together.');
+    video.src = frame.getAttribute('data-promo-video');
+
+    function makeButton() {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ah-promo-button';
+      return button;
+    }
+    function label(button, icon, text) {
+      if (button.getAttribute('aria-label') === text) return;
+      button.innerHTML = '<span>' + svg(icons[icon]) + '</span>';
+      button.setAttribute('aria-label', text);
+      button.title = text;
+    }
+    var playButton = makeButton();
+    var soundButton = makeButton();
+    var controls = document.createElement('div');
+    controls.className = 'ah-promo-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Chapter video');
+    controls.appendChild(playButton);
+    controls.appendChild(soundButton);
+
+    function showState() {
+      label(playButton, video.paused ? 'play' : 'pause', video.paused ? 'Play video' : 'Pause video');
+      label(soundButton, video.muted ? 'muted' : 'sound', video.muted ? 'Turn sound on' : 'Turn sound off');
+    }
+    function play() {
+      var started = video.play();
+      // Browsers may refuse (for example in Low Power Mode): the play button stays.
+      if (started && started.catch) started.catch(showState);
+    }
+    function setSound(on) {
+      video.muted = !on;
+      video.loop = !on;
+      showState();
+    }
+
+    playButton.addEventListener('click', function () {
+      wantsPlay = video.paused;
+      if (wantsPlay) play();
+      else video.pause();
+    });
+    soundButton.addEventListener('click', function () {
+      if (!video.muted) { setSound(false); return; }
+      setSound(true);
+      if (video.readyState) video.currentTime = 0;
+      wantsPlay = true;
+      play();
+    });
+    video.addEventListener('ended', function () {
+      setSound(false);
+      if (motionAllowed() && onScreen) play();
+      else wantsPlay = false;
+    });
+    video.addEventListener('playing', function () {
+      frame.classList.add('has-started');
+      if (poster) poster.setAttribute('aria-hidden', 'true');
+    });
+    video.addEventListener('error', function () {
+      video.remove();
+      controls.remove();
+      frame.classList.remove('has-started');
+      if (poster) poster.removeAttribute('aria-hidden');
+    });
+    ['play', 'pause', 'volumechange'].forEach(function (name) { video.addEventListener(name, showState); });
+
+    showState();
+    frame.appendChild(video);
+    frame.appendChild(controls);
+
+    function update() {
+      if (onScreen && !document.hidden) {
+        if (wantsPlay && video.paused) play();
+      } else if (!video.paused) video.pause();
+    }
+    if (!('IntersectionObserver' in window)) { onScreen = true; return; }
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[entries.length - 1].intersectionRatio >= 0.35;
+      update();
+    }, { threshold: [0, 0.35] }).observe(frame);
+    document.addEventListener('visibilitychange', update);
+  }
+
   function ready() {
     improveNotFoundPage();
     start();
     refineHomeHero();
+    setupPromoVideo();
     setupSkipLink();
     removeEmptySponsorLinks();
     prepareBlogArchive();

@@ -1,0 +1,95 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { JSDOM } from 'jsdom';
+
+const script = fs.readFileSync('Footer Integration.js', 'utf8');
+const home = fs.readFileSync('Home Page.html', 'utf8');
+
+function open({ reduced = false } = {}) {
+  const dom = new JSDOM(`<div id="page"><div class="entry-content">${home}</div></div>`, { url: 'https://org.osu.edu/asme/', runScripts: 'outside-only' });
+  const { window } = dom;
+  const observers = [];
+  window.IntersectionObserver = class {
+    constructor(run) { this.run = run; this.targets = []; observers.push(this); }
+    observe(el) { this.targets.push(el); }
+    unobserve() {}
+    disconnect() {}
+  };
+  window.matchMedia = query => ({ matches: reduced && /reduce/.test(query), addEventListener() {} });
+  const media = window.HTMLMediaElement.prototype;
+  media.canPlayType = () => 'maybe';
+  Object.defineProperty(media, 'paused', { configurable: true, get() { return this._playing !== true; } });
+  media.play = function () { this._playing = true; this.dispatchEvent(new window.Event('play')); this.dispatchEvent(new window.Event('playing')); return Promise.resolve(); };
+  media.pause = function () { this._playing = false; this.dispatchEvent(new window.Event('pause')); };
+  // jsdom reports the document as hidden unless it is told otherwise.
+  Object.defineProperty(window.document, 'hidden', { configurable: true, get: () => false });
+  window.eval(script);
+  window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+  const frame = window.document.querySelector('.ah-promo');
+  const observer = observers.find(item => item.targets.includes(frame));
+  return {
+    window, frame, video: frame.querySelector('video'),
+    buttons: [...frame.querySelectorAll('button')],
+    see: ratio => observer.run([{ target: frame, intersectionRatio: ratio }])
+  };
+}
+
+test('the Home page keeps a described still picture for the video slot', () => {
+  const frame = new JSDOM(home).window.document.querySelector('.ah-about > .ah-promo');
+  assert.match(frame.dataset.promoVideo, /asme-promo-720\.mp4$/);
+  assert.ok(frame.querySelector('img').alt);
+  assert.equal(frame.querySelector('video'), null, 'the script adds the video');
+});
+
+test('the video is muted, waits for the screen, and stops off screen', () => {
+  const { video, buttons, see, window } = open();
+  assert.equal(video.muted, true);
+  assert.equal(video.preload, 'none');
+  assert.ok(video.hasAttribute('playsinline'));
+  assert.equal(video.paused, true);
+  see(1);
+  assert.equal(video.paused, false);
+  assert.deepEqual(buttons.map(button => button.getAttribute('aria-label')), ['Pause video', 'Turn sound on']);
+  see(0);
+  assert.equal(video.paused, true);
+  see(1);
+  buttons[0].click();
+  see(0);
+  see(1);
+  assert.equal(video.paused, true, 'a visitor’s pause is kept');
+  window.close();
+});
+
+test('sound plays through once, then the video goes back to muted', () => {
+  const { video, buttons, see, window } = open();
+  see(1);
+  buttons[1].click();
+  assert.equal(video.muted, false);
+  assert.equal(video.loop, false);
+  assert.equal(buttons[1].getAttribute('aria-label'), 'Turn sound off');
+  video._playing = false;
+  video.dispatchEvent(new window.Event('ended'));
+  assert.equal(video.muted, true);
+  assert.equal(video.loop, true);
+  assert.equal(video.paused, false);
+  window.close();
+});
+
+test('visitors who ask for less motion get the play button instead', () => {
+  const { video, buttons, see, window } = open({ reduced: true });
+  see(1);
+  assert.equal(video.paused, true);
+  assert.equal(buttons[0].getAttribute('aria-label'), 'Play video');
+  buttons[0].click();
+  assert.equal(video.paused, false);
+  window.close();
+});
+
+test('a video that cannot load leaves the still picture', () => {
+  const { frame, video, window } = open();
+  video.dispatchEvent(new window.Event('error'));
+  assert.equal(frame.querySelector('video, button'), null);
+  assert.ok(frame.querySelector('img'));
+  window.close();
+});

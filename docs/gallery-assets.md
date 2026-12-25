@@ -3,3 +3,7 @@
 Page HTML must never link directly to files under `assets/gallery/google-photos-auto/`. The [Google Photos sync](../scripts/sync-google-photos.mjs) publishes versioned filenames and removes files that the current feed no longer references. The Gallery integration reads those URLs from the feed.
 
 For a photo embedded in a page, copy the image to a stable path outside the sync directory. The About page uses `assets/optimized/about/chapter-photo.webp`. Keep descriptive alt text and the image dimensions when updating the page.
+
+## Home page video
+
+The Home page's About section holds a still picture (`.ah-promo`) whose `data-promo-video` names the chapter video, `assets/video/asme-promo-720.mp4`. `Footer Integration.js` adds the muted video and its play and sound buttons over that picture, and `styles/pages/home.css` styles them. To replace the video, publish the new file under a new name with matching `asme-promo-poster-*.webp` pictures, then update the names in `Home Page.html`.
