@@ -6,4 +6,4 @@ For a photo embedded in a page, copy the image to a stable path outside the sync
 
 ## Home page video
 
-The Home page's About section holds a still picture (`.ah-promo`) whose `data-promo-video` names the chapter video, `assets/video/asme-promo-720.mp4`. `Footer Integration.js` adds the muted video and its play and sound buttons over that picture, and `styles/pages/home.css` styles them. To replace the video, publish the new file under a new name with matching `asme-promo-poster-*.webp` pictures, then update the names in `Home Page.html`.
+The Home page's About section holds a still picture (`.ah-promo`) whose `data-promo-video` names the chapter video, `assets/video/asme-promo-720.mp4`. `Footer Integration.js` adds the muted video and its play and sound buttons over that picture, and `styles/pages/home.css` styles them. To replace the video with a new cut, overwrite the file under the same name; visitors get it within about 10 minutes and WordPress needs no change. If the still picture changes too, publish both under new names and update them in `Home Page.html`.
