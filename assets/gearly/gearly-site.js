@@ -146,7 +146,49 @@
     var location = Array.from(footer.querySelectorAll('.asme-footer-contact p span')).find(function (node) { return /office\s/i.test(node.textContent); });
     var officeLocation = '';
     if (location) { var copy = location.cloneNode(true); copy.querySelectorAll('br').forEach(function (node) { node.replaceWith(', '); }); officeLocation = readable(copy).replace(/\s*·\s*/g, ', '); }
-    return { resources: cards, signup: signup, groupme: groupme, officeLocation: officeLocation };
+    var output = { resources: cards, signup: signup, groupme: groupme, officeLocation: officeLocation };
+    var chapter = parseChapterFacts(sources, options);
+    if (Object.keys(chapter).length) output.chapter = chapter;
+    return output;
+  }
+  // Short facts for common questions, read from the public pages so an edit to a
+  // page changes the answer. A page that is not supplied is simply left out.
+  function parseChapterFacts(sources, options) {
+    var facts = {};
+    function text(doc, selector) { var node = doc.querySelector(selector); return node ? readable(node) : ''; }
+    function set(name, value) { if (value) facts[name] = value; }
+    if (sources.join) {
+      Array.from(documentFor(sources.join, options).querySelectorAll('.join-proof-stat')).forEach(function (stat) {
+        var label = text(stat, '.join-proof-label'), value = text(stat, '.join-proof-num');
+        if (/^members$/i.test(label)) set('members', value);
+        if (/^events/i.test(label)) set('eventsPerYear', value);
+      });
+    }
+    if (sources.about) {
+      var about = documentFor(sources.about, options);
+      set('mission', text(about, '.about-hero-copy > p'));
+      set('everyone', Array.from(about.querySelectorAll('.about-hero-badge')).map(readable).find(function (badge) { return /welcome/i.test(badge); }));
+      set('involvement', text(about, '.about-experience .about-section-heading > p'));
+      set('firstVisit', text(about, '.about-action .about-section-heading > p'));
+      var activities = Array.from(about.querySelectorAll('.about-pillar')).map(function (item) { return { title: text(item, 'h3'), text: text(item, 'p') }; }).filter(function (item) { return item.title && item.text; });
+      if (activities.length) facts.activities = activities;
+    }
+    if (sources.leadership) {
+      var leadership = documentFor(sources.leadership, options);
+      var election = leadership.querySelector('.election-intro p');
+      if (election) { var copy = election.cloneNode(true); copy.querySelectorAll('br').forEach(function (node) { node.replaceWith(' '); }); set('officerSelection', readable(copy)); }
+      var roles = Array.from(leadership.querySelectorAll('.role-guide-card')).map(function (role) { return { title: text(role, 'h3'), text: text(role, 'p') }; }).filter(function (role) { return role.title && role.text; });
+      if (roles.length) facts.roles = roles;
+      var merchandise = Array.from(leadership.querySelectorAll('.role-guide-card')).find(function (role) { return /merchandise/i.test(text(role, 'p')); });
+      if (merchandise) set('merchandiseRole', text(merchandise, 'h3'));
+      var partnerships = Array.from(leadership.querySelectorAll('.role-guide-card')).find(function (role) { return /partnerships/i.test(text(role, 'p')); });
+      if (partnerships) set('partnershipRole', text(partnerships, 'h3'));
+    }
+    if (sources.points) {
+      var steps = Array.from(documentFor(sources.points, options).querySelectorAll('.asme-points-step')).map(function (step) { return { title: text(step, '.asme-points-step-title'), text: text(step, '.asme-points-step-description') }; }).filter(function (step) { return step.title && step.text; });
+      if (steps.length) facts.pointSteps = steps;
+    }
+    return facts;
   }
   function tokens(value) { return Array.from(new Set(normalize(value).split(' ').filter(function (token) { return token.length > 2 && !stopwords.has(token); }))); }
   function extract(question, pageHTML, selector, options) {

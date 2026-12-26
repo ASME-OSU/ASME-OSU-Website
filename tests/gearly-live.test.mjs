@@ -77,7 +77,7 @@ test('event date ranges use Eastern calendar days and cache filters independentl
   assert.equal(second.cards.length,2); assert.equal(requests.length,2);
   await api.load('events',{dateRange:{from:'2099-01-01',to:'2099-01-01'}}); assert.equal(requests.length,2);
   const company = await api.load('events',{eventType:'company'}); assert.equal(company.cards.length,1);
-  const missing = await api.load('events',{company:'nonexistent'}); assert.equal(missing.cards.length,0); assert.match(missing.text,/No upcoming events match/);
+  const missing = await api.load('events',{company:'nonexistent'}); assert.equal(missing.cards.length,0); assert.match(missing.text,/don't see an upcoming event on the calendar/);
 });
 test('verified company aliases classify named events, exclude unrelated and canceled events',async()=>{
  const source={checkedAt:new Date().toISOString(),events:[
@@ -316,7 +316,7 @@ test('fresh empty calendar date differs from stale and unavailable calendar feed
   assert.equal(fresh.availability,'fresh');assert.equal(fresh.cards.length,0);assert.match(fresh.text,/don't see a chapter event listed/);assert.equal(fresh.primaryEventId,undefined);
   const old={...octoberFeed(),checkedAt:'2026-10-09T12:00:00Z'};
   const stale=await setup([old],octoberNow).api.load('events',{dateRange:range});
-  assert.equal(stale.availability,'stale');assert.equal(stale.stale,true);assert.match(stale.text,/can't confirm/);assert.doesNotMatch(stale.text,/No upcoming events match/);
+  assert.equal(stale.availability,'stale');assert.equal(stale.stale,true);assert.match(stale.text,/can't confirm/);assert.doesNotMatch(stale.text,/don't see/);
   const missingDate=await setup([{events:[]}],octoberNow).api.load('events');assert.equal(missingDate.stale,true);assert.match(missingDate.text,/can't confirm/);
   for(const source of [new Error('Network failed'),{events:null},'malformed']){
     const unavailable=await setup([source],octoberNow).api.load('events',{dateRange:range});
@@ -338,7 +338,7 @@ test('projects and competitions retain type filtering and company/date questions
   const project=await api.load('events',{query:'What hands-on projects or design competitions can I get involved in through ASME?',eventType:'competition'});
   assert.deepEqual(Array.from(project.cards,c=>c.id),['bridge']);
   const company=await api.load('events',{query:'Will SpaceX be at the meeting tomorrow?',company:'spacex',dateRange:{from:'2026-10-16',to:'2026-10-16'}});
-  assert.equal(company.cards.length,0);assert.match(company.text,/don't see a chapter event listed/);
+  assert.equal(company.cards.length,0);assert.match(company.text,/don't see an upcoming event on /);
 });
 test('detail requests without a primary selection ask which event and never assume the first',async()=>{
   const {api}=setup([octoberFeed(),octoberFeed(),octoberFeed()],octoberNow);
@@ -432,7 +432,7 @@ test('time boundaries are strict and independently cached, including midnight an
   const after=await api.load('events',{afterMinutes:0});assert.deepEqual(Array.from(after.cards,c=>c.id),['one','five']);
   const before=await api.load('events',{beforeMinutes:60});assert.deepEqual(Array.from(before.cards,c=>c.id),['midnight']);
   const both=await api.load('events',{afterMinutes:0,beforeMinutes:300});assert.deepEqual(Array.from(both.cards,c=>c.id),['one']);
-  const none=await api.load('events',{beforeMinutes:0});assert.equal(none.cards.length,0);assert.match(none.text,/selected start time and other filters/);
+  const none=await api.load('events',{beforeMinutes:0});assert.equal(none.cards.length,0);assert.match(none.text,/don't see an upcoming event at that time.*all-day events have no listed start time/);
   await api.load('events',{afterMinutes:0});assert.equal(requests.length,4);
 });
 
@@ -465,11 +465,11 @@ test('event replies expose retained filters including empty results and use veri
   const {api}=setup([source,source,source],now);api.configure({companies:[{id:'acme',name:'Acme Engines',aliases:['Acme']}]});
   const options={dateRange:{from:'2026-02-02',to:'2026-02-02'},company:'acme',eventType:'workshop',afterMinutes:1020,beforeMinutes:1140};
   const match=await api.load('events',options);
-  assert.match(match.text,/Filters: 2026-02-02 · Acme Engines · workshop · starts after 5:00 PM Eastern · starts before 7:00 PM Eastern/);
-  const empty=await api.load('events',{...options,beforeMinutes:1080});assert.equal(empty.cards.length,0);assert.match(empty.text,/Filters: .*starts before 6:00 PM Eastern/);
+  assert.match(match.text,/Acme workshop is on Monday, February 2 at 6:00 PM.*Showing: Acme Engines · workshop · starts after 5:00 PM Eastern · starts before 7:00 PM Eastern/);
+  const empty=await api.load('events',{...options,beforeMinutes:1080});assert.equal(empty.cards.length,0);assert.match(empty.text,/Looked for: Acme Engines · workshop .*starts before 6:00 PM Eastern/);
   // A result-selection request retrieves the exact item, so filters are not
   // advertised as though they were applied to that selected-item answer.
-  const selected=await api.load('events',{...options,selectedEventId:'match'});assert.equal(selected.cards[0].id,'match');assert.doesNotMatch(selected.text,/Filters:/);
+  const selected=await api.load('events',{...options,selectedEventId:'match'});assert.equal(selected.cards[0].id,'match');assert.doesNotMatch(selected.text,/Showing:|Looked for:/);
 });
 
 test('time filters exclude date-only events even when an allDay flag is missing',async()=>{

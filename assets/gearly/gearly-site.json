@@ -862,6 +862,79 @@
       "url": "https://groupme.com/join_group/95825283/iaBgk5Ld",
       "text": "Event reminders and chapter conversation, all in one place."
     },
-    "officeLocation": "Scott Laboratory, Office N147, 201 W. 19th Avenue, Columbus, OH 43210"
+    "officeLocation": "Scott Laboratory, Office N147, 201 W. 19th Avenue, Columbus, OH 43210",
+    "chapter": {
+      "members": "466+",
+      "eventsPerYear": "25+",
+      "mission": "Our mission is to connect Ohio State students with industry, practical experience, and a supportive engineering community so they can grow as professionals and leaders.",
+      "everyone": "All interested students welcome",
+      "involvement": "Come to one event or help shape the chapter. There is a useful next step whether you are exploring engineering, preparing for recruiting, or ready to lead.",
+      "firstVisit": "You do not need to be a mechanical engineering major or arrive with experience. Start with an event that interests you, meet a few people, and build from there.",
+      "activities": [
+        {
+          "title": "Meet Employers",
+          "text": "Hear from engineers and recruiters at company sessions, technical talks, and networking events."
+        },
+        {
+          "title": "Build Practical Skills",
+          "text": "Practice career skills and join workshops, projects, and competitions."
+        },
+        {
+          "title": "Find Your Community",
+          "text": "Meet students across class years through socials, outreach, and service."
+        },
+        {
+          "title": "Lead and Serve",
+          "text": "Volunteer, organize events, and pursue committee or executive-board roles."
+        }
+      ],
+      "officerSelection": "Officer selection takes place each spring. Watch chapter announcements for applications, interviews, and dates.",
+      "roles": [
+        {
+          "title": "President",
+          "text": "Leads chapter meetings, coordinates the officer team, and appoints committees with the board’s approval."
+        },
+        {
+          "title": "Vice President / Corporate Liaison",
+          "text": "Supports the President and builds industry partnerships, bringing in sponsors and recognizing their support for the chapter."
+        },
+        {
+          "title": "Treasurer",
+          "text": "Keeps chapter finances organized, from advisor-approved payments and purchase orders to sponsor invoices and financial records."
+        },
+        {
+          "title": "Administrator",
+          "text": "Coordinates meeting spaces and chapter merchandise, making sure rooms are reserved and orders reach members."
+        },
+        {
+          "title": "Social Chair",
+          "text": "Brings members together through social events, coordinating plans, promotion, and budgets with the President and Treasurer."
+        },
+        {
+          "title": "Webmaster",
+          "text": "Maintains the chapter website and social accounts so members can find events, officer contacts, and current information."
+        },
+        {
+          "title": "E-Council Representative",
+          "text": "Connects ASME with Engineering Council, shares meeting updates, maintains chapter registration, and coordinates funding requests with the Treasurer."
+        }
+      ],
+      "merchandiseRole": "Administrator",
+      "partnershipRole": "Vice President / Corporate Liaison",
+      "pointSteps": [
+        {
+          "title": "Check in",
+          "text": "Use the event form."
+        },
+        {
+          "title": "Get verified",
+          "text": "Roster, event, and duplicates are checked."
+        },
+        {
+          "title": "See your total",
+          "text": "The dashboard updates automatically."
+        }
+      ]
+    }
   }
 }

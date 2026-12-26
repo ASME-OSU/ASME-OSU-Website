@@ -70,7 +70,7 @@ test('compound clauses are deduplicated and contact includes the configured emai
  assert.deepEqual(Array.from(engine.planQuestions(data,'join and join and dues'),p=>p.result.intent.id),['join','dues']);const page=await start();await page.ask('how do I join and contact ASME');assert.match(page.reply(),/asme@osu.edu/);assert.ok([...page.w.document.querySelectorAll('.gearly-bot')].at(-1).querySelector('a[href="mailto:asme@osu.edu"]'));page.dom.window.close();
 });
 test('points source read time is distinct from its unknown update time',()=>{
- const note=engine.sourceNote({sourceLabel:'Public points',checkedAt:'2026-01-15T23:00:00Z'});assert.match(note,/Refresh time unavailable/);assert.match(note,/Read Jan 15, 2026.*6:00 PM EST/);assert.doesNotMatch(note,/Updated/);
+ const note=engine.sourceNote({sourceLabel:'Public points',checkedAt:'2026-01-15T23:00:00Z'});assert.match(note,/Checked Jan 15, 2026.*6:00 PM EST/);assert.doesNotMatch(note,/Updated/);
 });
 test('a company brand containing and stays one clause within a compound question',()=>{
  const plans=engine.planQuestions(data,'Pratt and Whitney events and how do I join');assert.equal(plans.length,2);assert.equal(plans[0].result.entities.company,'pratt-whitney');assert.equal(plans[1].result.intent.id,'join');
@@ -90,5 +90,5 @@ test('saved mixed officer cards retain their own role for later contact followup
 test('selecting an ambiguous member also shows the actual public sheet read time',async()=>{
  const page=await start(w=>{w.GearlyLive={configure(){},load:async(_kind,options)=>options.selection?{text:'Public matched member',cards:[],checkedAt:'2026-01-15T23:00:00Z',sourceLabel:'Public leaderboard'}:{text:'Choose a match',cards:[],candidates:[{label:'Avery Example · Autumn',name:'Avery Example',selection:'public-row:1'}]}};});
  await page.ask('my points');await page.ask('Avery Example');[...page.w.document.querySelectorAll('.gearly-chip')].find(button=>button.textContent.includes('Avery Example')).click();
- for(let n=0;n<20&&!/Read Jan/.test(page.reply());n++)await new Promise(resolve=>setTimeout(resolve,2));assert.match(page.reply(),/Read Jan 15, 2026.*6:00 PM EST/);assert.doesNotMatch(page.w.sessionStorage.getItem('gearly_state_v1'),/Avery Example/);page.dom.window.close();
+ for(let n=0;n<20&&!/Checked Jan/.test(page.reply());n++)await new Promise(resolve=>setTimeout(resolve,2));assert.match(page.reply(),/Checked Jan 15, 2026.*6:00 PM EST/);assert.doesNotMatch(page.w.sessionStorage.getItem('gearly_state_v1'),/Avery Example/);page.dom.window.close();
 });

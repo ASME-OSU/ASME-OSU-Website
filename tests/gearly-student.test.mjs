@@ -60,7 +60,7 @@ test('policy boundaries do not turn missing facts into rules or promotions', () 
 });
 
 test('negations, unrelated questions, secrets, leadership and sponsorship keep existing routing', () => {
-  for (const question of ['purple space bananas', 'What is your Instagram password?', 'instagram reactor meltdown', 'president of another planet', 'my chemistry exam points', 'do not join', 'never contact', 'quit join', 'dont show photos', 'cancel my newsletter', 'I am not interested in GroupMe', 'Who is the current president, and how can I contact the officers?', 'Please provide vice president email', 'Who are the officers?', 'How do I sponsor ASME?', 'sponsorship packages', 'show gallery and leaderboard', 'show gallery and newsletter', 'How can I join a chess club?', 'How do I join SAE?', 'Office 365 resume template']) assert.equal(answer(question), null, question);
+  for (const question of ['purple space bananas', 'What is your Instagram password?', 'instagram reactor meltdown', 'president of another planet', 'my chemistry exam points', 'do not join', 'never contact', 'quit join', 'dont show photos', 'cancel my newsletter', 'I am not interested in GroupMe', 'Who is the current president, and how can I contact the officers?', 'Please provide vice president email', 'Who are the officers?', 'sponsorship packages', 'show gallery and leaderboard', 'show gallery and newsletter', 'How can I join a chess club?', 'How do I join SAE?', 'Office 365 resume template']) assert.equal(answer(question), null, question);
 });
 
 test('source edits flow into answers and destinations rather than a parallel policy list', async () => {

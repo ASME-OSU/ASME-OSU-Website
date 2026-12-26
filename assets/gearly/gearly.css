@@ -42,6 +42,8 @@
 .gearly-root .gearly-card { display:block; padding:10px; margin-top:8px; border:1px solid var(--gearly-border); border-radius:12px; background:var(--gearly-bg); color:var(--gearly-fg); text-decoration:none; }
 .gearly-card span,.gearly-place-copy strong,.gearly-place-copy > span { display:block; }
 .gearly-card span { margin-top:4px; }
+/* Where live information came from: kept below the answer and its links. */
+.gearly-source:not([hidden]) { display:block; margin-top:8px; color:var(--gearly-muted); font-size:11px; line-height:1.4; }
 .gearly-root .gearly-place-card { position:relative; display:block; width:calc(100% - 12px); min-height:100px; margin:12px 0 0 12px; padding:12px 10px 12px 42px; border:1px solid var(--gearly-hero-border); border-radius:14px; background:var(--gearly-bg); color:var(--gearly-fg); text-align:left; line-height:1.4; }
 .gearly-place-sprite { position:absolute; left:-20px; top:8px; width:54px; height:80px; object-fit:contain; pointer-events:none; transition:transform .18s ease-out; }
 .gearly-place-copy strong { font-size:14px; }
