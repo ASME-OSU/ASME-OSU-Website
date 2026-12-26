@@ -130,8 +130,8 @@ test('large screens get the sharp video; phones and slow connections do not', ()
   assert.equal(source({ width: 390, screenWidth: 390 }), '720');
   assert.equal(source({ width: 800, screenWidth: 1920 }), '720');
   assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '3g' } }), '720');
-  assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '4g', downlink: 1.5 } }), '720');
-  assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '4g', downlink: 10 } }), '1440');
+  assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '4g', saveData: true } }), '720');
+  assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '4g', downlink: 1.7 } }), '1440', 'an unmeasured connection is not slow');
   assert.ok(fs.existsSync('assets/video/asme-promo-1440.mp4'));
 });
 
