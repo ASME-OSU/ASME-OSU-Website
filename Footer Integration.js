@@ -520,8 +520,15 @@
     video.disablePictureInPicture = true;
     allowCasting(false);
     video.tabIndex = -1;
-    video.setAttribute('aria-label', 'Chapter video, 32 seconds, music only: career fairs, guest speakers, pickleball, ice cream, game nights, and members together.');
-    video.src = frame.getAttribute('data-promo-video');
+    video.setAttribute('aria-label', 'Chapter video, 34 seconds, music only: career fairs, guest speakers, pickleball, ice cream, game nights, and members together.');
+    var smallSource = frame.getAttribute('data-promo-video');
+    // Large screens get the sharp 1440p file. Phones, small windows, and slow
+    // connections keep the 720p one, and so does anyone the big file fails for.
+    var sharpSource = smallSource.replace(/-720\.mp4$/, '-1440.mp4');
+    var slow = connection && (connection.saveData || /2g|3g/.test(connection.effectiveType || '') || connection.downlink < 5);
+    var sharp = !slow && sharpSource !== smallSource && window.innerWidth >= 900 &&
+      window.screen.width * (window.devicePixelRatio || 1) >= 1600;
+    video.src = sharp ? sharpSource : smallSource;
 
     function isCasting() {
       return !!video.remote && video.remote.state !== undefined && video.remote.state !== 'disconnected';
@@ -632,6 +639,12 @@
       if (poster) poster.setAttribute('aria-hidden', 'true');
     });
     video.addEventListener('error', function () {
+      if (sharp) {
+        sharp = false;
+        video.src = smallSource;
+        if (wantsPlay && onScreen) play();
+        return;
+      }
       video.remove();
       controls.remove();
       expandButton.remove();

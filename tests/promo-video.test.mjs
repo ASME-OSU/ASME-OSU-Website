@@ -6,9 +6,12 @@ import { JSDOM } from 'jsdom';
 const script = fs.readFileSync('Footer Integration.js', 'utf8');
 const home = fs.readFileSync('Home Page.html', 'utf8');
 
-function open({ reduced = false } = {}) {
+function open({ reduced = false, width = 1024, screenWidth = 0, connection } = {}) {
   const dom = new JSDOM(`<div id="page"><div class="entry-content">${home}</div></div>`, { url: 'https://org.osu.edu/asme/', runScripts: 'outside-only' });
   const { window } = dom;
+  window.innerWidth = width;
+  Object.defineProperty(window.screen, 'width', { configurable: true, get: () => screenWidth });
+  if (connection) Object.defineProperty(window.navigator, 'connection', { configurable: true, value: connection });
   const observers = [];
   window.IntersectionObserver = class {
     constructor(run) { this.run = run; this.targets = []; observers.push(this); }
@@ -119,4 +122,26 @@ test('the still is the first frame, and the title card shows when nothing will p
   const still = open({ reduced: true }).frame.querySelector('img');
   assert.match(still.src, /asme-promo-card-1280\.webp$/);
   assert.doesNotMatch(still.srcset, /poster/);
+});
+
+test('large screens get the sharp video; phones and slow connections do not', () => {
+  const source = options => open(options).video.src.match(/asme-promo-(\d+)\.mp4$/)[1];
+  assert.equal(source({ width: 1440, screenWidth: 1920 }), '1440');
+  assert.equal(source({ width: 390, screenWidth: 390 }), '720');
+  assert.equal(source({ width: 800, screenWidth: 1920 }), '720');
+  assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '3g' } }), '720');
+  assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '4g', downlink: 1.5 } }), '720');
+  assert.equal(source({ width: 1440, screenWidth: 1920, connection: { effectiveType: '4g', downlink: 10 } }), '1440');
+  assert.ok(fs.existsSync('assets/video/asme-promo-1440.mp4'));
+});
+
+test('if the sharp video fails, the smaller one plays instead', () => {
+  const { frame, video, see, window } = open({ width: 1440, screenWidth: 1920 });
+  see(1);
+  video.dispatchEvent(new window.Event('error'));
+  assert.match(video.src, /asme-promo-720\.mp4$/);
+  assert.equal(video.paused, false);
+  assert.equal(frame.querySelectorAll('button').length, 3);
+  video.dispatchEvent(new window.Event('error'));
+  assert.equal(frame.querySelector('video'), null, 'the still picture stays');
 });
