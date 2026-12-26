@@ -406,7 +406,8 @@
       ],
       "related": [],
       "requires": [],
-      "static": true
+      "static": true,
+      "label": "Joining"
     },
     {
       "id": "dues",
@@ -425,7 +426,12 @@
         "fees": 3,
         "cost": 3
       },
-      "negations": [],
+      "negations": [
+        "sponsor",
+        "sponsoring",
+        "sponsorship",
+        "sponsors"
+      ],
       "response": {
         "text": "Joining the chapter newsletter and GroupMe is free. ASME National membership is separate; check the Join FAQ for the published details.",
         "cards": [
@@ -444,7 +450,8 @@
       ],
       "related": [],
       "requires": [],
-      "static": true
+      "static": true,
+      "label": "Cost to join"
     },
     {
       "id": "eligibility",
@@ -493,7 +500,8 @@
       "source": {
         "page": "https://org.osu.edu/asme/join/",
         "section": "[data-gearly=\"join-faq\"]"
-      }
+      },
+      "label": "Who can join"
     },
     {
       "id": "newsletter",
@@ -534,7 +542,8 @@
       ],
       "related": [],
       "requires": [],
-      "static": true
+      "static": true,
+      "label": "Newsletter"
     },
     {
       "id": "groupme",
@@ -571,7 +580,8 @@
       ],
       "related": [],
       "requires": [],
-      "static": true
+      "static": true,
+      "label": "GroupMe"
     },
     {
       "id": "events",
@@ -621,7 +631,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "events"
+      "liveSource": "events",
+      "label": "Upcoming events"
     },
     {
       "id": "meetings",
@@ -655,7 +666,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "events"
+      "liveSource": "events",
+      "label": "Meetings"
     },
     {
       "id": "company-sessions",
@@ -690,7 +702,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "events"
+      "liveSource": "events",
+      "label": "Company sessions"
     },
     {
       "id": "social-events",
@@ -729,7 +742,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "events"
+      "liveSource": "events",
+      "label": "Socials"
     },
     {
       "id": "workshops",
@@ -764,7 +778,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "events"
+      "liveSource": "events",
+      "label": "Workshops"
     },
     {
       "id": "projects",
@@ -812,7 +827,8 @@
       "source": {
         "page": "https://org.osu.edu/asme/aboutus/",
         "section": ".about-experience"
-      }
+      },
+      "label": "Projects"
     },
     {
       "id": "officer",
@@ -822,7 +838,10 @@
         "show leadership",
         "current officers",
         "who runs the club",
-        "who is in charge of the chapter"
+        "who is in charge of the chapter",
+        "whos in charge",
+        "who is in charge",
+        "who runs asme"
       ],
       "keywords": {
         "officers": 3,
@@ -858,7 +877,8 @@
       "source": {
         "page": "https://org.osu.edu/asme/leadership/",
         "section": ".lb-current-year"
-      }
+      },
+      "label": "Officers"
     },
     {
       "id": "president",
@@ -891,7 +911,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "President"
     },
     {
       "id": "vice-president",
@@ -922,7 +943,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "Vice President"
     },
     {
       "id": "treasurer",
@@ -954,7 +976,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "Treasurer"
     },
     {
       "id": "administrator",
@@ -985,7 +1008,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "Administrator"
     },
     {
       "id": "social-chair",
@@ -1017,7 +1041,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "Social Chair"
     },
     {
       "id": "webmaster",
@@ -1050,7 +1075,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "Webmaster"
     },
     {
       "id": "ecouncil",
@@ -1081,7 +1107,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "E-Council Representative"
     },
     {
       "id": "contact",
@@ -1116,7 +1143,8 @@
       ],
       "related": [],
       "requires": [],
-      "static": true
+      "static": true,
+      "label": "Contact"
     },
     {
       "id": "sponsors",
@@ -1160,7 +1188,8 @@
       "source": {
         "page": "https://org.osu.edu/asme/current-sponsors/",
         "section": ".asme-sponsors-page"
-      }
+      },
+      "label": "Current sponsors"
     },
     {
       "id": "sponsorship",
@@ -1178,7 +1207,9 @@
         "tell me about sponsorship options",
         "show sponsorship levels",
         "My business wants to support ASME financially",
-        "Where can a company learn about sponsorship levels?"
+        "Where can a company learn about sponsorship levels?",
+        "how much does it cost to sponsor",
+        "sponsorship cost"
       ],
       "keywords": {
         "sponsorship": 3,
@@ -1221,7 +1252,8 @@
       "source": {
         "page": "https://org.osu.edu/asme/sponsor-asme/",
         "section": "[data-gearly=\"sponsor-tiers\"]"
-      }
+      },
+      "label": "Sponsoring ASME"
     },
     {
       "id": "resources",
@@ -1280,7 +1312,8 @@
         }
       ],
       "related": [],
-      "requires": []
+      "requires": [],
+      "label": "Member Resources"
     },
     {
       "id": "member-points",
@@ -1316,7 +1349,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "points"
+      "liveSource": "points",
+      "label": "How points work"
     },
     {
       "id": "leaderboard",
@@ -1381,7 +1415,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "leaderboard"
+      "liveSource": "leaderboard",
+      "label": "Leaderboard"
     },
     {
       "id": "point-values",
@@ -1422,7 +1457,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "points"
+      "liveSource": "points",
+      "label": "Point values"
     },
     {
       "id": "careers",
@@ -1484,7 +1520,8 @@
       "source": {
         "page": "https://org.osu.edu/asme/member-resources/",
         "section": "#professional-dev"
-      }
+      },
+      "label": "Career help"
     },
     {
       "id": "about",
@@ -1530,7 +1567,8 @@
       "source": {
         "page": "https://org.osu.edu/asme/aboutus/",
         "section": ".about-hero"
-      }
+      },
+      "label": "What ASME does"
     },
     {
       "id": "instagram",
@@ -1567,7 +1605,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "instagram"
+      "liveSource": "instagram",
+      "label": "Instagram"
     },
     {
       "id": "social-media",
@@ -1597,7 +1636,8 @@
       "related": [],
       "requires": [],
       "liveSource": "instagram",
-      "static": true
+      "static": true,
+      "label": "Social media"
     },
     {
       "id": "gallery",
@@ -1642,7 +1682,8 @@
       ],
       "related": [],
       "requires": [],
-      "liveSource": "gallery"
+      "liveSource": "gallery",
+      "label": "Photos"
     },
     {
       "id": "greeting",
@@ -2129,6 +2170,18 @@
           "due date",
           "fee due"
         ]
+      },
+      {
+        "id": "general-body",
+        "aliases": [
+          "general body meeting",
+          "general body meetings",
+          "general body",
+          "general meeting",
+          "general meetings",
+          "gbm",
+          "gbms"
+        ]
       }
     ]
   },
@@ -2291,6 +2344,17 @@
     "ice-skating": [
       "ice skating",
       "skating"
+    ],
+    "general-body": [
+      "gbm",
+      "general body",
+      "general meeting",
+      "gb"
+    ],
+    "study-tables": [
+      "study tables",
+      "study table",
+      "pups n study"
     ]
   },
   "featuredTopics": [

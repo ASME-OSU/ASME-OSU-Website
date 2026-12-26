@@ -74,13 +74,33 @@
     var description = publicDescription(event), location = clean(event.location);
     return { id: eventID(event), title: clean(event.title, 150) || 'Chapter event', text: when + (event.allDay ? ' · All day' : '') + (location ? ' · ' + location : ''), url: safeURL(event.url, pages + 'calendar/'), detailAvailable: Boolean(location || description), start: clean(event.start, 40), end: clean(event.end, 40), location: location, description: description };
   }
+  // "Wednesday, February 17 at 5:30 PM", or only the day for all-day entries.
+  function spokenWhen(event) {
+    if (event.allDay && /^\d{4}-\d{2}-\d{2}$/.test(event.start)) return new Date(event.start + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+    var day = date(event.start).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' });
+    return event.allDay ? day : day + ' at ' + date(event.start).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  }
+  function spokenRange(range) {
+    if (!range || !(range.from || range.to)) return '';
+    function day(value, options) { return new Date(value + 'T12:00:00Z').toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, options)); }
+    if (range.from && range.from === range.to) return 'on ' + day(range.from, { weekday: 'long', month: 'long', day: 'numeric' });
+    if (!range.from || !range.to) return range.from ? 'after ' + day(range.from, { month: 'long', day: 'numeric' }) : 'before ' + day(range.to, { month: 'long', day: 'numeric' });
+    var end = new Date(range.to + 'T12:00:00Z'), lastDay = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate();
+    if (/-01$/.test(range.from) && range.from.slice(0, 7) === range.to.slice(0, 7) && end.getUTCDate() === lastDay) return 'in ' + day(range.from, { month: 'long' });
+    return 'from ' + day(range.from, { month: 'long', day: 'numeric' }) + ' to ' + day(range.to, { month: 'long', day: 'numeric' });
+  }
+  function eventSentence(event, lead) {
+    return lead + clean(event.title, 150) + ' is on ' + spokenWhen(event) + '.';
+  }
   function detailRequests(query) {
     var q = words(query), details = [];
     if (/\b(rsvp|register|registration|sign up)\b/.test(q)) details.push({label:'RSVP', match:/\b(rsvp|register|registration|sign up)\b/i, unknown:'whether an RSVP or registration is required'});
     if (/\b(food|pizza|meal|eat|dinner|lunch|snacks?|refreshments?)\b/.test(q)) details.push({label:'Food', match:/\b(food|pizza|meal|dinner|lunch|snacks?|refreshments?|catered)\b/i, unknown:'whether food will be provided'});
+    if (/\bbring\b/.test(q) && !/\b(laptop|computer|friends?|someone|guests?)\b/.test(q)) details.push({label:'What to bring', match:/\bbring\b/i, unknown:'anything to bring'});
     if (/\b(laptop|computer)\b/.test(q)) details.push({label:'Laptop', match:/\b(laptop|computer)\b/i, unknown:'whether you need to bring a laptop'});
     if (/\b(prior|prerequisite|experience|beginner|knowledge|know|preparation|prepare)\b/.test(q)) details.push({label:'Prior knowledge / preparation', match:/\b(prior|prerequisites?|experience|beginner|knowledge|preparation|prepare)\b/i, unknown:'whether prior knowledge or preparation is required'});
     if (/\b(age|under 21|21|twenty one|minor|freshman|first year)\b/.test(q)) details.push({label:'Age eligibility', match:/\b(age|under.?21|21\+|21 and|21 or|twenty.one|minors?|all ages)\b/i, unknown:'whether students under 21 can attend or any other age requirement'});
+    if (/\b(costs?|price|money|pay|tickets?|how much)\b/.test(q) || /\bfree\b(?! (?:food|pizza|snacks?|lunch|dinner))/.test(q)) details.push({label:'Cost', match:/\b(free|costs?|price|tickets?|pay)\b|\$\d/i, unknown:'a cost'});
     if (/\b(where|location|venue|room)\b/.test(q)) details.push({label:'Location', match:/\b(location|venue|room|meet at|held at|take place at)\b/i, unknown:'a location'});
     return details;
   }
@@ -93,9 +113,8 @@
       return detail.label + ': The listing does not specify ' + detail.unknown + '.';
     }).join(' ');
   }
-  function eventFilterSummary(options) {
-    var filters = [], range = options.dateRange || {};
-    if (range.from || range.to) filters.push(range.from && range.to && range.from === range.to ? range.from : (range.from || 'any date') + ' to ' + (range.to || 'any date'));
+  function eventFilterSummary(options, minimum, label) {
+    var filters = [];
     if (options.company) {
       var company = companies.find(function (entry) { return entry.id === options.company; });
       filters.push(company ? clean(company.name, 100) : 'requested company');
@@ -107,22 +126,70 @@
       var hour = Math.floor(minutes / 60), minute = String(minutes % 60).padStart(2, '0');
       filters.push((key === 'afterMinutes' ? 'starts after ' : 'starts before ') + (hour % 12 || 12) + ':' + minute + (hour < 12 ? ' AM' : ' PM') + ' Eastern');
     });
-    return filters.length ? ' Filters: ' + filters.join(' · ') + '.' : '';
+    return filters.length >= (minimum || 1) ? ' ' + (label || 'Showing') + ': ' + filters.join(' · ') + '.' : '';
+  }
+  function lastEventDay(e) {
+    var startDay = easternDay(e.start), endDay = easternDay(e.end || e.start);
+    // Date-only all-day entries end on the day before their stated end date.
+    return e.allDay && /^\d{4}-\d{2}-\d{2}$/.test(e.start) && e.end && /^\d{4}-\d{2}-\d{2}$/.test(e.end) && endDay > startDay ? endDay - 1 : endDay;
+  }
+  function isUpcoming(e, now) {
+    return e.allDay && /^\d{4}-\d{2}-\d{2}$/.test(e.start) ? lastEventDay(e) >= easternDay(now) : date(e.end || e.start).getTime() >= now;
+  }
+  function publishedEvent(e) {
+    return Boolean(e && isChapterEvent(e) && e.cancelled !== true && !/^(cancelled|canceled)$/i.test(e.status || '') && date(e.start) && date(e.end || e.start) && +date(e.end || e.start) >= +date(e.start));
+  }
+  function matchesTopic(e, options) {
+    var text = clean(e.title) + ' ' + clean(e.description), company = companies.find(function (c) { return c.id === options.company; });
+    if (options.company && !(company ? company.aliases.some(function (a) { return mentions(text, a); }) : mentions(text, options.company))) return false;
+    if (options.eventType) {
+      var type = options.eventType.toLowerCase(), vocabulary = eventTypes[type];
+      var classified = Array.isArray(vocabulary) && vocabulary.some(function (keyword) { return mentions(text, keyword); });
+      if (!(clean(e.eventType, 60).toLowerCase() === type || classified || type === 'company' && knownCompany(text))) return false;
+    }
+    return true;
+  }
+  function topicName(options) {
+    var company = options.company && companies.find(function (entry) { return entry.id === options.company; });
+    if (company) return clean(company.name, 100).split('|')[0].trim();
+    return clean(options.eventType, 60).replace(/-/g, ' ');
+  }
+  // Ordinary question words never identify an event by themselves.
+  var titleFiller = new Set('thing things stuff again like going happening coming still next more happens happen many much some any other all get got lot kind play out off up here now soon ever yet say said says'.split(' '));
+  function stem(word) { return word.length > 4 && /ies$/.test(word) ? word.slice(0, -3) + 'y' : word.length > 3 && /s$/.test(word) && !/ss$/.test(word) ? word.slice(0, -1) : word; }
+  function nameWords(value) {
+    return Array.from(new Set(words(value).split(' ').filter(function (word) { return word.length > 1 && !/^\d+$/.test(word) && !eventStop.has(word) && !titleFiller.has(word); }).map(stem)));
+  }
+  // Upcoming events whose published title is what the visitor typed. Either every
+  // topic word they used is in the title, or they used the whole title.
+  function eventsNamed(events, query, now) {
+    var asked = nameWords(query);
+    if (!asked.length) return [];
+    var ranked = events.filter(function (e) { return publishedEvent(e) && isUpcoming(e, now); }).map(function (e) {
+      var title = nameWords(e.title), hits = asked.filter(function (word) { return title.includes(word); }).length;
+      return { event: e, hits: hits, named: hits > 0 && hits >= title.length / 2 && (hits === asked.length || hits === title.length) };
+    }).filter(function (entry) { return entry.named; });
+    var most = Math.max.apply(null, ranked.map(function (entry) { return entry.hits; }).concat(0));
+    return ranked.filter(function (entry) { return entry.hits === most; }).map(function (entry) { return entry.event; }).sort(function (a, b) { return date(a.start) - date(b.start); });
+  }
+  function pastResult(data, options, updated) {
+    var now = Date.now();
+    var events = (Array.isArray(data.events) ? data.events : []).filter(function (e) { return publishedEvent(e) && !isUpcoming(e, now) && matchesTopic(e, options); }).sort(function (a, b) { return date(b.start) - date(a.start); });
+    var since = date(data.windowStart), name = topicName(options), named = name ? /^[aeiou]/i.test(name) ? 'an ' + name : 'a ' + name : 'a';
+    var start = since ? since.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long', year: 'numeric' }) : '';
+    if (!events.length) return result("I don't see " + named + ' event on the chapter calendar' + (start ? ' since ' + start : '') + '.', [], updated, 'Google Calendar');
+    return result((name ? 'The most recent ' + name + ' event' : 'The most recent chapter event') + ' on the calendar was ' + clean(events[0].title, 150) + ' on ' + spokenWhen(events[0]).replace(/ at .*/, '') + '.', events.slice(0, 3).map(eventCard), updated, 'Google Calendar');
   }
   function eventResult(data, options, updated) {
     var now = Date.now(), selectedID = options.selectedEventId || options.eventId;
     var requested = detailRequests(options.query), range = options.dateRange || {};
     var timeFiltered = Number.isInteger(options.afterMinutes) || Number.isInteger(options.beforeMinutes);
     var sourceTime = date(updated), stale = !sourceTime || now - sourceTime.getTime() > 3 * 3600000;
-    var eligible = data.events.filter(function (e) {
-      return e && isChapterEvent(e) && e.cancelled !== true && !/^(cancelled|canceled)$/i.test(e.status || '') && date(e.start) && date(e.end || e.start) && +date(e.end || e.start) >= +date(e.start);
-    });
+    var eligible = data.events.filter(publishedEvent);
     var selected = selectedID ? eligible.filter(function (e) { return eventID(e) === selectedID; }) : [];
     var candidates = selectedID ? selected : eligible.filter(function (e) {
-      var startDay = easternDay(e.start), endDay = easternDay(e.end || e.start);
-      var allDayDates = e.allDay && /^\d{4}-\d{2}-\d{2}$/.test(e.start);
-      if (allDayDates && e.end && /^\d{4}-\d{2}-\d{2}$/.test(e.end) && endDay > startDay) endDay--;
-      if (allDayDates ? endDay < easternDay(now) : date(e.end || e.start).getTime() < now) return false;
+      if (!isUpcoming(e, now)) return false;
+      var startDay = easternDay(e.start), endDay = lastEventDay(e);
       var firstDay = new Date(startDay * 86400000).toISOString().slice(0, 10), lastDay = new Date(endDay * 86400000).toISOString().slice(0, 10);
       if (range.from && lastDay < range.from || range.to && firstDay > range.to) return false;
       if (timeFiltered) {
@@ -134,14 +201,7 @@
         var minutes = Number(clock.hour) * 60 + Number(clock.minute);
         if (Number.isInteger(options.afterMinutes) && minutes <= options.afterMinutes || Number.isInteger(options.beforeMinutes) && minutes >= options.beforeMinutes) return false;
       }
-      var text = clean(e.title) + ' ' + clean(e.description), company = companies.find(function (c) { return c.id === options.company; });
-      if (options.company && !(company ? company.aliases.some(function (a) { return mentions(text, a); }) : mentions(text, options.company))) return false;
-      if (options.eventType) {
-        var type = options.eventType.toLowerCase(), vocabulary = eventTypes[type];
-        var classified = Array.isArray(vocabulary) && vocabulary.some(function (keyword) { return mentions(text, keyword); });
-        if (!(clean(e.eventType, 60).toLowerCase() === type || classified || type === 'company' && knownCompany(text))) return false;
-      }
-      return true;
+      return matchesTopic(e, options);
     });
     candidates.sort(function (a, b) { return date(a.start) - date(b.start); });
     var terms = Array.from(new Set(words(options.query).split(' ').filter(function (term) { return term.length > 1 && !/^\d+$/.test(term) && !eventStop.has(term); })));
@@ -157,15 +217,28 @@
     var next = /\bnext\b/.test(queryWords) && !/\bnext (?:week|month|semester|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(queryWords);
     var primary = candidates.length === 1 || next && candidates.length && +date(candidates[0].start) < +date(candidates[1].start);
     var ambiguous = requested.length && candidates.length > 1 && !primary;
-    var cards = candidates.slice(0, 3).map(eventCard), message;
+    var offset = !selectedID && Number.isInteger(options.offset) ? options.offset : 0;
+    var shown = candidates.slice(offset, offset + 3), left = candidates.length - offset - shown.length;
+    var cards = shown.map(eventCard), message, when = spokenRange(range), topic = topicName(options);
+    var single = selectedID || candidates.length === 1 && (named || options.eventType || options.company);
     if (selectedID && !candidates.length) message = 'The previously selected event is unavailable in this public calendar snapshot. Please choose an event from the calendar.';
-    else if (!candidates.length) message = stale ? "I can't confirm whether a chapter event matches because the public calendar snapshot is out of date or has no refresh date. Open the calendar for current details." : timeFiltered ? 'No upcoming events match the selected start time and other filters in the public calendar snapshot. Times are Eastern; all-day events have no listed start time. Open the calendar for all events.' : range.from || range.to ? "I don't see a chapter event listed for that date or date range in the public calendar." : options.company || options.eventType || named ? 'No upcoming events match these filters in the public calendar snapshot. Open the calendar for all events.' : "I don't see any upcoming chapter events listed in the public calendar.";
+    else if (offset && candidates.length && !shown.length) message = 'That is everything on the calendar ' + (when || 'right now') + '.';
+    else if (!candidates.length) message = stale ? "I can't confirm whether a chapter event matches because the public calendar snapshot is out of date or has no refresh date. Open the calendar for current details." : timeFiltered ? "I don't see an upcoming event at that time" + (when ? ' ' + when : '') + '. Times are Eastern, and all-day events have no listed start time.' : options.company || options.eventType ? "I don't see an upcoming " + (topic ? topic + ' ' : '') + (/^(?:workshop|competition)$/.test(topic) ? '' : 'event ') + (when || 'on the calendar') + '.' : when ? "I don't see a chapter event listed " + when + '.' : named ? "I don't see an upcoming event with that name on the calendar." : "I don't see any upcoming chapter events on the calendar.";
     else if (ambiguous) message = 'Which event do you mean? Choose an event or give its title so I can check those details.';
-    else {
-      message = selectedID || named && candidates.length === 1 ? 'Public calendar listing for ' + clean(candidates[0].title, 150) + '.' : 'Upcoming chapter events in Eastern Time.';
-      if (requested.length && primary) message += ' ' + eventDetails(candidates[0], requested);
+    else if (single || primary && (next || requested.length)) {
+      var onlyFair = options.eventType === 'company' && /\b(?:sessions?|visits?)\b/.test(words(options.query)) && /\bcareer fair\b/.test(words(candidates[0].title));
+      message = eventSentence(candidates[0], onlyFair ? "I don't see a company session on the calendar yet. " : next && !named ? 'Next up: ' : '');
+      if (clean(candidates[0].location) && !requested.some(function (detail) { return detail.label === 'Location'; })) message += ' Location: ' + clean(candidates[0].location) + '.';
+      if (requested.length) message += ' ' + eventDetails(candidates[0], requested);
+    } else message = (offset ? 'Here is what comes after that' : 'Here is what is coming up') + (when ? ' ' + when : '') + '.' + (left > 0 ? ' There ' + (left === 1 ? 'is 1 more' : 'are ' + left + ' more') + ' after these.' : '');
+    var value = result(message + (selectedID ? '' : candidates.length ? eventFilterSummary(options, single ? 2 : 1) : eventFilterSummary(options, timeFiltered ? 1 : 2, 'Looked for')), cards, updated, 'Google Calendar');
+    value.shown = offset + shown.length;
+    value.remaining = Math.max(0, left);
+    // An empty answer still points to the next thing on the calendar.
+    if (!candidates.length && !selectedID && !stale) {
+      var upcoming = eligible.filter(function (e) { return isUpcoming(e, now); }).sort(function (a, b) { return date(a.start) - date(b.start); })[0];
+      if (upcoming) { value.nextEvent = eventCard(upcoming); value.nextText = 'Next up: ' + clean(upcoming.title, 150) + ' on ' + spokenWhen(upcoming) + '.'; }
     }
-    var value = result(message + (selectedID ? '' : eventFilterSummary(options)), cards, updated, 'Google Calendar · hourly snapshot');
     value.availability = stale ? 'stale' : 'fresh';
     if (primary && cards.length && !ambiguous) value.primaryEventId = cards[0].id;
     if (ambiguous) value.needsEventSelection = true;
@@ -313,7 +386,22 @@
     if (kind === 'events') value.availability = 'unavailable';
     return value;
   }
+  var namesFeed = null, namesTime = 0;
+  // Which upcoming events the visitor named. The question stays in the browser.
+  function findEvents(query) {
+    if (!baseURL) return Promise.resolve([]);
+    if (!namesFeed || Date.now() - namesTime > ttl) {
+      namesTime = Date.now();
+      namesFeed = request(new URL('data/calendar-events.json', baseURL).href).catch(function () { namesFeed = null; return null; });
+    }
+    return namesFeed.then(function (data) {
+      return eventsNamed(data && Array.isArray(data.events) ? data.events : [], query, Date.now()).map(function (e) { return { id: eventID(e), title: clean(e.title, 150) }; });
+    });
+  }
   function feed(kind, options) {
+    if (kind === 'events' && options.past) return request(new URL('data/calendar-history.json', baseURL).href).then(function (data) {
+      return pastResult(data, options, data.checkedAt || data.generatedAt);
+    });
     if (kind === 'member') return loadMember(options);
     if (kind === 'leaderboard' || kind === 'points') {
       if (kind === 'points') return table('Point_Values_Public', 'select A,B,C,D,E,F where B is not null').then(function (rows) {
@@ -344,7 +432,7 @@
         var media = mediaCards(kind, data, rows, options, history, overrides);
         cards = media.cards;
       }
-      var labels = { events: 'Google Calendar · hourly snapshot', instagram: 'Instagram', gallery: 'Google Photos' };
+      var labels = { events: 'Google Calendar', instagram: 'Instagram', gallery: 'Google Photos' };
       var value = result(cards.length ? (kind === 'events' ? 'Upcoming chapter events in Eastern Time.' : (kind === 'instagram' ? 'Latest Instagram post.' : media.matching ? 'Matching chapter photos.' : 'Latest chapter photos.')) : (kind === 'events' && (options.dateRange || options.eventType || options.company) ? 'No upcoming events match these filters in the public calendar snapshot. Open the calendar for all events.' : 'No public updates are available in this snapshot.'), cards, updated, labels[kind]);
       if (!cards.length && kind !== 'events') value.cards = [{ title: 'Open the source', text: 'See current public updates.', url: kind === 'instagram' ? instagramURL : kind === 'gallery' ? safeURL(data.albumUrl, pages + 'pictures/') : pages + 'calendar/' }];
       var maximumAge = kind === 'events' ? 3 * 3600000 : kind === 'instagram' ? 18 * 3600000 : 3 * 86400000;
@@ -393,15 +481,19 @@
       }
       memberRows = null;
       memberTime = 0;
+      namesFeed = null;
       cache = Object.create(null);
       pending = Object.create(null);
     },
+    findEvents: findEvents,
     load: function (kind, options) {
       options = options && typeof options === 'object' ? options : {};
       var range = options.dateRange && typeof options.dateRange === 'object' ? options.dateRange : null;
       var normalized = { company: clean(options.company, 100), eventType: /^meetings?$/i.test(clean(options.eventType, 60)) ? '' : clean(options.eventType, 60) };
       if (range) { normalized.dateRange = {}; ['from', 'to'].forEach(function (name) { if (typeof range[name] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(range[name])) normalized.dateRange[name] = range[name]; }); }
       ['afterMinutes','beforeMinutes'].forEach(function (key) { if (Number.isInteger(options[key]) && options[key] >= 0 && options[key] < 1440) normalized[key] = options[key]; });
+      if (Number.isInteger(options.offset) && options.offset > 0 && options.offset <= 60) normalized.offset = options.offset;
+      if (options.past === true) normalized.past = true;
       normalized.query = clean(options.query, 500);
       normalized.selectedEventId = clean(options.selectedEventId || options.eventId, 500);
       normalized.name = clean(options.name, 60);

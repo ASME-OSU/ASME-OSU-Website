@@ -72,9 +72,10 @@ test('site snapshot builder uses shared source parsers and check mode catches ch
     await fs.copyFile(new URL('../assets/gearly/gearly-site.js', import.meta.url), path.join(directory, 'assets/gearly/gearly-site.js'));
     await fs.writeFile(path.join(directory, 'Current Sponsors Page.html'), '<section><h2>Supporters</h2><article class="sponsor-card"><h3>Example Engines, LLC</h3></article></section>');
     await fs.writeFile(path.join(directory, 'Sponsor ASME Page.html'), '<section data-gearly="sponsor-tiers"></section>');
-    await fs.writeFile(path.join(directory, 'Join Page.html'), '<section data-gearly="join-faq"><details class="join-faq-item"><summary>Can I join?</summary><p>Students are welcome.</p></details></section><section id="newsletter-signup"><p class="join-form-purpose">Chapter newsletter signup.</p></section><a id="joinGroupMeButton" href="https://groupme.com/join_group/example">Join GroupMe</a>');
+    await fs.writeFile(path.join(directory, 'Join Page.html'), '<section data-gearly="join-faq"><details class="join-faq-item"><summary>Can I join?</summary><p>Students are welcome.</p></details></section><div class="join-proof-stat"><span class="join-proof-num">12+</span><span class="join-proof-label">Members</span></div><div class="join-proof-stat"><span class="join-proof-num">3+</span><span class="join-proof-label">Events a year</span></div><section id="newsletter-signup"><p class="join-form-purpose">Chapter newsletter signup.</p></section><a id="joinGroupMeButton" href="https://groupme.com/join_group/example">Join GroupMe</a>');
     await fs.writeFile(path.join(directory, 'Member Resources Page.html'), '<a class="asme-resource-card" href="https://org.osu.edu/asme/join/"><h3 class="asme-resource-card-title">Join OSU Chapter</h3><p class="asme-resource-card-desc">Join the newsletter.</p></a>');
     await fs.writeFile(path.join(directory, 'Footer.html'), '<div class="asme-footer-contact"><p><span>Scott Laboratory<br>Office N147</span></p></div>');
+    for (const page of ['About Us Page.html', 'Leadership Page.html', 'Member Points Page.html']) await fs.copyFile(new URL('../' + page, import.meta.url), path.join(directory, page));
     await fs.writeFile(path.join(directory, 'assets/gearly/gearly-data.json'), JSON.stringify({ companyAliases: { 'Example Engines, LLC': ['EE'] } }));
     const run = (...args) => spawnSync(process.execPath, [path.join(directory, 'scripts/build-gearly-site.mjs'), ...args], { encoding: 'utf8' });
     assert.equal(run().status, 0);
@@ -84,6 +85,7 @@ test('site snapshot builder uses shared source parsers and check mode catches ch
     assert.equal(snapshot.faqs[0].answer, 'Students are welcome.');
     assert.equal(snapshot.student.officeLocation, 'Scott Laboratory, Office N147');
     assert.equal(snapshot.student.resources[0].text, 'Join the newsletter.');
+    assert.equal(snapshot.student.chapter.members, '12+');
     const generatedDataPath = path.join(directory, 'assets/gearly/gearly-data.json');
     const generatedData = JSON.parse(await fs.readFile(generatedDataPath, 'utf8'));
     assert.equal(generatedData.entities.companies[0].id, 'example-engines');

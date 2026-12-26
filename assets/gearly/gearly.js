@@ -1,4 +1,5 @@
-/* Gearly: deterministic, local site guide. No query logging or generative service. */
+/* Gearly: deterministic, local site guide with no generative service.
+   Analytics receive only whether a question was answered and its topic, never its words. */
 (function (root) {
   'use strict';
   var VERSION = '2.1.0';
@@ -18,6 +19,8 @@
       .replace(/^(?:(?:hi+|hello+|hey+|yo|howdy|hiya|sup|good morning|good afternoon|good evening)\b[!,.\s]*(?:(?:gearly|gearley)\b[!,.\s]*)?)+/i, '')
       .replace(/^(?:gearly|gearley)\b[!,.\s]+/i, '')
       .replace(/^(?:please|kindly)\s+/i, '')
+      // Openers such as "ok so" carry no topic. Leave "and" for follow-ups.
+      .replace(/^(?:(?:ok|okay|so|um+|uh+|well|alright|also|btw|actually|wait|oh)\b[,.!\s]+)+(?=\S)/i, '')
       .replace(/\b(?:wanna)\b/gi, 'want to').replace(/\b(?:gonna)\b/gi, 'going to')
       .replace(/\bwhats\b/gi, 'what is').replace(/\b(?:pls|plz)\b/gi, 'please')
       .replace(/\b(?:yall|y’all|y'all)\b/gi, 'you').replace(/\b(?:u)\b/gi, 'you')
@@ -137,9 +140,27 @@
     if (kind === 'eventTypes') return 'eventType';
     return 'topic';
   }
+  // Whole months, semesters and weekends. "May" and "March" are also ordinary
+  // words, so they need a word such as "in" unless they stand alone.
+  function namedPeriod(n,base) {
+    var year=base.getUTCFullYear(),month=base.getUTCMonth();
+    function span(y,start,end,label){return {from:new Date(Date.UTC(y,start,1)),to:new Date(Date.UTC(y,end+1,0)),label:label};}
+    if(/\b(?:this|the|next) weekend\b/.test(n)){var saturday=new Date(base);saturday.setUTCDate(base.getUTCDate()+(base.getUTCDay()===0?-1:6-base.getUTCDay())+(/next weekend/.test(n)?7:0));var sunday=new Date(saturday);sunday.setUTCDate(saturday.getUTCDate()+1);return {from:saturday,to:sunday,label:'weekend'};}
+    var autumn=month>=7,spring=/\bspring semester\b|\b(?:in|this|next|for) (?:the )?spring\b(?! break)/.test(n),fall=/\b(?:fall|autumn) semester\b|\b(?:in|this|next|for) (?:the )?(?:fall|autumn)\b(?! break)/.test(n);
+    if(/\bnext semester\b/.test(n)){spring=autumn;fall=!autumn;}
+    else if(/\bthis semester\b/.test(n)){spring=!autumn;fall=autumn;}
+    if(spring)return span(autumn?year+1:month>4?year+1:year,0,4,'semester');
+    if(fall)return span(year,7,11,'semester');
+    var names='jan(?:uary)?|feb(?:ruary)?|apr(?:il)?|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+    var found=n.match(new RegExp('\\b('+names+')(?: (20\\d{2}))?\\b')) || n.match(/\b(?:in|for|during|about|this|next|late|early|mid|through|of|happening|events?) (march|mar|may)(?: (20\d{2}))?\b/) || n.match(/^(march|mar|may)(?: (20\d{2}))?(?: events?)?$/);
+    if(!found)return null;
+    var index=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(found[1].slice(0,3)),target=Number(found[2] || (index<month?year+1:year));
+    return span(target,index,index,'month');
+  }
   function extractEntities(text, data, now) { var result = {}, n = normalize(text); Object.keys(data.entities).forEach(function(kind){var best=null;array(data.entities[kind]).forEach(function(e){if(!e || typeof e!=='object')return;[e.id,e.name].concat(array(e.aliases)).filter(function(a){return typeof a==='string' && a;}).forEach(function(alias){if(contains(n,alias) && (!best || normalize(alias).length>best.length))best={id:e.id,length:normalize(alias).length};else if(contains(n,alias) && best && normalize(alias).length===best.length && e.id!==best.id)best.ambiguous=true;});});if(best && !best.ambiguous)result[entitySlot(kind)]=best.id;}); ['company','social','workshop','competition','meeting','volunteering'].forEach(function(t) {if(!result.eventType && (contains(n,t) || contains(n,t+'s')))result.eventType=t;}); if(result.eventType==='meeting'){if(result.company)result.eventType='company';else delete result.eventType;}var instant=new Date(now || Date.now()),parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(instant),calendar={};parts.forEach(function(p){calendar[p.type]=p.value;});var base=new Date(Date.UTC(Number(calendar.year),Number(calendar.month)-1,Number(calendar.day))); var from = new Date(base), to = new Date(base), range;
-    if (/tomorrow/.test(n)) {from.setUTCDate(from.getUTCDate()+1);to=new Date(from);range='tomorrow';} else if (/today|tonight/.test(n)) range='today'; else if (/next week|this week/.test(n)) {from.setUTCDate(from.getUTCDate()-((from.getUTCDay()+6)%7)+(/next week/.test(n)?7:0));to=new Date(from);to.setUTCDate(to.getUTCDate()+6);range=/next/.test(n)?'next-week':'this-week';} else if (/next month|this month/.test(n)) {from.setUTCDate(1);if(/next month/.test(n))from.setUTCMonth(from.getUTCMonth()+1);to=new Date(Date.UTC(from.getUTCFullYear(),from.getUTCMonth()+1,0));range=/next/.test(n)?'next-month':'this-month';}
-    if(!range){var weekdays=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];var day=weekdays.findIndex(function(d){return contains(n,d);});if(day>=0){from.setUTCDate(from.getUTCDate()+(day-from.getUTCDay()+7)%7);to=new Date(from);range=weekdays[day];}var explicit=String(text).match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/);var named=n.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?) (\d{1,2})(?: (\d{4}))?\b/);if(explicit || named){var months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];var month=explicit?Number(explicit[1])-1:months.indexOf(named[1].slice(0,3)),date=Number((explicit || named)[2]),year=Number((explicit || named)[3] || base.getUTCFullYear());var candidate=new Date(Date.UTC(year,month,date));if(candidate.getUTCMonth()===month && candidate.getUTCDate()===date){from=candidate;to=new Date(from);range='explicit';}}}if(range)result.dateRange={from:from.toISOString().slice(0,10),to:to.toISOString().slice(0,10),label:range}; return result;
+    if (/tomorrow/.test(n)) {from.setUTCDate(from.getUTCDate()+1);to=new Date(from);range='tomorrow';} else if (/today|tonight/.test(n)) range='today'; else if (/\b(?:next|this) week\b/.test(n)) {from.setUTCDate(from.getUTCDate()-((from.getUTCDay()+6)%7)+(/next week/.test(n)?7:0));to=new Date(from);to.setUTCDate(to.getUTCDate()+6);range=/next/.test(n)?'next-week':'this-week';} else if (/next month|this month/.test(n)) {from.setUTCDate(1);if(/next month/.test(n))from.setUTCMonth(from.getUTCMonth()+1);to=new Date(Date.UTC(from.getUTCFullYear(),from.getUTCMonth()+1,0));range=/next/.test(n)?'next-month':'this-month';}
+    if(!range){var weekdays=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];var day=weekdays.findIndex(function(d){return contains(n,d);});if(day>=0){from.setUTCDate(from.getUTCDate()+(day-from.getUTCDay()+7)%7);to=new Date(from);range=weekdays[day];}var explicit=String(text).match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/);var named=n.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?) (\d{1,2})(?: (\d{4}))?\b/);if(explicit || named){var months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];var month=explicit?Number(explicit[1])-1:months.indexOf(named[1].slice(0,3)),date=Number((explicit || named)[2]),stated=(explicit || named)[3],year=Number(stated || base.getUTCFullYear());var candidate=new Date(Date.UTC(year,month,date));if(!stated && base-candidate>60*86400000)candidate=new Date(Date.UTC(++year,month,date));if(candidate.getUTCMonth()===month && candidate.getUTCDate()===date){from=candidate;to=new Date(from);range='explicit';}}}
+    if(!range){var period=namedPeriod(n,base);if(period){from=period.from;to=period.to;range=period.label;}}if(range)result.dateRange={from:from.toISOString().slice(0,10),to:to.toISOString().slice(0,10),label:range}; return result;
   }
   // Polite scaffolding is not evidence of a topic. Keep domain words and negations.
   var stopwords=new Set('i me my you your we our us a an the do does did can could would will should want wants like please kindly tell show see find get give provide know as reach help information info view assistant updates latest current now there very much just really on at in of for to from with by is are am was were be been it this that these those how what who when where any some about more up have has had need needs access receive invitation registration invitation which chapter new guys student students member members membership team list listed public details address questions real currently among first serves serve handles handle representing represents presenting organizes organize manages manage planned plan happen soon attend opportunities opportunity take part design engineering preparing prepare finding look score posted post newest recently past activities activity archive browse point direct helped lot friend nice day powered use generate answers navigate learn focus explain purpose organization organizations support financially levels level next week month year today tomorrow posts online own earn'.split(' '));
@@ -190,7 +211,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
       /^(?:what is|what's)\s+(.+?)[’']s\s+rank[?]?$/i,
       /^where is\s+(.+?)\s+on the leaderboard[?]?$/i,
       /^(?:look up|find|my name is|i'm|i am|this is)\s+(.+?)(?:[’']s points)?[?]?$/i,
-      /^(.+?)\s+points[?]?$/i
+      /^(?!(?:who|what|where|when|why|how|which|do|does|did|can|could|should|would|will|is|are|i|we|the|get|earn|need|more|extra|email|ask|about|explain|tell|event|meeting)\b)(.+?)\s+points[?]?$/i
     ];
     var candidate = null;
     if (state && state.pendingSlot === 'memberName') {
@@ -203,6 +224,8 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
       });
     }
     if (!candidate) return null;
+    // "I'm new here" or "find a mentor" describe a need, not a leaderboard name.
+    if (!(state && state.pendingSlot === 'memberName') && /^(?:look up|find|i['’]?m|i am|this is)\s/i.test(value) && /\b(?:new|nervous|shy|interested|looking|trying|with|from|in|at|on|for|and|to|about|confused|lost|bored|curious|worried|thinking|wondering|majoring|studying|transferring|transfer|graduating|graduate|good|fine|okay|done|here|free|late|internships?|jobs?|friends?|mentors?|help|info|information|cool|great|broken|senior|junior|sophomore|freshman|undecided|exploring|engineer|engineering|recruiter|so|very|really|just|out|events?|people|study|groups?|merch|scott)\b/i.test(candidate)) return null;
     candidate = candidate.trim().replace(/\s+/g, ' ');
     var excluded = /^(?:my|your|me|i|asme|events?|join|contact|photos?|pictures?|gallery|instagram|leaderboard|rank|points?|members?|career resources|upcoming events|the leaderboard|the calendar|calendar|resources|sponsorship|officers?|thanks|hello|help)$/i;
     if (candidate.length < 2 || candidate.length > 60 || !/^[\p{L} .’'\-]+$/u.test(candidate) || !/\p{L}/u.test(candidate) || excluded.test(candidate) || /^(?:my|your|our|the|a|an|not|dont|never)\b/i.test(candidate) || /\b(?:can|could|does|how|what|where|student|students|major|majors|participate|events|resources)\b/i.test(candidate)) return null;
@@ -223,7 +246,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
   }
   function dateOnlyFollowup(text) {
     var value=normalize(text).replace(/^(?:what about|and) /,'').replace(/^on /,'').replace(/ please$/,'');
-    return /^(?:(?:this|next) (?:week|month)|today|tomorrow|tonight|(?:(?:this|next) )?(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)|\d{1,2} \d{1,2}(?: \d{4})?|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?) \d{1,2}(?: \d{4})?)$/.test(value);
+    return /^(?:(?:in |during )?(?:(?:this|next) (?:week|month|semester|weekend|spring|fall)|the (?:spring|fall)|(?:january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)(?: 20\d{2})?)|today|tomorrow|tonight|(?:(?:this|next) )?(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)|\d{1,2} \d{1,2}(?: \d{4})?|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?) \d{1,2}(?: \d{4})?)$/.test(value);
   }
   function match(data,text,state) {state=state || createState();var entities=extractEntities(text,data), n=normalize(text);
     var follow=!state.pendingQuestion && followupRequest(text);
@@ -257,7 +280,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var n=normalize(conversationalText(text)), entities=extractEntities(text,data), current=Object.assign({},state.slots);
     delete current.selectedEventId;
     var simple=n.replace(/^(?:(?:what about|how about|and|anything|events|show me|show|only|just) )+/,'').replace(/ please$/,'');
-    var time=String(text).toLowerCase().replace(/\./g,'').match(/^(?:(?:anything|events|what about|how about)\s+)?(after|before)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\??$/);
+    var time=String(text).toLowerCase().replace(/\./g,'').match(/^(?:(?:(?:(?:are there|is there|do you have|show me)\s+)?(?:any\s+)?(?:anything|events?|something)|what about|how about)\s+)?(after|before)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\??$/);
     if(time){var hour=Number(time[2]),minute=Number(time[3] || 0),period=time[4];if(minute>59 || hour>(period?12:23) || period && hour<1)return null;
       if(!period && hour>=1 && hour<=12)return {clarifyTime:true,direction:time[1],hour:hour,clock:hour+(time[3]?':'+time[3]:'')};
       if(period)hour=hour%12+(period==='pm'?12:0);
@@ -276,8 +299,9 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var parts=[];if(live.sourceLabel && !media)parts.push('Source: '+live.sourceLabel);
     var updated=new Date(live.updatedAt);
     if(live.updatedAt && Number.isFinite(updated.getTime()) && updated.getTime()<=Date.now()+300000)parts.push('Updated '+(media?updated.toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'}):updated.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})));
-    else parts.push('Refresh time unavailable');
-    var checked=new Date(live.checkedAt);if(live.checkedAt && Number.isFinite(checked.getTime()) && checked.getTime()<=Date.now()+300000)parts.push('Read '+checked.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}));
+    var checked=new Date(live.checkedAt),read=live.checkedAt && Number.isFinite(checked.getTime()) && checked.getTime()<=Date.now()+300000;
+    if(!parts.some(function(part){return /^Updated /.test(part);}) && !read)parts.push('Refresh time unavailable');
+    if(read)parts.push('Checked '+checked.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}));
     if((live.stale || live.availability==='stale') && !/out of date|last snapshot/i.test(live.text || ''))parts.push('Older snapshot — confirm with the source');
     return parts.join(' · ')+'.';
   }
@@ -339,6 +363,14 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     syncLauncherMotion();
     if(greetOnStart)greet();
   }
+  // Counts only. The outcome and a fixed topic id go to the site's existing
+  // Google Analytics; the visitor's words and names never do.
+  var openCounted=false;
+  function count(outcome,topic){
+    try {if(typeof root.gaplusu==='function')root.gaplusu('event','gearly_'+outcome,topic?{gearly_topic:topic}:{});}catch(_){}
+  }
+  var smallTalk=['greeting','thanks','goodbye','identity'];
+  function topicLabel(intent){return intent.label || intent.id.replace(/[-_]/g,' ');}
   function setChips(values){chips.replaceChildren();array(values).slice(0,6).forEach(function(v){var label=typeof v==='string'?v:v.label;chips.append(button(label,function(){ask(typeof v==='string'?v:v.query || label);}));});}
   function historyCards(cards) {
     return array(cards).slice(0,5).filter(function(card){return card && typeof card.title==='string' && safeURL(card.url);}).map(function(card){
@@ -374,7 +406,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     if(expectedScrollTop!==null && Math.abs(top-expectedScrollTop)<=2){updateLatestReply();return;}
     expectedScrollTop=null;readingEarlier=list.scrollHeight-list.clientHeight-top>24;updateLatestReply();
   }
-  function message(text,who,cards){trackFeedScroll();var imageCount=0;var item=el('div','gearly-message gearly-'+who);if(who==='bot'){var head=el('img','gearly-message-avatar');head.src=new URL('sprites/'+replyPortrait(text),base).href;head.alt='';head.width=28;head.height=28;item.prepend(head);}item.append(el('p','',text));array(cards).slice(0,5).forEach(function(card){if(!card || typeof card!=='object')return;var url=safeURL(card.url);if(!url)return;var a=el('a','gearly-card');a.href=url;
+  function message(text,who,cards,note){trackFeedScroll();var imageCount=0;var item=el('div','gearly-message gearly-'+who);if(who==='bot'){var head=el('img','gearly-message-avatar');head.src=new URL('sprites/'+replyPortrait(text),base).href;head.alt='';head.width=28;head.height=28;item.prepend(head);}item.append(el('p','',text));array(cards).slice(0,5).forEach(function(card){if(!card || typeof card!=='object')return;var url=safeURL(card.url);if(!url)return;var a=el('a','gearly-card');a.href=url;
       if(card.image && imageCount < 3){
         var src=safeURL(card.image.src);
         if(src && new URL(src).protocol === 'https:'){
@@ -384,7 +416,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
           image.addEventListener('error',function(){image.remove();});a.append(image);imageCount++;
         }
       }
-      a.append(el('strong','',card.title || 'Open page'));if(card.text)a.append(el('span','',card.text));if(new URL(url).origin!==root.location.origin){a.target='_blank';a.rel='noopener noreferrer';}item.append(a);});if(chips && chips.parentNode===list)list.insertBefore(item,chips);else list.append(item);if(who==='bot'){latestReply=item;if(!readingEarlier)showLatestReply(false);else updateLatestReply();}else if(!readingEarlier)scrollFeed(list.scrollHeight);if(!privateTurn)state.history.push({text:text,who:who,cards:who==='bot' && !['leaderboard','my-points'].includes(state.lastIntent)?historyCards(cards):[]});state.history=state.history.slice(-50);persist();return item;}
+      a.append(el('strong','',card.title || 'Open page'));if(card.text)a.append(el('span','',card.text));if(new URL(url).origin!==root.location.origin){a.target='_blank';a.rel='noopener noreferrer';}item.append(a);});if(note && who==='bot')item.append(el('small','gearly-source',note));if(chips && chips.parentNode===list)list.insertBefore(item,chips);else list.append(item);if(who==='bot'){latestReply=item;if(!readingEarlier)showLatestReply(false);else updateLatestReply();}else if(!readingEarlier)scrollFeed(list.scrollHeight);if(!privateTurn)state.history.push({text:text,who:who,note:note && !privateTurn?String(note).slice(0,300):undefined,cards:who==='bot' && !['leaderboard','my-points'].includes(state.lastIntent)?historyCards(cards):[]});state.history=state.history.slice(-50);persist();return item;}
   function currentPage(){var selected=new URLSearchParams(root.location.search).get('page');return data.pages.find(function(p){if(selected)return p.sourceFile===selected;try{return new URL(p.url,root.location.href).pathname.replace(/\/$/,'')===root.location.pathname.replace(/\/$/,'');}catch(_){return false;}}) || (root.location.hostname==='127.0.0.1'?data.pages.find(function(p){return p.id==='home';}):null);}
   function wantsPageHelp(text) {
     return /^(?:what (?:is this page|can i do (?:here|on this page)|is on this page|does this page (?:do|have))|(?:help me (?:with|understand)|explain|show me around) this page)$/.test(normalize(conversationalText(text) || text));
@@ -403,17 +435,17 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
   function stopActivity(){if(activity){activity.remove();activity=null;}list.removeAttribute('aria-busy');}
   function startActivity(){trackFeedScroll();stopActivity();activity=el('div','gearly-activity');activity.setAttribute('role','status');var thinking=el('img','gearly-activity-sprite');thinking.src=new URL('sprites/gearly-thinking-chin.webp',base).href;thinking.alt='';activity.append(thinking,el('span','gearly-activity-label','Finding the right page'));var dots=el('span','gearly-dots');dots.setAttribute('aria-hidden','true');for(var n=0;n<3;n++)dots.append(el('i'));activity.append(dots);list.append(activity);list.setAttribute('aria-busy','true');if(!readingEarlier)scrollFeed(list.scrollHeight);}
   function delay(ms){return new Promise(function(resolve){root.setTimeout(resolve,ms);});}
-  async function respond(text,cards,generation,started){
+  async function respond(text,cards,generation,started,note){
     if(!reducedMotion())await delay(Math.max(0,280-(Date.now()-started)));
     if(generation!==conversationGeneration)return false;
     trackFeedScroll();stopActivity();setAvatar('typing');
-    var item=message(text,'bot',cards),p=item.querySelector('p');
+    var item=message(text,'bot',cards,note),p=item.querySelector('p');
     if(reducedMotion())return true;
     // Reserve the final reply height so revealing text cannot move the reader.
     item.style.minHeight=item.getBoundingClientRect().height+'px';
     // Announce a completed answer once, rather than every animated character.
     p.setAttribute('aria-hidden','true');p.textContent='';
-    var links=Array.from(item.querySelectorAll('a'));links.forEach(function(link){link.hidden=true;});
+    var links=Array.from(item.querySelectorAll('a,.gearly-source'));links.forEach(function(link){link.hidden=true;});
     var label=el('span','gearly-typing-label gearly-sr-only','Gearly is typing');label.setAttribute('role','status');var typist=item.querySelector('.gearly-message-avatar');typist.classList.add('gearly-reply-sprite');item.insertBefore(label,p);
     var complete=function(){trackFeedScroll();p.textContent='';p.removeAttribute('aria-hidden');p.append(el('span','',text));links.forEach(function(link){link.hidden=false;});label.remove();typist.classList.remove('gearly-reply-sprite');item.style.minHeight='';if(latestReply===item && !readingEarlier)showLatestReply(false);else updateLatestReply();if(finishTyping===complete)finishTyping=null;};
     finishTyping=complete;
@@ -468,7 +500,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
       [/\b(star (story|builder|method|answer)|behavioral interview)\b/,'Build a STAR story','star-story-builder'],
       [/\b(elevator pitch|pitch builder)\b/,'Practice your introduction','pitch-builder'],
       [/\bapplication tracker\b/,'Get the application tracker','fair-tracker'],
-      [/\b(career fair prep|prepare for a career fair)\b/,'Plan for a career fair','start'],
+      [/\b(career fair prep|prepare for (?:a |the |an |my )?career fair|(?:prep|get ready) for (?:a |the |my )?career fair|career fair (?:tips|advice|help|plan)|(?:bring|wear|dress|expect|do|say|talk)\b.* career fair)\b/,'Plan for a career fair','start'],
       [/\b(mock interview|interview practice)\b/,'Open interview practice','interviews'],
       [/\bcompare offers\b/,'Compare offers','offer-compare']
     ];
@@ -538,7 +570,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
   }
   function resetChat(){lastWasInsult=false;praiseIndex=nextJoke=0;readingEarlier=false;latestReply=null;expectedScrollTop=null;if(latestButton)latestButton.hidden=true;pendingEventTime=null;lastCards=[];privateTurn=false;memberCandidates=[];conversationGeneration++;if(finishTyping)finishTyping();stopActivity();state=createState();list.replaceChildren(chips);input.value='';persist();welcome();setChips(starterChips());setAvatar('idle');input.focus();}
   function startTour(goal){if(root.GearlyTour){close();root.GearlyTour.start(goal);}}
-  function open(){if(!panel)return;var wasHidden=panel.hidden;if(root.GearlyTour && root.GearlyTour.clearSection)root.GearlyTour.clearSection();if(root.GearlyTour && root.GearlyTour.dismissOffer)root.GearlyTour.dismissOffer();panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');syncLauncherMotion();if(wasHidden && !readingEarlier)showLatestReply(false);input.focus({preventScroll:true});}
+  function open(){if(!panel)return;var wasHidden=panel.hidden;if(wasHidden && !openCounted){openCounted=true;count('opened');}if(root.GearlyTour && root.GearlyTour.clearSection)root.GearlyTour.clearSection();if(root.GearlyTour && root.GearlyTour.dismissOffer)root.GearlyTour.dismissOffer();panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');syncLauncherMotion();if(wasHidden && !readingEarlier)showLatestReply(false);input.focus({preventScroll:true});}
   function close(){if(!panel)return;panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');syncLauncherMotion();launcher.focus();}
   function placeSprite(action){var page=action.page || '';return /member-points/.test(page)?'gearly-growth-chart.webp':/calendar/.test(page)?'gearly-calendar-presenting.webp':/member-resources|sponsor/.test(page)?'gearly-executive-briefcase.webp':/join/.test(page)?'gearly-double-thumbs-up.webp':'gearly-pointing-right.webp';}
   function placeCard(action){
@@ -641,11 +673,31 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
   function eventQuestion(text) {
     var n=normalize(text);
     if(!eventQuestionAllowed(text))return false;
-    return /\b(?:events?|meetings?|gbm|info sessions?|bar social|matlab|competitions?)\b/.test(n) &&
-      /\b(?:next|upcoming|when|where|tonight|today|tomorrow|october|oct|november|nov|december|dec|january|jan|rsvp|register|registration|sign up|food|bring|laptop|before|under|21|will|can i|happen|this week|next week)\b/.test(n);
+    return /\b(?:events?|meetings?|gbms?|general body|info sessions?|bar social|matlab|competitions?)\b/.test(n) &&
+      /\b(?:next|upcoming|when|where|tonight|today|tomorrow|january|jan|february|feb|march|april|apr|may|june|july|august|aug|september|sept|october|oct|november|nov|december|dec|semester|weekend|rsvp|register|registration|sign up|food|bring|laptop|before|under|21|will|can i|happen|this week|next week)\b/.test(n);
+  }
+  // "Anything in February?" names a period and nothing else.
+  var openWords=new Set('to what whats is are there anything something any going on happening coming up happen happens planned scheduled events event stuff things thing do does we you have got in for during the this next at asme how about and of chapter club doing with when show me tell all everything week month weekend semester today tomorrow tonight spring fall autumn sunday monday tuesday wednesday thursday friday saturday january jan february feb march mar april apr may june jun july jul august aug september sept sep october oct november nov december dec'.split(' '));
+  function openDateQuestion(text,entities) {
+    return Boolean(entities && entities.dateRange) && eventQuestionAllowed(text) && normalize(text).split(' ').every(function(word){return openWords.has(word) || /^\d+$/.test(word);});
+  }
+  function moreEvents(text) {
+    return /^(?:(?:is there|are there|what|whats|show me|show|any|anything|something|do you have|got) )*(?:else|more|others?|(?:more|other) (?:events?|ones)|the rest)(?: (?:coming up|after (?:that|those)|planned|is there|on the calendar|is coming up))?$/.test(normalize(text));
+  }
+  function pastEvents(text) {
+    var n=normalize(text);
+    return !/\b(?:photos?|pictures?|pics|recaps?|instagram|points?|officers?|board|years?)\b/.test(n) && (/\b(?:last|previous|past|recent|most recent)\b.*\b(?:events?|meetings?|socials?|gbms?|workshops?)\b/.test(n) || /\bwhat (?:did (?:i|we) miss|have you (?:guys )?(?:done|been doing))\b/.test(n));
+  }
+  function usualTime(text) {
+    var n=normalize(text);
+    return /\b(?:usually|normally|typically|generally|every week|weekly|how often|what days?)\b/.test(n) && /\b(?:meetings?|meet|events?|gbms?)\b/.test(n) || /\b(?:when|where) (?:do|does) (?:you|you guys|asme|the club|we|the chapter|everyone)\b.*\bmeet\b/.test(n) || /^where (?:are|is) (?:the |your |all the )?(?:meetings?|events)(?: (?:held|at))?$/.test(n) || /^(?:how do i (?:find|know)|what|which|where is|wheres) (?:what |which |the )?(?:meeting )?room(?: is it(?: in)?| are (?:you|they|meetings) in)?$/.test(n);
+  }
+  function companyQuestion(text) {
+    var n=normalize(text);
+    return eventQuestionAllowed(text) && !/\b(?:sponsors?|sponsoring|partners?)\b/.test(n) && /\b(?:coming|come|comes|came|visit|visits|visiting|visited|here|recruit|recruiting|ever|been|sessions?|events?|talks?|when|next)\b/.test(n);
   }
   function eventFollowup(text) {
-    return eventQuestionAllowed(text) && /\b(?:it|that|there|they|them|its)\b/.test(normalize(text)) && /\b(?:rsvp|food|pizza|register|registration|bring|laptop|experience|knowledge|age|attend|where|when|location)\b/.test(normalize(text));
+    return eventQuestionAllowed(text) && /\b(?:it|that|there|they|them|its)\b/.test(normalize(text)) && /\b(?:free|cost|costs|money|tickets?|rsvp|food|pizza|register|registration|bring|laptop|experience|knowledge|age|attend|where|when|location)\b/.test(normalize(text));
   }
   function pointHelp(text) {
     var n=normalize(text),url=new URL('member-points-page/',data.meta.siteBase).href;
@@ -670,7 +722,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
       privateTurn=false;pendingEventTime=null;stopActivity();memberCandidates=[];clarifyQuestion=null;
       state.pendingQuestion=null;delete state.pendingSlot;state.slots={};state.lastIntent=null;state.lastEntity=null;state.lastLiveSource=null;delete state.eventContextId;
       lastCards=goal.cards;state.lastResult=historyCards(lastCards);message(text,'user');
-      if(await respond(goal.text,goal.cards,requestGeneration,started)){setChips(goal.options);persist();}
+      if(await respond(goal.text,goal.cards,requestGeneration,started)){setChips(goal.options);persist();count('answered','goals');}
       return;
     }
     if(normalize(text)==='browse topics'){privateTurn=false;message(text,'user');stopActivity();browseTopics();return;}
@@ -681,9 +733,10 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     if(casual){privateTurn=false;message(text,'user');setAvatar(Object.values(reactions).includes(casual)?'idle':'happy');if(await respond(casual,[],requestGeneration,started)){if(casual===reactions.quiet)setChips([]);else if(!state.pendingQuestion && !state.pendingSlot)setChips(starterChips());persist();}return;}
     var plans=!state.pendingQuestion && !state.pendingSlot && !array(data.handoffTopics).some(function(topic){return contains(normalize(text),topic);})?planQuestions(data,text):[];
     if(plans.length){pendingEventTime=null;await answerQuestions(plans,text,requestGeneration,started);return;}
-    var refinementText=text;if(pendingEventTime && pendingEventTime.expires>Date.now() && /^(?:am|pm)$/i.test(text.trim()))refinementText=pendingEventTime.direction+' '+pendingEventTime.clock+' '+text.trim();else if(pendingEventTime && pendingEventTime.expires>Date.now() && /^\d{1,2}(?::\d{2})?\s*(?:am|pm)$/i.test(text.trim()))refinementText=pendingEventTime.direction+' '+text.trim();pendingEventTime=null;
-    var refinement=!state.pendingQuestion && !state.pendingSlot?eventRefinement(data,refinementText,state):null;
-    if(refinement && refinement.clarifyTime){pendingEventTime={direction:refinement.direction,clock:refinement.clock,expires:Date.now()+180000};privateTurn=false;message(text,'user');if(await respond('Do you mean '+refinement.clock+' AM or '+refinement.clock+' PM? I’ll keep your other event filters.',[],requestGeneration,started))setChips([{label:refinement.clock+' AM',query:refinement.direction+' '+refinement.clock+' am'},{label:refinement.clock+' PM',query:refinement.direction+' '+refinement.clock+' pm'}]);return;}
+    var refinementText=text.replace(/\b(after|before) noon\b/i,'$1 12 pm');var typedTime=refinementText;if(pendingEventTime && pendingEventTime.expires>Date.now() && /^(?:am|pm)$/i.test(text.trim()))refinementText=pendingEventTime.direction+' '+pendingEventTime.clock+' '+text.trim();else if(pendingEventTime && pendingEventTime.expires>Date.now() && /^\d{1,2}(?::\d{2})?\s*(?:am|pm)$/i.test(text.trim()))refinementText=pendingEventTime.direction+' '+text.trim();pendingEventTime=null;
+    var timeState=/^(?:(?:are there |is there |do you have |show me )?(?:any )?)?(?:events?|anything|something) (?:after|before) \d/.test(normalize(refinementText)) && state.lastLiveSource!=='events' || refinementText!==typedTime?Object.assign({},state,{lastLiveSource:'events',slots:state.lastLiveSource==='events'?state.slots:{}}):state;
+    var refinement=!state.pendingQuestion && !state.pendingSlot?eventRefinement(data,refinementText,timeState):null;
+    if(refinement && refinement.clarifyTime){pendingEventTime={direction:refinement.direction,clock:refinement.clock,expires:Date.now()+180000};privateTurn=false;message(text,'user');if(await respond('Do you mean '+refinement.clock+' AM or '+refinement.clock+' PM?',[],requestGeneration,started))setChips([{label:refinement.clock+' AM',query:refinement.direction+' '+refinement.clock+' am'},{label:refinement.clock+' PM',query:refinement.direction+' '+refinement.clock+' pm'}]);return;}
     if(state.pendingSlot==='memberName'){
       var fresh=match(data,conversationalText(text) || text,createState());
       var topicText=normalize(conversationalText(text) || text),explicitTopic=!extractMemberName(text,state) || /^(?:what|where|when|who|how|why|can|could|would|do|does|is|are|show|open|take|bring|find|tell|give|help|join|sign|subscribe)\b/.test(topicText);
@@ -696,11 +749,32 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     var forceHandoff=array(data.handoffTopics).some(function(topic){return contains(normalize(text),topic);});
     if(root.GearlyStudent)await siteSnapshotReady;
     if(requestGeneration!==conversationGeneration)return;
-    var student=!forceHandoff && !privateTurn && root.GearlyStudent?root.GearlyStudent.resolve(text,{snapshot:siteSnapshot,siteBase:data.meta.siteBase,contactEmail:data.meta.contactEmail}):null;
+    var student=!forceHandoff && !privateTurn && root.GearlyStudent?root.GearlyStudent.resolve(text,{snapshot:siteSnapshot,siteBase:data.meta.siteBase,contactEmail:data.meta.contactEmail,context:state.lastLiveSource==='events' && state.eventContextId?'events':''}):null;
     student=student || (!forceHandoff && !privateTurn?pointHelp(text):null);
     var eventTurn=!forceHandoff && !privateTurn && (refinement || ((!student && (eventQuestion(text) || eventFollowup(text))) || student && student.id==='student-guarantee' && eventQuestion(text)));
     var eventSuffix=eventTurn && student?student.text:'',eventExtraCards=eventTurn && student?student.cards:[];
-    if(eventTurn){
+    // Calendar questions that name a period, a company, a past event or an event title.
+    var calendarTurn=null,askCalendar=!forceHandoff && !privateTurn && !student && !refinement && root.GearlyLive;
+    if(askCalendar){
+      if(state.lastLiveSource==='events' && moreEvents(text))calendarTurn={entities:state.eventOffset?Object.assign({},state.slots,{selectedEventId:undefined}):{},offset:state.eventOffset || 0,query:''};
+      else if(usualTime(text))calendarTurn={entities:{},query:'',lead:/\b(?:where|wheres|room)\b/.test(normalize(text))?'Rooms can change, so check each calendar listing.':'Meeting days can change, so go by the calendar.'};
+      else if(result.entities.company && companyQuestion(text)){
+        var ever=/\b(?:ever|came|visited|been|last|did)\b/.test(normalize(text)),visitor=siteSnapshot.companies.find(function(company){return company.id===result.entities.company;});
+        calendarTurn={entities:ever?{company:result.entities.company}:Object.assign({},result.entities,{eventType:undefined}),past:ever,partner:visitor || null};
+      }
+      else if(pastEvents(text))calendarTurn={entities:result.entities.eventType?{eventType:result.entities.eventType}:{},past:true,cards:[data.pages.find(function(page){return page.id==='gallery';})]};
+      else if(openDateQuestion(text,result.entities) || result.entities.eventType==='general-body' && !eventTurn)calendarTurn={entities:result.entities,lead:/^what(?:s| is| are| does) (?:a |an |the )?(?:gbms?|gb)\b(?!.*\b(?:next|when|where)\b)/.test(normalize(text))?'GBM is short for general body meeting.':''};
+      else if(!eventTurn && !followup && root.GearlyLive.findEvents && eventQuestionAllowed(text) && !/\b(?:prep|prepare|preparing|resume|wear|dress|pitch|tips|advice|say|stand out|interview|practice|points?)\b/.test(normalize(text)) && (result.kind!=='answer' || /\b(?:when|where|what time|what day|date|how long|is there|are there)\b/.test(normalize(text)))){
+        var named=[];try{named=await root.GearlyLive.findEvents(text);}catch(_){}
+        if(requestGeneration!==conversationGeneration)return;
+        if(named.length)calendarTurn={entities:named.length===1?{selectedEventId:named[0].id}:{}};
+      }
+    }
+    if(calendarTurn){
+      eventTurn=true;
+      result={kind:'answer',intent:Object.assign({},data.intents.find(function(intent){return intent.id==='events';}),{actions:[],requires:[],static:true}),entities:calendarTurn.entities,candidates:[]};
+      if(!result.intent.id)calendarTurn=null;
+    }else if(eventTurn){
       var eventIntent=data.intents.find(function(intent){return intent.id==='events';});
       if(eventIntent){var eventEntities=refinement?refinement.entities:extractEntities(text,data);if(eventFollowup(text) && state.lastLiveSource==='events' && state.eventContextId)eventEntities.selectedEventId=state.eventContextId;
         result={kind:'answer',intent:Object.assign({},eventIntent,{actions:[],requires:[],static:true}),entities:eventEntities,candidates:[]};
@@ -716,41 +790,58 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     if(normalize(text)==='none of these'){result.kind='fallback';text=clarifyQuestion || text;}
     if(result.kind==='clarify' && result.score<data.fallback.highThreshold && root.GearlySearch && root.GearlySearch.findSections){var possible=await root.GearlySearch.findSections(text);if(possible[0] && possible[0].coverage>=.8 && possible[0].score>=6)result.kind='fallback';}
     if(!forceHandoff && result.kind!=='answer' && !(result.intent && result.intent.static) && root.GearlySite){var faq=await faqAnswer(text);if(faq)result={kind:'answer',intent:{id:'faq',response:faq,actions:[]},entities:{},candidates:[]};}
+    if(result.kind==='clarify'){result.candidates=result.candidates.filter(function(candidate){return !smallTalk.includes(candidate.intent.id);});if(!result.candidates.length)result.kind='fallback';}
     if(result.kind==='answer'){var i=result.intent;response=Object.assign({},i.response);
       if(i.id==='contact')response={text:'Email the ASME team at '+data.meta.contactEmail+'.',cards:[{title:'Email ASME',url:'mailto:'+data.meta.contactEmail}]};
       if(i.id==='social-media')response={text:'Follow @'+data.meta.instagramHandle+' on Instagram for chapter updates.',cards:[{title:'Chapter Instagram',url:'https://www.instagram.com/'+data.meta.instagramHandle+'/'}]};
       var sourced=root.GearlySite && !leadership?await sourceAnswer(i,text):null;
       if(requestGeneration!==conversationGeneration)return;if(sourced)response=Object.assign({},response,sourced);if(previousIntent===i.id && state.history.length>2 && state.history[state.history.length-3].text===text)response.text+=' The page links below can help you explore further.';state.unresolvedCount=0;state.pendingQuestion=null;if(state.lastIntent!==i.id || i.liveSource==='events' && !eventFollowup(text) && !/^(?:what about|and )/.test(normalize(text)))state.slots={};if(i.liveSource==='events' && !eventFollowup(text))delete state.slots.selectedEventId;if(refinement && refinement.entities)state.slots=Object.assign({},refinement.entities);else Object.assign(state.slots,result.entities);state.lastIntent=i.id;state.topic=i.id;if(result.entities.role)state.lastEntity=result.entities.role;
       var section=privateTurn?null:requestedSection(text,i.actions,result.entities);if(section && root.GearlyTour && root.GearlyTour.showSection && !array(i.requires).some(function(slot){return !state.slots[slot];})){stopActivity();setAvatar('happy');persist();close();if(root.GearlyTour.showSection(section))return;open();startActivity();}
-      if((i.liveSource || privateTurn) && root.GearlyLive && (!privateTurn || memberName)){try{var live=await root.GearlyLive.load(privateTurn?'member':i.liveSource,Object.assign({},state.slots,{query:selectedResult?selectedResult.title:text,name:memberName,selectedEventId:i.liveSource==='events' && selectedResult && selectedResult.id?selectedResult.id:state.slots.selectedEventId}));if(requestGeneration!==conversationGeneration)return;if(live){var priorText=response.text,priorCards=response.cards;response.text=live.text || response.text;response.cards=live.cards || response.cards;
+      if((i.liveSource || privateTurn) && root.GearlyLive && (!privateTurn || memberName)){try{var live=await root.GearlyLive.load(privateTurn?'member':i.liveSource,Object.assign({},state.slots,{query:selectedResult?selectedResult.title:calendarTurn && calendarTurn.query!==undefined?calendarTurn.query:text,offset:calendarTurn?calendarTurn.offset:undefined,past:calendarTurn?calendarTurn.past:undefined,name:memberName,selectedEventId:i.liveSource==='events' && selectedResult && selectedResult.id?selectedResult.id:state.slots.selectedEventId}));if(requestGeneration!==conversationGeneration)return;if(live){var priorText=response.text,priorCards=response.cards;response.text=live.text || response.text;response.cards=live.cards || response.cards;
         if(student && (student.explainLive || i.liveSource==='gallery')){response.text=priorText+' '+response.text;response.cards=['gallery','events'].includes(i.liveSource)?array(response.cards).concat(array(priorCards)):array(priorCards).concat(array(response.cards));}
+        if(student && student.pointType && i.liveSource==='points'){
+          var worth=array(live.cards).filter(function(card){return new RegExp(student.pointType,'i').test(card.title);});
+          if(worth.length){response.text=worth.map(function(card){return card.title+': '+card.text+'.';}).join(' ');response.cards=priorCards;}
+        }
+        if(live.nextEvent && !array(live.cards).length){response.text+=' '+live.nextText;response.cards=[live.nextEvent].concat(array(response.cards));}
+        if(calendarTurn){
+          if(calendarTurn.lead)response.text=calendarTurn.lead+' '+response.text;
+          if(calendarTurn.partner && !array(live.cards).length){response.text=response.text.replace(live.nextText || '\u0000','').trim()+' '+calendarTurn.partner.name.split('|')[0].trim()+' is listed on the Current Sponsors page.'+(live.nextText?' '+live.nextText:'');}
+          response.cards=array(response.cards).concat(array(calendarTurn.cards).filter(Boolean));
+        }
+        if(i.liveSource==='events'){
+          state.eventOffset=!(calendarTurn && calendarTurn.past) && !state.slots.selectedEventId && (array(live.cards).length>1 || calendarTurn && calendarTurn.offset)?live.shown || 0:0;
+          if(live.remaining>0 && array(live.cards).length>1)response.chips=[{label:'More events',query:'more events'}];
+        }
         if(i.liveSource==='events'){state.eventContextId=live.primaryEventId || null;if(eventSuffix){response.text+=' '+eventSuffix;response.cards=array(response.cards).concat(array(eventExtraCards));}}
         if(selectedResult){
         var matchingCards=array(response.cards).filter(function(card){return selectedResult.id?card.id===selectedResult.id:card.title===selectedResult.title;});
         if(matchingCards.length===1){var selectedCard=matchingCards[0];response.cards=[selectedCard];response.text=selectedCard.detailAvailable===false?'Here is '+selectedCard.title+'. The public feed does not provide an additional description; open the source for more context.':'Here are the current details for '+selectedCard.title+'.';}
         else {response.cards=[];response.text='That exact result is no longer uniquely available. Ask for the list again to refresh it.';}
-      }memberCandidates=live.candidates || [];if(live.noMatch && teamCard(text))response.cards=response.cards.concat([teamCard(text)]);response.text+=' '+sourceNote(live,['instagram','gallery'].includes(i.liveSource));}}catch(_){response.text+=' Live information is unavailable right now; check the linked page for the latest.';}}
+      }memberCandidates=live.candidates || [];if(live.noMatch && teamCard(text))response.cards=response.cards.concat([teamCard(text)]);response.note=sourceNote(live,['instagram','gallery'].includes(i.liveSource));}}catch(_){response.text+=' Live information is unavailable right now; check the linked page for the latest.';}}
       if(privateTurn && !memberName){if(!wasPending)state.pendingSlot='memberName';response={text:wasPending?'Please give the name listed on the public leaderboard.':"What name is on the leaderboard? I'll look it up.",chips:[]};}
       var missing=array(i.requires).find(function(s){return !state.slots[s];});if(missing && missing!=='memberName'){response={text:'Which '+missing.replace(/([A-Z])/g,' $1').toLowerCase()+' do you mean?',chips:missing==='eventType'?['Company events','Social events','Workshops']:['This week','Next week','Next month']};}if(!privateTurn && !['member','leaderboard'].includes(i.liveSource)){if(!followup){lastCards=array(response.cards).slice(0,5);state.lastResult=lastCards.map(function(card){var saved=historyCards([card])[0];if(saved && i.liveSource==='events' && typeof card.id==='string')saved.id=card.id.slice(0,500);return saved;}).filter(Boolean);}}else {lastCards=[];state.lastResult=[];}
-      if(!await respond(response.text,response.cards,requestGeneration,started))return;setChips(response.chips);
+      if(!await respond(response.text,response.cards,requestGeneration,started,response.note))return;setChips(response.chips);
       if(memberCandidates.length){memberCandidates.forEach(function(candidate){chips.append(button(candidate.label,function(){chooseMember(candidate);}));});}
       actionButtons(i.actions || response.actions);var latest=Array.from(list.querySelectorAll('.gearly-message')).pop();if(latest && latest.querySelector('.gearly-place-card') && !readingEarlier)showLatestReply(false);updateLatestReply();
-    }else if(result.kind==='clarify'){clarifyQuestion=text;state.pendingQuestion=result.candidates.map(function(c){return c.intent.examples[0];});var choices=result.candidates.slice(0,2).map(function(candidate){return candidate.intent.label || candidate.intent.id.replace(/[-_]/g,' ');});if(!await respond('Do you mean '+choices.join(' or ')+'? Choose a topic below, or open the suggested page.',result.candidates.slice(0,2).flatMap(function(candidate){return array(candidate.intent.response.cards).slice(0,1);}),requestGeneration,started))return;setChips(result.candidates.map(function(c){return {label:c.intent.label || c.intent.id.replace(/[-_]/g,' '),query:c.intent.examples[0]};}).concat(['None of these']));}
+    }else if(result.kind==='clarify'){clarifyQuestion=text;state.pendingQuestion=result.candidates.map(function(c){return c.intent.examples[0];});var choices=result.candidates.slice(0,2).map(function(candidate){return topicLabel(candidate.intent);});if(!await respond('Do you mean '+choices.join(' or ')+'? Pick one below, or ask another way.',result.candidates.slice(0,2).flatMap(function(candidate){return array(candidate.intent.response.cards).slice(0,1);}),requestGeneration,started))return;setChips(result.candidates.map(function(c){return {label:topicLabel(c.intent),query:c.intent.examples[0]};}).concat(['None of these']));}
     else {
       state.unresolvedCount++;
       var found=forceHandoff?[]:await search(text), sections=!forceHandoff && root.GearlySearch && root.GearlySearch.findSections?await root.GearlySearch.findSections(text):[];
       var best=sections[0], handoff=teamCard(text);
-      response=found.length || best?'These pages or sections may help. You can also ask the ASME team.':'I could not confidently match that. You can ask the ASME team.';
+      response=found.length || best?'I’m not sure about that one. These pages might help, or you can ask the ASME team.':'I don’t have an answer for that yet. The ASME team can help by email.';
       if(handoff)found=found.concat([handoff]);
       if(requestGeneration!==conversationGeneration)return;
       if(!await respond(response,found,requestGeneration,started))return;
-      var suggestions=array(result.candidates).filter(function(candidate){return candidate.score>=data.fallback.clarifyThreshold;}).slice(0,2);setChips(suggestions.length?suggestions.map(function(candidate){return {label:candidate.intent.label || candidate.intent.id.replace(/[-_]/g,' '),query:candidate.intent.examples[0]};}).concat(['Browse topics','Contact']):['Browse topics','Events','Contact']);
+      var suggestions=array(result.candidates).filter(function(candidate){return candidate.score>=data.fallback.clarifyThreshold && !smallTalk.includes(candidate.intent.id);}).slice(0,2);setChips(suggestions.length?suggestions.map(function(candidate){return {label:topicLabel(candidate.intent),query:candidate.intent.examples[0]};}).concat(['Browse topics','Contact']):['Browse topics','Events','Contact']);
       if(best && best.coverage>=.8 && best.score>=6)actionButtons([{type:'scrollTo',page:best.page,selector:best.selector,title:best.title,label:'Show '+best.title,text:best.snippet}]);
     }state.lastLiveSource=result.kind==='answer' && result.intent?result.intent.liveSource || null:null;setAvatar(result.kind==='answer'?'happy':'confused');persist();
+    var nearest=result.kind==='clarify'?result.candidates[0]:array(result.candidates).find(function(candidate){return candidate.score>=data.fallback.clarifyThreshold && !smallTalk.includes(candidate.intent.id);});
+    count(result.kind==='answer'?'answered':result.kind==='clarify'?'unsure':'missed',privateTurn?'member-points':result.kind==='answer'?result.intent.id:nearest?nearest.intent.id:'none');
     if(!privateTurn && new URLSearchParams(root.location.search).get('gearly_debug')==='1'){message(JSON.stringify({scores:result.candidates.map(function(c){return [c.intent.id,c.score];}),entities:result.entities}),'debug');}
   }
   async function answerQuestions(plans,text,generation,started) {
-    privateTurn=false;message(text,'user');setAvatar('thinking');startActivity();var answers=[],cards=[],last;
+    privateTurn=false;message(text,'user');setAvatar('thinking');startActivity();var answers=[],cards=[],notes=[],last;
     for(var plan of plans){
       var result=plan.result,intent=result.intent,response=Object.assign({},intent.response),student;
       if(root.GearlyStudent){await siteSnapshotReady;if(generation!==conversationGeneration)return;student=root.GearlyStudent.resolve(plan.text,{snapshot:siteSnapshot,siteBase:data.meta.siteBase,contactEmail:data.meta.contactEmail});}
@@ -761,27 +852,27 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
       if(intent.id==='contact')response={text:'Email the ASME team at '+data.meta.contactEmail+'.',cards:[{title:'Email ASME',url:'mailto:'+data.meta.contactEmail}]};
       if(intent.id==='social-media')response={text:'Follow @'+data.meta.instagramHandle+' on Instagram for chapter updates.',cards:[{title:'Chapter Instagram',url:'https://www.instagram.com/'+data.meta.instagramHandle+'/'}]};
       if(!student && !['contact','social-media'].includes(intent.id)){var leadership=await leadershipAnswer(plan.text,result);if(generation!==conversationGeneration)return;var sourced=leadership && leadership.matched?leadership:await sourceAnswer(intent,plan.text);if(generation!==conversationGeneration)return;if(sourced)response=Object.assign({},response,sourced);}
-      if(intent.liveSource && root.GearlyLive){try{var live=await root.GearlyLive.load(intent.liveSource,Object.assign({},result.entities,{query:plan.text}));if(generation!==conversationGeneration)return;if(live){response={text:(student && student.explainLive?student.text+' ':'')+live.text+' '+sourceNote(live,['instagram','gallery'].includes(intent.liveSource)),cards:student && student.explainLive?array(student.cards).concat(array(live.cards)):live.cards};}}catch(_){response.text+=' Live information is unavailable; open the linked source.';}}
+      if(intent.liveSource && root.GearlyLive){try{var live=await root.GearlyLive.load(intent.liveSource,Object.assign({},result.entities,{query:plan.text}));if(generation!==conversationGeneration)return;if(live){response={text:(student && student.explainLive?student.text+' ':'')+live.text,cards:student && student.explainLive?array(student.cards).concat(array(live.cards)):live.cards};var note=sourceNote(live,['instagram','gallery'].includes(intent.liveSource));if(!notes.includes(note))notes.push(note);}}catch(_){response.text+=' Live information is unavailable; open the linked source.';}}
       answers.push((answers.length+1)+'. '+plan.text+'\n'+response.text);cards=cards.concat(array(response.cards).map(function(card){return Object.assign({},card,{gearlyContext:{intent:intent.id,source:intent.liveSource || null,entities:result.entities}});}));last=result;
     }
     if(generation!==conversationGeneration)return;
     state.pendingQuestion=null;state.unresolvedCount=0;state.lastIntent=last.intent.id;state.lastLiveSource=last.intent.liveSource || null;state.slots=Object.assign({},last.entities);state.lastEntity=last.entities.role || null;delete state.eventContextId;
     cards=cards.filter(function(card,index){return cards.findIndex(function(other){return other.url===card.url && other.title===card.title;})===index;}).slice(0,5);
-    lastCards=cards;state.lastResult=historyCards(cards);if(await respond(answers.join('\n\n'),cards,generation,started)){setChips(starterChips());persist();}
+    lastCards=cards;state.lastResult=historyCards(cards);if(await respond(answers.join('\n\n'),cards,generation,started,notes.join(' '))){setChips(starterChips());persist();plans.forEach(function(plan){count('answered',plan.result.intent.id);});}
   }
   async function chooseMember(candidate) {
     var generation = ++conversationGeneration;
     privateTurn = true;
     var live = await root.GearlyLive.load('member', {name:candidate.name,selection:candidate.selection});
     if(generation !== conversationGeneration)return;
-    if(!await respond(live.text+' '+sourceNote(live),live.cards,generation,Date.now()) || generation!==conversationGeneration)return;
+    if(!await respond(live.text,live.cards,generation,Date.now(),sourceNote(live)) || generation!==conversationGeneration)return;
     memberCandidates = [];
     setChips([]);
     persist();
   }
   async function build(){
     if(root.GearlySearch){root.GearlySearch.configure({assetBase:base});if(root.GearlySearch.sections){var registry=await root.GearlySearch.sections();if(root.GearlySearch.records)data.searchIndex=await root.GearlySearch.records();data.pages.forEach(function(page){page.sections=array(page.sections).concat(registry.filter(function(s){return s.page===page.url;}));});}}
-    if(root.GearlyTour)root.GearlyTour.configure({data:data,assetBase:base});if(root.GearlySearch)root.GearlySearch.configure({assetBase:base});configureLive();var host=el('div','gearly-root');launcher=el('button','gearly-launcher');launcher.type='button';launcher.setAttribute('aria-label','Open Gearly, ASME website guide');launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls','gearly-panel');launcher.addEventListener('click',open);var greeting=el('span','gearly-launcher-greeting','Hi! Need help?');greeting.setAttribute('aria-hidden','true');launcher.append(greeting);panel=el('section','gearly-panel');panel.id='gearly-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Gearly website guide');var header=el('div','gearly-header');avatar=el('span','gearly-avatar','⚙');avatar.dataset.state='idle';avatar.setAttribute('aria-hidden','true');var replay=button('⌖',startTour);replay.className='gearly-tour-replay';replay.setAttribute('aria-label','Website tour');replay.title='Website tour';if(!root.GearlyTour)replay.hidden=true;var identity=el('div','gearly-identity');identity.append(el('strong','','Gearly ✦'),el('span','gearly-subtitle','Your ASME website guide'));var clear=button('↺',resetChat);clear.className='gearly-icon-button';clear.setAttribute('aria-label','Clear chat');clear.title='Clear chat';var dismiss=button('×',close);dismiss.className='gearly-icon-button';dismiss.setAttribute('aria-label','Close');dismiss.title='Close';header.append(avatar,identity,replay,clear,dismiss);var context=el('div','gearly-context'),page=currentPage();context.append(el('span','','Helping with: '),el('strong','',page?page.title:'ASME'));var topics=button('Browse topics ↗',browseTopics);topics.className='gearly-text-button';context.append(topics);list=el('div','gearly-messages');list.setAttribute('role','log');list.setAttribute('aria-live','polite');list.setAttribute('aria-relevant','additions');list.tabIndex=0;list.setAttribute('aria-label','Conversation with Gearly');list.addEventListener('scroll',trackFeedScroll,{passive:true});list.addEventListener('wheel',function(event){if(event.deltaY<0)readingEarlier=true;},{passive:true});list.addEventListener('keydown',function(event){if(['ArrowUp','PageUp','Home'].includes(event.key))readingEarlier=true;});var feed=el('div','gearly-feed');latestButton=button('Latest reply ↓',function(){showLatestReply(true);});latestButton.className='gearly-latest';latestButton.setAttribute('aria-label','Go to latest reply');latestButton.hidden=true;feed.append(list,latestButton);if(root.ResizeObserver)new root.ResizeObserver(function(){if(!readingEarlier)showLatestReply(false);else updateLatestReply();}).observe(list);chips=el('div','gearly-chips');var form=el('form','gearly-form');input=el('input','gearly-input');input.type='text';input.maxLength=500;input.setAttribute('aria-label','Ask Gearly about ASME');input.placeholder='Ask Gearly anything about ASME…';var send=el('button','gearly-send','➤');send.type='submit';send.setAttribute('aria-label','Send message');form.append(input,send);form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});var prompt=el('div','gearly-prompt');prompt.append(el('span','', 'Try: “How do I join ASME?”'));var more=button('See topics ↗',browseTopics);more.className='gearly-text-button';prompt.append(more);list.append(chips);panel.append(header,context,feed,form,el('div','gearly-notice','Site guide · Live public data when available'));panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){var nodes=Array.from(panel.querySelectorAll('button,input,a[href],[tabindex="0"]')).filter(function(n){return !n.disabled && !n.closest('[hidden]') && !(n.closest('.gearly-chips') && list.querySelector('.gearly-welcome'));}),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey && root.document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey && root.document.activeElement===last){e.preventDefault();first.focus();}}});['gearly-smiling-wave.webp','gearly-sitting-wave.webp','gearly-celebrating-jump.webp','gearly-laptop-presenting.webp','gearly-double-pointing.webp','gearly-winking-head.webp','gearly-thinking-chin.webp','gearly-peeking-banner.webp','gearly-peeking-thumbs-up.webp','gearly-peeking-side.webp','gearly-winking-peek.webp'].forEach(function(file){var preload=new root.Image();preload.src=new URL('sprites/'+file,base).href;});host.append(launcher,panel);
+    if(root.GearlyTour)root.GearlyTour.configure({data:data,assetBase:base});if(root.GearlySearch)root.GearlySearch.configure({assetBase:base});configureLive();var host=el('div','gearly-root');launcher=el('button','gearly-launcher');launcher.type='button';launcher.setAttribute('aria-label','Open Gearly, ASME website guide');launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls','gearly-panel');launcher.addEventListener('click',open);var greeting=el('span','gearly-launcher-greeting','Hi! Need help?');greeting.setAttribute('aria-hidden','true');launcher.append(greeting);panel=el('section','gearly-panel');panel.id='gearly-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Gearly website guide');var header=el('div','gearly-header');avatar=el('span','gearly-avatar','⚙');avatar.dataset.state='idle';avatar.setAttribute('aria-hidden','true');var replay=button('⌖',startTour);replay.className='gearly-tour-replay';replay.setAttribute('aria-label','Website tour');replay.title='Website tour';if(!root.GearlyTour)replay.hidden=true;var identity=el('div','gearly-identity');identity.append(el('strong','','Gearly ✦'),el('span','gearly-subtitle','Your ASME website guide'));var clear=button('↺',resetChat);clear.className='gearly-icon-button';clear.setAttribute('aria-label','Clear chat');clear.title='Clear chat';var dismiss=button('×',close);dismiss.className='gearly-icon-button';dismiss.setAttribute('aria-label','Close');dismiss.title='Close';header.append(avatar,identity,replay,clear,dismiss);var context=el('div','gearly-context'),page=currentPage();context.append(el('span','','Helping with: '),el('strong','',page?page.title:'ASME'));var topics=button('Browse topics',browseTopics);topics.className='gearly-text-button';context.append(topics);list=el('div','gearly-messages');list.setAttribute('role','log');list.setAttribute('aria-live','polite');list.setAttribute('aria-relevant','additions');list.tabIndex=0;list.setAttribute('aria-label','Conversation with Gearly');list.addEventListener('scroll',trackFeedScroll,{passive:true});list.addEventListener('wheel',function(event){if(event.deltaY<0)readingEarlier=true;},{passive:true});list.addEventListener('keydown',function(event){if(['ArrowUp','PageUp','Home'].includes(event.key))readingEarlier=true;});var feed=el('div','gearly-feed');latestButton=button('Latest reply ↓',function(){showLatestReply(true);});latestButton.className='gearly-latest';latestButton.setAttribute('aria-label','Go to latest reply');latestButton.hidden=true;feed.append(list,latestButton);if(root.ResizeObserver)new root.ResizeObserver(function(){if(!readingEarlier)showLatestReply(false);else updateLatestReply();}).observe(list);chips=el('div','gearly-chips');var form=el('form','gearly-form');input=el('input','gearly-input');input.type='text';input.maxLength=500;input.setAttribute('aria-label','Ask Gearly about ASME');input.placeholder='Ask about events, joining, careers…';var send=el('button','gearly-send','➤');send.type='submit';send.setAttribute('aria-label','Send message');form.append(input,send);form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});var prompt=el('div','gearly-prompt');prompt.append(el('span','', 'Try: “How do I join ASME?”'));var more=button('See topics ↗',browseTopics);more.className='gearly-text-button';prompt.append(more);list.append(chips);panel.append(header,context,feed,form,el('div','gearly-notice','Site guide · Live public data when available'));panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){var nodes=Array.from(panel.querySelectorAll('button,input,a[href],[tabindex="0"]')).filter(function(n){return !n.disabled && !n.closest('[hidden]') && !(n.closest('.gearly-chips') && list.querySelector('.gearly-welcome'));}),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey && root.document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey && root.document.activeElement===last){e.preventDefault();first.focus();}}});['gearly-smiling-wave.webp','gearly-sitting-wave.webp','gearly-celebrating-jump.webp','gearly-laptop-presenting.webp','gearly-double-pointing.webp','gearly-winking-head.webp','gearly-thinking-chin.webp','gearly-peeking-banner.webp','gearly-peeking-thumbs-up.webp','gearly-peeking-side.webp','gearly-winking-peek.webp'].forEach(function(file){var preload=new root.Image();preload.src=new URL('sprites/'+file,base).href;});host.append(launcher,panel);
     var placeholder = root.document.querySelector('[data-gearly-bootstrap]');
     // The bootstrap button loads this guide when hovered or focused: keep
     // that focus and play the hello wave once this launcher replaces it.
@@ -792,7 +883,7 @@ if(i.id==='contact' && /\b(?:real|human|person)\b/.test(n) && /\b(?:help|ask|con
     else root.document.body.append(host);
     launcher.append(el('span','gearly-launcher-text','Ask Gearly'));
     launcher.lastElementChild.setAttribute('aria-hidden','true');
-    var prior=state.history.slice(),hasConversation=prior.some(function(m){return m && m.who==='user';});state.history=[];if(hasConversation)prior.forEach(function(m){if(m && typeof m.text==='string')message(m.text,m.who==='user'?'user':'bot',m.who==='user'?[]:historyCards(m.cards));});if(!hasConversation)welcome();setChips(starterChips());setAvatar('idle');setupLauncherMotion();root.Gearly={open:open,close:close,ask:ask,version:VERSION};siteSnapshotReady=loadSiteSnapshot();refreshSite();if(root.GearlyTour && data.tour && data.tour.enabled!==false && !(root.document.querySelector('.asme-join-page, .asme-points-page-v2') && root.matchMedia('(max-width: 700px)').matches)){
+    var prior=state.history.slice(),hasConversation=prior.some(function(m){return m && m.who==='user';});state.history=[];if(hasConversation)prior.forEach(function(m){if(m && typeof m.text==='string')message(m.text,m.who==='user'?'user':'bot',m.who==='user'?[]:historyCards(m.cards),typeof m.note==='string'?m.note:'');});if(!hasConversation)welcome();setChips(starterChips());setAvatar('idle');setupLauncherMotion();root.Gearly={open:open,close:close,ask:ask,version:VERSION};siteSnapshotReady=loadSiteSnapshot();refreshSite();if(root.GearlyTour && data.tour && data.tour.enabled!==false && !(root.document.querySelector('.asme-join-page, .asme-points-page-v2') && root.matchMedia('(max-width: 700px)').matches)){
       function offerAfterReading(){if(root.scrollY<300)return;root.removeEventListener('scroll',offerAfterReading);root.setTimeout(function(){if(panel.hidden)root.GearlyTour.offer();},4000);}
       root.addEventListener('scroll',offerAfterReading,{passive:true});offerAfterReading();
     }

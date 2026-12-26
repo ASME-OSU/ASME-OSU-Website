@@ -1,12 +1,26 @@
 # Updating Gearly
 
-Gearly is a rule-based guide, with no generative model, query logging, or paid API. Edit `assets/gearly/gearly-data.json` for chapter answers. Use JSON double quotes, preserve commas between entries, and give every intent and page a unique `id`. Preview and test changes before merging the PR.
+Gearly is a rule-based guide, with no generative model or paid API. It never logs or sends what visitors type; see [Hit and miss counts](#hit-and-miss-counts). Edit `assets/gearly/gearly-data.json` for chapter answers. Use JSON double quotes, preserve commas between entries, and give every intent and page a unique `id`. Preview and test changes before merging the PR.
 
 ## Published feeds and freshness
 
 Gearly reads the same published feeds as the website for events, public leaderboard information, point values, Instagram posts, and gallery items. `liveSource` selects `events`, `leaderboard`, `points`, `instagram`, or `gallery`. Keep these intents' response text generic: do not hard-code “next event” dates, winners, totals, or latest post captions. A live result means the newest response available from a source when Gearly refreshes; it is not a guarantee of immediate source publication. Existing scheduled GitHub workflows, provider availability, browser caches, and network failures can delay updates. Results expose available timestamps and link back to the authoritative page. Instagram uses the repository's published feed; Gearly does not scrape Instagram or bypass its access controls.
 
 Personal point totals stay in the existing Member Points dashboard. Do not add private attendance records, emails from the roster, or member searches to assistant data. Public officer email addresses are appropriate.
+
+## Everyday answers
+
+`assets/gearly/gearly-student.js` answers common questions in the chat: sponsoring, company visits, joining, majors and years, coming alone, officer selection, missed check-ins, points, study tables, merchandise and similar. The facts come from the site's own pages. `parseChapterFacts` in `gearly-site.js` reads the member and event counts (Join), the mission and activities (About), officer selection and role duties (Leadership), and the check-in steps (Member Points); sponsor prices come from Sponsor ASME. Edit the page, run `npm run build:gearly`, and the answer follows. The build stops with a message if a page no longer contains one of these facts.
+
+Questions that name an event are matched against upcoming calendar titles, so a new event needs no Gearly change. Months ("anything in February"), semesters and weekends also work. When nothing matches, Gearly says so and offers the next event. "Last event" and "has this company ever come" read `data/calendar-history.json`.
+
+Whole conversations are checked in `tests/gearly-answers.test.mjs`. Add a line there when you add an answer.
+
+## Hit and miss counts
+
+Gearly sends four events to the site's existing Google Analytics: `gearly_opened`, `gearly_answered`, `gearly_unsure` (it offered choices) and `gearly_missed`. Each may carry one parameter, `gearly_topic`, which is always a fixed ID such as `events` or `student-sponsor-cost`. For a miss it is the nearest topic, or `none`. Never add the question, a name, or anything else a visitor typed. The Privacy page describes this, so update both together.
+
+Event totals appear in Google Analytics under **Reports → Engagement → Events**. To see topics, register `gearly_topic` once as an event-scoped custom dimension under **Admin → Custom definitions**.
 
 ## Add or change an event
 
