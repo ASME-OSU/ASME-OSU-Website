@@ -16047,13 +16047,29 @@ html body #page .entry-content .asme-sponsors-page .sponsors-tier-cards--brutus 
   --belt-speed: 46s;
   --plate-w: 212px;
   --plate-gap: 18px;
+  /* Plates fade all the way out over this distance at each end of a row. */
+  --belt-fade: 48px;
+  --belt-ends: linear-gradient(90deg,
+    transparent,
+    rgb(0 0 0 / 6%) calc(var(--belt-fade) * .15),
+    rgb(0 0 0 / 22%) calc(var(--belt-fade) * .3),
+    rgb(0 0 0 / 50%) calc(var(--belt-fade) * .5),
+    rgb(0 0 0 / 78%) calc(var(--belt-fade) * .7),
+    rgb(0 0 0 / 94%) calc(var(--belt-fade) * .85),
+    #000 var(--belt-fade),
+    #000 calc(100% - var(--belt-fade)),
+    rgb(0 0 0 / 94%) calc(100% - var(--belt-fade) * .85),
+    rgb(0 0 0 / 78%) calc(100% - var(--belt-fade) * .7),
+    rgb(0 0 0 / 50%) calc(100% - var(--belt-fade) * .5),
+    rgb(0 0 0 / 22%) calc(100% - var(--belt-fade) * .3),
+    rgb(0 0 0 / 6%) calc(100% - var(--belt-fade) * .15),
+    transparent);
   position: relative;
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr) 56px;
   align-items: stretch;
-  gap: 10px;
   margin: 8px auto 0;
-  padding: 56px 0 22px;
+  padding: 32px 0 22px; /* with the rows' own padding: 42px above and below the plates */
   border: 1px solid var(--asme-c-border);
   border-radius: var(--asme-r-card);
   background:
@@ -16093,22 +16109,12 @@ body #page .asme-sponsors-page .partners-belts br {
   overflow: hidden;
   /* Extra room below so the plate shadows aren't cut flat by the window. */
   padding: 10px 0 20px;
-  /* A rounded window instead of a fade: fading white plates over the stage
-     reads as a grey smear, so plates leave through rounded corners and slip
-     under a soft rim shadow (::after). Corner radii = plate radius (12px)
-     + the padding on that side, so an exiting plate keeps its own curve. */
-  clip-path: inset(0 round 22px 22px 32px 32px);
-}
-
-.asme-sponsors-page .partners-belt::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  /* Light mode: a soft off-white haze (the stage colour) so plates melt
-     into the edge; a dark rim here showed as a grey band on white plates. */
-  background: linear-gradient(90deg, rgb(248 250 252 / 95%), rgb(248 250 252 / 55%) 12px, rgb(248 250 252 / 0%) 30px, rgb(248 250 252 / 0%) calc(100% - 30px), rgb(248 250 252 / 55%) calc(100% - 12px), rgb(248 250 252 / 95%));
+  /* Plates fade out completely before the end of the row, so nothing ever
+     cuts across one: its own 12px corners are the only corners on screen.
+     (A rounded window here nipped them into a second, odd-looking radius.)
+     It is a mask, not an overlay, so a gap between plates shows no shade. */
+  -webkit-mask-image: var(--belt-ends);
+  mask-image: var(--belt-ends);
 }
 
 /* Belt rail: a dashed track line behind each row. */
@@ -16156,21 +16162,20 @@ body #page .asme-sponsors-page li.partner-plate::marker {
   content: none;
 }
 
-/* The nameplate: white plate, four rivets, a stamped name strip. */
+/* The nameplate: white plate, four rivets, a stamped name strip. The white
+   part and the navy strip each paint their own rounded corners. When the
+   whole plate was white with the strip on top, Chrome let a hairline of
+   white show around the strip's corners. */
 body #page .asme-sponsors-page a.partner-plate__link {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   border-radius: 12px;
-  background:
-    radial-gradient(circle at 10px 10px, #c4cad3 2.2px, #eef0f3 2.6px, transparent 3.6px),
-    radial-gradient(circle at calc(100% - 10px) 10px, #c4cad3 2.2px, #eef0f3 2.6px, transparent 3.6px),
-    #ffffff;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 70%) inset, 0 0 0 1px rgb(15 52 96 / 12%), 0 2px 4px rgb(15 34 58 / 8%), 0 8px 16px rgb(15 34 58 / 14%);
+  background: none;
+  box-shadow: 0 0 0 1px rgb(15 52 96 / 12%), 0 2px 4px rgb(15 34 58 / 8%), 0 8px 16px rgb(15 34 58 / 14%);
   color: #0f3460;
   text-decoration: none;
-  overflow: hidden;
   transition: transform .25s var(--asme-ease), box-shadow .25s ease;
 }
 
@@ -16181,6 +16186,11 @@ body #page .asme-sponsors-page .partner-plate__logo {
   flex: 1 1 auto;
   min-height: 96px;
   padding: 16px 26px 12px;
+  border-radius: 12px 12px 0 0;
+  background:
+    radial-gradient(circle at 10px 10px, #c4cad3 2.2px, #eef0f3 2.6px, transparent 3.6px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #c4cad3 2.2px, #eef0f3 2.6px, transparent 3.6px),
+    #ffffff;
 }
 
 body #page .asme-sponsors-page .partner-plate__logo > img {
@@ -16200,16 +16210,19 @@ body #page .asme-sponsors-page .partner-plate__name {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 34px;
+  min-height: 43px; /* room for two lines, so the strips line up across a row */
+  margin-top: -1px; /* overlap the white by a pixel so no gap can open between them */
   padding: 6px 14px;
+  border-radius: 0 0 12px 12px;
   background: #0f3460;
   color: #ffffff;
   font-family: var(--asme-font-body);
   font-size: 12px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 15px; /* whole pixels: a fractional card height blurs its edges in Chrome */
   letter-spacing: .08em;
   text-align: center;
+  text-wrap: balance; /* no single word left on the second line */
   text-transform: uppercase;
   transition: background .25s ease;
 }
@@ -16259,25 +16272,66 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M87.5 44.1L97.8 45.2L97.8 54.8L87.5 55.9L85.5 63.6L85.5 63.6L93.7 69.8L89.0 78.0L79.5 73.9L73.9 79.5L73.9 79.5L78.0 89.0L69.8 93.7L63.6 85.5L55.9 87.5L55.9 87.5L54.8 97.8L45.2 97.8L44.1 87.5L36.4 85.5L36.4 85.5L30.2 93.7L22.0 89.0L26.1 79.5L20.5 73.9L20.5 73.9L11.0 78.0L6.3 69.8L14.5 63.6L12.5 55.9L12.5 55.9L2.2 54.8L2.2 45.2L12.5 44.1L14.5 36.4L14.5 36.4L6.3 30.2L11.0 22.0L20.5 26.1L26.1 20.5L26.1 20.5L22.0 11.0L30.2 6.3L36.4 14.5L44.1 12.5L44.1 12.5L45.2 2.2L54.8 2.2L55.9 12.5L63.6 14.5L63.6 14.5L69.8 6.3L78.0 11.0L73.9 20.5L79.5 26.1L79.5 26.1L89.0 22.0L93.7 30.2L85.5 36.4L87.5 44.1ZM50 36a14 14 0 1 0 0 28a14 14 0 1 0 0-28Z%22/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* Pause / play: the same icons as the Home slideshow, in a small round button
+   above the right-hand gears. The words stay in the page for screen readers. */
 .asme-sponsors-page .partners-belts__toggle {
+  --toggle-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Cpath d=%22M2.2 1.5h2.6v9H2.2zM7.2 1.5h2.6v9H7.2z%22/%3E%3C/svg%3E");
   position: absolute;
   top: 8px;
-  right: 12px;
+  right: 6px;
   z-index: 2;
-  min-height: 44px;
-  padding: 4px 16px;
-  border: 1px solid var(--asme-c-border-strong);
-  border-radius: var(--asme-r-pill);
-  background: var(--asme-c-surface);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
   color: var(--asme-c-readable-muted);
-  font: 700 12px/1.4 var(--asme-font-body);
-  letter-spacing: .04em;
+  font-size: 0;
+  line-height: 0;
   cursor: pointer;
 }
 
-.asme-sponsors-page .partners-belts__toggle:hover { color: var(--asme-c-heading); border-color: var(--asme-c-heading); }
-.asme-sponsors-page .partners-belts__toggle:focus-visible { outline: 3px solid var(--asme-c-focus); outline-offset: 3px; }
+.asme-sponsors-page .partners-belts__toggle[aria-pressed="true"] {
+  --toggle-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Cpath d=%22M3 1.2v9.6L10.8 6z%22/%3E%3C/svg%3E");
+}
+
+/* The visible disc, inside a 44px touch target. */
+.asme-sponsors-page .partners-belts__toggle::before {
+  content: "";
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--asme-c-border-strong);
+  border-radius: 50%;
+  background: var(--asme-c-surface);
+  transition: border-color .15s ease;
+}
+
+.asme-sponsors-page .partners-belts__toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: var(--toggle-icon) center / contain no-repeat;
+  mask: var(--toggle-icon) center / contain no-repeat;
+}
+
+.asme-sponsors-page .partners-belts__toggle:hover { color: var(--asme-c-heading); background: transparent; }
+.asme-sponsors-page .partners-belts__toggle:hover::before { border-color: var(--asme-c-heading); }
+.asme-sponsors-page .partners-belts__toggle:focus-visible { outline: 3px solid var(--asme-c-focus); outline-offset: -2px; }
 .asme-sponsors-page .partners-belts__toggle[hidden] { display: none; }
+
+@media (forced-colors: active) {
+  .asme-sponsors-page .partners-belts__toggle::after { background: ButtonText; }
+}
 
 @keyframes asme-belt-run {
   from { transform: translateX(0); }
@@ -16324,7 +16378,7 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
 
   body #page .asme-sponsors-page a.partner-plate__link:hover {
     transform: translateY(-4px) rotate(-1deg);
-    box-shadow: 0 1px 0 rgb(255 255 255 / 70%) inset, 0 0 0 1px rgb(15 52 96 / 16%), 0 3px 6px rgb(15 34 58 / 10%), 0 10px 14px rgb(15 34 58 / 20%);
+    box-shadow: 0 0 0 1px rgb(15 52 96 / 16%), 0 3px 6px rgb(15 34 58 / 10%), 0 10px 14px rgb(15 34 58 / 20%);
   }
 
   body #page .asme-sponsors-page a.partner-plate__link:hover .partner-plate__logo > img {
@@ -16343,7 +16397,6 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   .asme-sponsors-page .partners-drive,
   .asme-sponsors-page .partners-belts__toggle,
   .asme-sponsors-page .partners-belt::before,
-  .asme-sponsors-page .partners-belt::after,
   body #page .asme-sponsors-page ul.partners-belt__track[aria-hidden="true"] {
     display: none;
   }
@@ -16383,21 +16436,28 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   }
 }
 
-/* Large screens: slightly bigger plates, same travel speed per plate. */
-@media (min-width: 1800px) {
+/* Large screens: six plates no longer fill a row, so grow the plates (and
+   their logos) instead of the space between them. The row is the page width
+   less its 40px margins, up to 2100px, less the two 56px gear columns. */
+@media (min-width: 1500px) {
   .asme-sponsors-page .partners-belts {
-    --plate-w: 236px;
     --plate-gap: 22px;
+    --plate-w: max(212px, calc((min(100vw - 80px, 2100px) - 114px) / 6 - var(--plate-gap)));
     --belt-speed: 54s;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  /* Dark mode: plates slip under a dark rim. */
-  .asme-sponsors-page .partners-belt::after {
-    background: linear-gradient(90deg, rgb(4 12 28 / 50%), rgb(4 12 28 / 16%) 10px, transparent 26px, transparent calc(100% - 26px), rgb(4 12 28 / 16%) calc(100% - 10px), rgb(4 12 28 / 50%));
-  }
+@media (min-width: 1800px) {
+  body #page .asme-sponsors-page .partner-plate__logo { min-height: 106px; }
+  body #page .asme-sponsors-page .partner-plate__logo > img { max-height: 72px; }
+}
 
+@media (min-width: 2200px) {
+  body #page .asme-sponsors-page .partner-plate__logo { min-height: 124px; }
+  body #page .asme-sponsors-page .partner-plate__logo > img { max-height: 84px; }
+}
+
+@media (prefers-color-scheme: dark) {
   .asme-sponsors-page .partners-belts {
     background:
       linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px) 0 0 / 28px 28px,
@@ -16414,9 +16474,10 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   .asme-sponsors-page .partners-belts {
     --plate-w: 160px;
     --plate-gap: 12px;
+    --belt-fade: 32px;
     --belt-speed: 38s;
     grid-template-columns: minmax(0, 1fr);
-    padding: 58px 0 16px;
+    padding: 48px 0 16px;
   }
 
   .asme-sponsors-page .partners-drive {
@@ -16437,7 +16498,6 @@ body #page .asme-sponsors-page a.partner-plate__link:focus-visible {
   }
 
   body #page .asme-sponsors-page .partner-plate__name {
-    min-height: 34px;
     padding: 6px 14px;
     letter-spacing: .03em;
   }
