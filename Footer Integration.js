@@ -524,8 +524,9 @@
     var smallSource = frame.getAttribute('data-promo-video');
     // Large screens get the sharp 1440p file. Phones, small windows, and slow
     // connections keep the 720p one, and so does anyone the big file fails for.
+    // Do not test connection.downlink: Chrome reports under 2 until it has measured.
     var sharpSource = smallSource.replace(/-720\.mp4$/, '-1440.mp4');
-    var slow = connection && (connection.saveData || /2g|3g/.test(connection.effectiveType || '') || connection.downlink < 5);
+    var slow = connection && (connection.saveData || /2g|3g/.test(connection.effectiveType || ''));
     var sharp = !slow && sharpSource !== smallSource && window.innerWidth >= 900 &&
       window.screen.width * (window.devicePixelRatio || 1) >= 1600;
     video.src = sharp ? sharpSource : smallSource;
