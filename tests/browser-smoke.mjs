@@ -219,10 +219,15 @@ test('company partners start moving again on Play, even with the pointer still o
   const toggle = page.locator('.partners-belts__toggle');
   const state = () => page.locator('.partners-belt__track').first().evaluate(track => getComputedStyle(track).animationPlayState);
   await toggle.scrollIntoViewIfNeeded();
-  await toggle.click();
+  // The button shows only an icon; its words must still reach screen readers.
+  const icon = () => toggle.evaluate(button => getComputedStyle(button, '::after').maskImage);
+  const pauseIcon = await icon();
+  await page.getByRole('button', { name: 'Pause motion' }).click();
   assert.equal(await state(), 'paused');
-  await toggle.click();
+  assert.notEqual(await icon(), pauseIcon);
+  await page.getByRole('button', { name: 'Play motion' }).click();
   assert.equal(await state(), 'running');
+  assert.equal(await icon(), pauseIcon);
 });
 
 test('sponsors keep named links when CampusPress inserts a duplicate empty logo anchor', { timeout: 30_000 }, async t => {
