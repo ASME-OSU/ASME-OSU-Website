@@ -103,6 +103,7 @@ function recording(audio,cut){
  const file=cut?'join-short.mp3':'join-full.mp3';
  if(!recordings.has(file)){
    const url=new URL(file,experienceSrc);
+   url.searchParams.set('v','20261227-band1');
    const request=fetch(url.href,{credentials:'omit'}).then(response=>{
      if(!response.ok)throw new Error('Celebration audio unavailable');
      return response.arrayBuffer();
