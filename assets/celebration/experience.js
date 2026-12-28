@@ -37,8 +37,14 @@ addEventListener('resize',()=>{
 });
 function pop(x,y,n=110,power=5){if(reduced)return;for(let i=0;i<n;i++){let a=random(0,Math.PI*2),sp=random(.3,1)*power;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.8,life:random(75,150),max:150,angle:random(0,7),rot:random(-.12,.12),w:random(3,8),h:random(5,14),col:colors[i%colors.length],type:Math.random()>.26?'rect':'spark'})}}function cannon(x,y,dir,n=100,power=7.2,spread=.78){if(reduced)return;for(let i=0;i<n;i++){let a=dir+random(-spread,spread),sp=random(.5,1)*power;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.6,life:random(55,80),max:80,fade:24,gravity:.22,angle:random(0,7),rot:random(-.12,.12),w:random(7,13),h:random(11,20),col:colors[i%colors.length],type:Math.random()>.22?'rect':'spark'})}}let skipped=false,audioBus=null,noiseBuffer=null;
 const audioSources=new Set();
+const recordings=new Map();
+let audioRun=0,showTiming;
 function trackAudio(source){audioSources.add(source);source.onended=()=>{audioSources.delete(source);source.disconnect()};return source}
-function stopAudio(){for(const source of audioSources){source.onended=null;try{source.stop()}catch{}source.disconnect()}audioSources.clear()}
+function stopAudio(){
+ ++audioRun; // A fetch or decode from the previous playback may still finish.
+ for(const source of audioSources){source.onended=null;try{source.stop()}catch{}source.disconnect()}
+ audioSources.clear();
+}
 // Carmen Ohio, Ohio State School of Music TTBB, systems 4–5, second tenor
 // (down stems or unison in the upper staff), an octave above sounding pitch.
 // https://music.osu.edu/sites/default/files/2024-05/carmen-ohio-ttbb.pdf
@@ -57,29 +63,25 @@ const carmenHarmony=[
 ];
 const BEAT=.69; // About 87 bpm. Without a name, open on "change".
 const DOT={dim:.48,walk:BEAT,arrive:1.51,leap:1.71,land:3*BEAT,end:6*BEAT-.34};
-function showTimes(){
- // Leave one beat for the gear and a quiet E-flat pickup.
- const cut=nameInLights()?0:2;
+function showTimes(lights){
+ // The opening sound lasts one beat in both recordings.
+ const cut=lights?0:2;
  const at=beat=>(1+beat-cut)*BEAT;
  return {cut,at,welcome:at(cut),name:cut?0:at(2),oh:at(4),io:at(6),script:at(8)};
 }
+// Keep a quieter, rounded version of the score for slow or blocked audio downloads.
 function musicVoice(frequency,duration,type,volume,delay,soft,origin){
  const a=ctxAudio;
  const o=a.createOscillator(),g=a.createGain(),t=origin+delay;
- const attack=Math.min(soft ? .075 : .018,duration*.15),release=Math.min(soft ? .2 : .11,duration*.28);
+ const attack=Math.min(soft ? .09 : .055,duration*.2),release=Math.min(soft ? .24 : .16,duration*.33);
  o.type=type;o.frequency.setValueAtTime(frequency,t);
  g.gain.setValueAtTime(.0001,t);
  g.gain.exponentialRampToValueAtTime(volume,t+attack);
- g.gain.setValueAtTime(volume*.82,t+Math.max(attack,duration-release));
+ g.gain.exponentialRampToValueAtTime(volume*(soft ? .78 : .43),t+Math.max(attack,duration-release));
  g.gain.exponentialRampToValueAtTime(.0001,t+duration);
  o.connect(g);g.connect(audioBus);trackAudio(o);o.start(t);o.stop(t+duration+.015);
 }
-function soundtrack(elapsed=0){
- if(!sound||reduced)return;
- const audio=soundInit();if(!audio)return;
- elapsed=Math.max(elapsed,(performance.now()-seqStart)/1000);
- // Use one audio clock origin even if creating the voices spans several audio blocks.
- const origin=audio.currentTime,{cut,at,oh,io}=showTimes();
+function fallbackMusic({cut,at},elapsed,origin){
  const schedule=(note,onset,beats,type,volume,soft)=>{
    const start=at(onset)-elapsed,end=start+beats*BEAT;
    if(end<=0)return;
@@ -89,16 +91,66 @@ function soundtrack(elapsed=0){
  for(const note of [39,51,55,58])schedule(note,cut-1,1,'sine',.014,true);
  for(const [note,onset,beats] of carmenPhrase){
    if(onset<cut)continue;
-   schedule(note,onset,beats,'triangle',.08);
-   schedule(note+12,onset,beats,'sine',.014);
+   schedule(note,onset,beats,'triangle',.066);
  }
  for(const [onset,beats,chord] of carmenHarmony){
    if(onset<cut)continue;
    for(const note of chord)schedule(note,onset,beats,'sine',.017,true);
  }
+}
+function recording(audio,cut){
+ // Both files are static. Neither the name nor the newsletter fields leave the page.
+ const file=cut?'join-short.mp3':'join-full.mp3';
+ if(!recordings.has(file)){
+   const url=new URL(file,experienceSrc);
+   const request=fetch(url.href,{credentials:'omit'}).then(response=>{
+     if(!response.ok)throw new Error('Celebration audio unavailable');
+     return response.arrayBuffer();
+   }).then(bytes=>audio.decodeAudioData(bytes)).catch(()=>{
+     if(recordings.get(file)===request)recordings.delete(file);
+     return null;
+   });
+   recordings.set(file,request);
+ }
+ return recordings.get(file);
+}
+async function playMusic(audio,times,run){
+ let buffer;
+ if(audio.decodeAudioData&&window.fetch){
+   let timeout;
+   try{
+     // A late download can be reused on replay, but must never double the fallback.
+     buffer=await Promise.race([recording(audio,times.cut),
+       new Promise(resolve=>{timeout=setTimeout(()=>resolve(null),1200)})]);
+   }catch{}finally{clearTimeout(timeout)}
+ }
+ if(run!==audioRun||!active||skipped||!sound)return;
+ // Seek after decoding, including time spent muted or waiting for the network.
+ const elapsed=Math.max(0,(performance.now()-seqStart)/1000);
+ const origin=audio.currentTime;
+ if(elapsed>=times.at(21))return;
+ if(!buffer||Math.abs(buffer.duration-times.at(21))>.1){
+   fallbackMusic(times,elapsed,origin);return;
+ }
+ if(elapsed>=buffer.duration)return;
+ const source=audio.createBufferSource(),level=audio.createGain();
+ source.buffer=buffer;
+ level.gain.setValueAtTime(.0001,origin);
+ level.gain.exponentialRampToValueAtTime(.46,origin+.022);
+ source.connect(level);level.connect(audioBus);
+ trackAudio(source).start(origin,elapsed);
+}
+function soundtrack(){
+ if(!sound||reduced||!showTiming)return;
+ const elapsed=Math.max(0,(performance.now()-seqStart)/1000);
+ if(elapsed>=showTiming.at(21))return;
+ const audio=soundInit();if(!audio)return;
+ const origin=audio.currentTime,{oh,io}=showTiming;
+ playMusic(audio,showTiming,audioRun);
+ // Calls and the landing cheer remain independent of the music download.
  for(const time of [oh,oh+BEAT,io,io+BEAT]){
    if(time<elapsed)continue;
-   noise(.46,.024,650,time-elapsed,origin);noise(.4,.015,1150,time-elapsed,origin);
+   noise(.46,.018,650,time-elapsed,origin);noise(.4,.011,1150,time-elapsed,origin);
  }
 }
 function soundInit(){if(!sound)return null;try{
@@ -303,7 +355,7 @@ function displayName(){
   return (first[0]+(last[0]||'')).toUpperCase();
 }
 function useBuckeye(){return window.asmeCelebrationOptions?.buckeyeDot!==false}
-function crowd(){noise(1.9,.035,850);noise(1.5,.02,2300,.08);noise(1.1,.014,420,.15)}
+function crowd(){noise(1.9,.027,850);noise(1.5,.015,2300,.08);noise(1.1,.011,420,.15)}
 function buzz(pattern){try{navigator.vibrate?.(pattern)}catch(error){}}
 function landDot(){
   const t=scriptTarget(SCRIPT_DOT);
@@ -577,7 +629,8 @@ function play(){
  loadNameFont();exp.focus();setScene(0);seqStart=performance.now();setStatus('INITIALIZING');
  if(reduced){finish();return}
  last=seqStart;raf=requestAnimationFrame(frame);
- const times=showTimes(),lights=nameInLights();
+ const lights=nameInLights(),times=showTimes(lights);
+ showTiming=times;
  const at=(time,fn)=>later(fn,Math.round(time*1000));
  at(times.welcome,()=>{
    setScene(1);setStatus('WELCOME TO THE BUCKEYE FAMILY');
@@ -607,7 +660,7 @@ function close(){
  exp.classList.remove('finale');cancelAnimationFrame(raf);
  exp.setAttribute('aria-hidden','true');
  background.forEach(([el,state])=>el.inert=state);background=[];
- clearTimers();stopAudio();if(ctxAudio)ctxAudio.suspend();noiseBuffer=null;
+ clearTimers();stopAudio();if(ctxAudio)ctxAudio.suspend();noiseBuffer=null;recordings.clear();showTiming=null;
  scriptMode=false;active=false;exp.classList.remove('active');
  document.body.style.overflow=previousOverflow;returnFocus?.focus();
  $('final').classList.remove('show');$('formation').classList.remove('script-exit');$('formation').style.display='none';
@@ -951,4 +1004,4 @@ function loadNextEvent(){
   $('nextEvent').hidden=false;$('seal').hidden=true;
 }).catch(()=>{eventRequested=false});
 }
-$('again').addEventListener('click',play);$('skipBtn').addEventListener('click',()=>{skipped=true;stopAudio();finish()});$('exitBtn').addEventListener('click',close);$('soundBtn').addEventListener('click',()=>{sound=!sound;if(sound)unlockAudio();$('soundBtn').setAttribute('aria-label',sound?'Mute sound':'Turn sound on');$('soundBtn').title=sound?'Mute sound':'Turn sound on';$('soundBtn').setAttribute('aria-pressed',String(sound));if(sound){if(active&&!skipped)soundtrack(Math.max(0,(performance.now()-seqStart)/1000))}else stopAudio()});const card=$('card');card.addEventListener('pointermove',e=>{if(reduced)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1100px) rotateY(${x*23-7}deg) rotateX(${-y*18+3}deg) scale(1.035)`});card.addEventListener('pointerleave',()=>card.style.transform='rotateY(-12deg) rotateX(5deg)');})();
+$('again').addEventListener('click',play);$('skipBtn').addEventListener('click',()=>{skipped=true;stopAudio();finish()});$('exitBtn').addEventListener('click',close);$('soundBtn').addEventListener('click',()=>{sound=!sound;if(sound)unlockAudio();$('soundBtn').setAttribute('aria-label',sound?'Mute sound':'Turn sound on');$('soundBtn').title=sound?'Mute sound':'Turn sound on';$('soundBtn').setAttribute('aria-pressed',String(sound));if(sound){if(active&&!skipped)soundtrack()}else stopAudio()});const card=$('card');card.addEventListener('pointermove',e=>{if(reduced)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1100px) rotateY(${x*23-7}deg) rotateX(${-y*18+3}deg) scale(1.035)`});card.addEventListener('pointerleave',()=>card.style.transform='rotateY(-12deg) rotateX(5deg)');})();

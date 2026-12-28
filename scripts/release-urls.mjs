@@ -38,6 +38,8 @@ const assets = [
   'assets/groupme-mark.svg',
   'assets/celebration/experience.js',
   'assets/celebration/chapter-logo.webp',
+  'assets/celebration/join-full.mp3',
+  'assets/celebration/join-short.mp3',
   'assets/gearly/gearly-data.json',
   'assets/gearly/gearly.js',
   'assets/gearly/gearly-tour.css',

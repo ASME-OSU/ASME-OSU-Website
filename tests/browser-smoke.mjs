@@ -608,3 +608,44 @@ test('Gearly resumes a saved tour on page load and waits for interaction on a fr
   await launcher.click();
   await fresh.getByRole('dialog', { name: 'Gearly website guide' }).waitFor();
 });
+
+test('Join plays both MP3s through Web Audio on the correct celebration timeline', { skip: live, timeout: 30000 }, async t => {
+  const files = new Set(['celebration.js', 'assets/celebration/experience.js',
+    'assets/celebration/join-full.mp3', 'assets/celebration/join-short.mp3']);
+  const fetched = [];
+  const page = await visit(t, 'join/', {
+    reducedMotion: 'no-preference',
+    async routeRequest(route, url) {
+      const file = url.pathname.slice(publishedPath.length);
+      if (url.origin !== pagesOrigin || !files.has(file)) return false;
+      const media = file.endsWith('.mp3');
+      if (media) fetched.push(file);
+      await route.fulfill({
+        contentType: media ? 'audio/mpeg' : 'application/javascript',
+        body: fs.readFileSync(new URL('../' + file, import.meta.url)),
+        headers: { 'access-control-allow-origin': '*' }
+      });
+      return true;
+    }
+  });
+  await page.evaluate(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    window.joinPlays = [];
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      start.apply(this, args);
+      if (this.buffer.duration > 3) window.joinPlays.push(this.buffer.duration);
+    };
+    document.getElementById('FIRSTNAME').value = 'Brutus';
+    document.getElementById('joinGroupMeButton').dispatchEvent(new Event('pointerenter'));
+  });
+  const again = page.locator('#asme-celebration-again');
+  await again.evaluate(el => el.click());
+  assert.deepEqual(fetched, []);
+  await page.locator('#asme-celebration-soundBtn').click();
+  await page.waitForFunction(() => window.joinPlays.length === 1, null, { timeout: 5000 });
+  await again.evaluate(el => { window.asmeCelebrationOptions = { nameInLights: false }; el.click(); });
+  await page.waitForFunction(() => window.joinPlays.length === 2, null, { timeout: 5000 });
+  const [full, short] = await page.evaluate(() => window.joinPlays);
+  assert.ok(Math.abs(full - 15.18) < .05 && Math.abs(short - 13.8) < .05);
+  assert.deepEqual(fetched, ['assets/celebration/join-full.mp3', 'assets/celebration/join-short.mp3']);
+});

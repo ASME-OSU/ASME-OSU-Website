@@ -4,7 +4,7 @@ The Join page renders Newsletter → GroupMe → Welcome card directly in its HT
 
 No test harness, mock fetch, test form action, or local GroupMe destination is deployed. Personalization is held in memory. A pending timestamp is stored in sessionStorage for up to 30 minutes; no name, email, or membership data is stored. Reduced motion skips effects. Escape and focus handling are scoped to dialogs. The embedded chapter logo makes PNG export independent of cross-origin assets.
 
-To update: publish these three assets, bump all three version query strings in the Join Page.html block, and update WordPress page 69 with that source. Keep the existing form and newsletter script.
+For soundtrack-only updates, publish the experience script and its audio files together on GitHub Pages. The existing Join loader resolves them from the same directory. For a different loader URL or page markup change, follow the CampusPress publishing guide for page 69.
 
 Rollback: remove only ASME JOIN CELEBRATION START/END from page 69. Native newsletter and GroupMe links remain. Restore the saved pre-deployment page if needed.
 
@@ -30,7 +30,18 @@ December 12 update ("dot the i"): right after the welcome headline, the new memb
 
 December 13 update (iPad): the welcome panel is centred on the screen at every size where it fits (iPad portrait and landscape, laptops) and still starts below the top controls and scrolls on phones. The card's watermark gear is now a drawn shape instead of the ⚙ character, which iPads and iPhones showed as a grey emoji. Turning sound on now plays a one-sample silent sound inside the tap, wakes an 'interrupted' audio context, and asks iPadOS/iOS to play through silent mode, so Carmen Ohio is heard in Safari and Chrome on iPad and iPhone.
 
-Sound stays off until the visitor taps the speaker. A soft E-flat chord under the lights coming up leads into Carmen Ohio at about 87 beats per minute throughout. The melody follows the second tenor in the last two systems of the School of Music’s [men’s choir score](https://music.osu.edu/sites/default/files/2024-05/carmen-ohio-ttbb.pdf). With a name, the welcome starts on “Time and” and the name appears on “change will”. Without a name the welcome opens on “change will”. The crowd calls quietly on the beat under “sure-ly” (O–H) and “show how” (I–O). Script Ohio forms on “firm”, the buckeye rolls in on “thy” and dots the i on the held “ship” of “friendship”. The card appears during the first “O” of “O-hi-o”, with the final note starting 2.07 s later. The tune uses a mellow triangle lead, a quiet octave above it and soft chords underneath.
+Sound stays off until the visitor taps the speaker. A soft E-flat chord under the lights coming up leads into Carmen Ohio at about 87 beats per minute throughout. The melody follows the second tenor in the last two systems of the School of Music’s [men’s choir score](https://music.osu.edu/sites/default/files/2024-05/carmen-ohio-ttbb.pdf). With a name, the welcome starts on “Time and” and the name appears on “change will”. Without a name the welcome opens on “change will”. The crowd calls quietly on the beat under “sure-ly” (O–H) and “show how” (I–O). Script Ohio forms on “firm”, the buckeye rolls in on “thy” and dots the i on the held “ship” of “friendship”. The card appears during the first “O” of “O-hi-o”, with the final note starting 2.07 s later.
+
+### Join soundtrack
+
+The two stereo MP3s in `assets/celebration/` use the existing score at 690 ms per beat. They open with a soft electronic chord. Piano brings in the melody, then French horn and low brass build through O–H, I–O and Script Ohio. The crowd calls and the landing cheer stay in Web Audio so they follow the animation independently.
+
+| File | When it plays | O–H | Script Ohio | Dot lands | End |
+| --- | --- | --- | --- | --- | --- |
+| `join-full.mp3` | Name shown with a short shimmer | 3.45 s | 6.21 s | 8.28 s | 15.18 s |
+| `join-short.mp3` | Missing, ineligible or disabled name | 2.07 s | 4.83 s | 6.90 s | 13.80 s |
+
+The short performance retains the opening beat and omits the two name beats. Keep both files aligned to `showTimes` when replacing them. The animation captures the name decision once per play. The speaker fetches only the selected file, without sending form data, and reuses the decoded buffer until the celebration closes. Unmuting seeks to the current scene. Slow downloads (over 1.2 s), unavailable files or failed decodes use the quieter synthesized score for that play. Muting, replaying, skipping or closing invalidates pending playback. Reduced motion bypasses audio.
 
 The top buttons (sound, Skip intro and an X to close) use the site header's dark icon-button style: 46-pixel rounded squares in navy with a steel-blue outline that lighten on hover. The final screen has Add to LinkedIn on its own row, then Download card and Replay celebration side by side ("Replay" on phones); closing is the X at the top.
 
