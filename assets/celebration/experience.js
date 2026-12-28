@@ -645,7 +645,10 @@ function play(){
  at(times.io,()=>moveWord('I-O'));
  scriptAt=seqStart+times.script*1000;
  at(times.script,beginScript);
- at(times.script+DOT.walk,()=>setStatus(dotLabel()+' DOTS THE I'));
+ at(times.script+DOT.walk,()=>{
+   const label=dotLabel();
+   setStatus(label==='YOU'?'YOU DOT THE I':label+' DOTS THE I');
+ });
  at(times.script+DOT.land,landDot);
  at(times.script+DOT.end,finish);
  soundtrack();

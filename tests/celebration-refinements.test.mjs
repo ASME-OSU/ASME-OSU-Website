@@ -145,6 +145,13 @@ test('the new member dots the i: their dot lands with a burst before the card',(
  assert.ok(t.timers.some(x=>x.delay===6210+3800),'Card follows the dot');t.dom.window.close();
 });
 
+test('the short celebration announces the dot without a first name',t=>{
+ const scene=setup(false,w=>{w.document.getElementById('FIRSTNAME').value=''});
+ t.after(()=>scene.dom.window.close());
+ scene.timers.find(x=>x.delay===5520).fn();
+ assert.equal(scene.w.document.querySelector('#asme-celebration-status').textContent,'YOU DOT THE I');
+});
+
 test('name in lights is skipped for long names and can be switched off',()=>{
  const long=setup(false,w=>{w.document.getElementById('FIRSTNAME').value='Maximiliana'});long.w.document.querySelector('#asme-celebration-again').click();
  assert.ok(!long.timers.some(x=>x.delay===6210));long.dom.window.close();
