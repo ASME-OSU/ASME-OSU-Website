@@ -103,6 +103,7 @@ function recording(audio,cut){
  const file=cut?'join-short.mp3':'join-full.mp3';
  if(!recordings.has(file)){
    const url=new URL(file,experienceSrc);
+   url.searchParams.set('v','20261227-band1');
    const request=fetch(url.href,{credentials:'omit'}).then(response=>{
      if(!response.ok)throw new Error('Celebration audio unavailable');
      return response.arrayBuffer();
@@ -644,7 +645,10 @@ function play(){
  at(times.io,()=>moveWord('I-O'));
  scriptAt=seqStart+times.script*1000;
  at(times.script,beginScript);
- at(times.script+DOT.walk,()=>setStatus(dotLabel()+' DOTS THE I'));
+ at(times.script+DOT.walk,()=>{
+   const label=dotLabel();
+   setStatus(label==='YOU'?'YOU DOT THE I':label+' DOTS THE I');
+ });
  at(times.script+DOT.land,landDot);
  at(times.script+DOT.end,finish);
  soundtrack();

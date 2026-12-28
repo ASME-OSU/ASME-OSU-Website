@@ -145,6 +145,13 @@ test('the new member dots the i: their dot lands with a burst before the card',(
  assert.ok(t.timers.some(x=>x.delay===6210+3800),'Card follows the dot');t.dom.window.close();
 });
 
+test('the short celebration announces the dot without a first name',t=>{
+ const scene=setup(false,w=>{w.document.getElementById('FIRSTNAME').value=''});
+ t.after(()=>scene.dom.window.close());
+ scene.timers.find(x=>x.delay===5520).fn();
+ assert.equal(scene.w.document.querySelector('#asme-celebration-status').textContent,'YOU DOT THE I');
+});
+
 test('name in lights is skipped for long names and can be switched off',()=>{
  const long=setup(false,w=>{w.document.getElementById('FIRSTNAME').value='Maximiliana'});long.w.document.querySelector('#asme-celebration-again').click();
  assert.ok(!long.timers.some(x=>x.delay===6210));long.dom.window.close();
@@ -290,7 +297,7 @@ function recordingFixture(first,{enabled=true,decode,reduced=false}={}){
   w.asmeCelebrationOptions={nameInLights:enabled};
   w.performance.now=()=>now;
   mockAudio(w,oscillators,calls);
-  w.AudioContext.prototype.decodeAudioData=decode|| (async url=>({duration:url.endsWith('full.mp3')?15.18:13.8}));
+  w.AudioContext.prototype.decodeAudioData=decode|| (async url=>({duration:new URL(url).pathname.endsWith('full.mp3')?15.18:13.8}));
   w.fetch=async (url,options)=>{
    if(!String(url).includes('.mp3'))return {ok:false};
    requests.push([String(url),options.credentials]);
@@ -308,7 +315,7 @@ for(const [first,enabled,file] of [['Zoë',true,'full'],['',true,'short'],['Alex
   // Even a changed preference after play must not move the in-progress audio to the other timeline.
   f.w.asmeCelebrationOptions.nameInLights=false;
   f.clock(750);f.click('soundBtn');f.clock(1050);await settle();
-  assert.deepEqual(f.requests,[['https://asme-osu.github.io/ASME-OSU-Website/assets/celebration/join-'+file+'.mp3','omit']]);
+  assert.deepEqual(f.requests,[['https://asme-osu.github.io/ASME-OSU-Website/assets/celebration/join-'+file+'.mp3?v=20261227-band1','omit']]);
   assert.deepEqual(f.tracks().map(c=>c.offset),[1.05]);
   assert.equal(f.oscillators.length,0);
   assert.deepEqual(f.calls.filter(c=>c.buffer?.length!==1&&!c.buffer.duration).map(c=>Math.round(c.startTime*1000)),
