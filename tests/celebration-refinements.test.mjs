@@ -73,12 +73,7 @@ test('Script Ohio finishes fading before the final screen appears',()=>{
 });
 
 
-for(const named of [false,true])test((named?'With name':'Without name')+' — Carmen Ohio is opt-in, resumes at the current scene, and cancels on mute, replay, skip and close',()=>{
- const oscillators=[],calls=[];let clock=0;
- const beat=.69,cut=named?0:2,offset=cut-1,script=(8-offset)*beat;
- const t=setup(false,w=>{
-  w.performance.now=()=>clock;
-  if(named)w.document.getElementById('FIRSTNAME').value='Brutus';
+function mockAudio(w,oscillators,calls){
   const param=()=>({value:0,setValueAtTime(){},exponentialRampToValueAtTime(){}});
   w.AudioContext=class{
    constructor(){this.currentTime=0;this.state='running';this.destination={}}
@@ -87,9 +82,18 @@ for(const named of [false,true])test((named?'With name':'Without name')+' — Ca
    createGain(){return{gain:param(),connect(){}}}
    createBuffer(channels,length){return{length,getChannelData:()=>[]}}
    createBiquadFilter(){return{frequency:param(),Q:param(),connect(){}}}
-   createBufferSource(){const o={connect(){},disconnect(){},start(time){o.startTime=time},stop(time){if(time===undefined)o.cancelled=true}};calls.push(o);return o}
+   createBufferSource(){const o={connect(){},disconnect(){},start(time,offset){o.startTime=time;o.offset=offset},stop(time){if(time===undefined)o.cancelled=true}};calls.push(o);return o}
    createOscillator(){const o={frequency:{setValueAtTime(value){o.pitch=value},exponentialRampToValueAtTime(){}},connect(){},disconnect(){},start(time){o.startTime=time},stop(time){if(time===undefined)o.cancelled=true;else o.endTime=time}};oscillators.push(o);return o}
   };
+}
+
+for(const named of [false,true])test((named?'With name':'Without name')+' — synthesized fallback is opt-in, resumes at the current scene, and cancels on mute, replay, skip and close',()=>{
+ const oscillators=[],calls=[];let clock=0;
+ const beat=.69,cut=named?0:2,offset=cut-1,script=(8-offset)*beat;
+ const t=setup(false,w=>{
+  w.performance.now=()=>clock;
+  if(named)w.document.getElementById('FIRSTNAME').value='Brutus';
+  mockAudio(w,oscillators,calls);
  });
  const d=t.w.document,button=d.querySelector('#asme-celebration-soundBtn');
  assert.equal(oscillators.length,0,'Sound starts off');button.click();
@@ -275,4 +279,87 @@ test('phone canvases stay idle until play and release their buffers and callback
  assert.equal(sky.width,0);assert.equal(scheduled,false);
  assert.equal(cancelled,t.timers.length);
  t.dom.window.close();
+});
+
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+function recordingFixture(first,{enabled=true,decode,reduced=false}={}){
+ const calls=[],oscillators=[],requests=[];
+ let now=0;
+ const t=setup(reduced,w=>{
+  w.document.getElementById('FIRSTNAME').value=first;
+  w.asmeCelebrationOptions={nameInLights:enabled};
+  w.performance.now=()=>now;
+  mockAudio(w,oscillators,calls);
+  w.AudioContext.prototype.decodeAudioData=decode|| (async url=>({duration:url.endsWith('full.mp3')?15.18:13.8}));
+  w.fetch=async (url,options)=>{
+   if(!String(url).includes('.mp3'))return {ok:false};
+   requests.push([String(url),options.credentials]);
+   return {ok:true,arrayBuffer:async()=>String(url)};
+  };
+ });
+ const click=id=>t.w.document.getElementById('asme-celebration-'+id).click();
+ return {...t,click,requests,calls,oscillators,tracks:()=>calls.filter(c=>c.buffer?.duration),clock:ms=>now=ms};
+}
+
+for(const [first,enabled,file] of [['Zoë',true,'full'],['',true,'short'],['Alexandriana',true,'short'],['Brutus',false,'short']]){
+ test('Recorded soundtrack follows the scene selection for '+JSON.stringify(first)+' with lights '+enabled,async t=>{
+  const f=recordingFixture(first,{enabled});t.after(()=>f.dom.window.close());
+  assert.equal(f.requests.length,0);
+  // Even a changed preference after play must not move the in-progress audio to the other timeline.
+  f.w.asmeCelebrationOptions.nameInLights=false;
+  f.clock(750);f.click('soundBtn');f.clock(1050);await settle();
+  assert.deepEqual(f.requests,[['https://asme-osu.github.io/ASME-OSU-Website/assets/celebration/join-'+file+'.mp3','omit']]);
+  assert.deepEqual(f.tracks().map(c=>c.offset),[1.05]);
+  assert.equal(f.oscillators.length,0);
+  assert.deepEqual(f.calls.filter(c=>c.buffer?.length!==1&&!c.buffer.duration).map(c=>Math.round(c.startTime*1000)),
+   [0,0,1,1,2,2,3,3].map(n=>(file==='full'?3450:2070)+n*690-750));
+  f.click('soundBtn');assert.ok(f.tracks()[0].cancelled);
+  f.clock(3300);f.click('soundBtn');await settle();
+  assert.deepEqual(f.tracks().map(c=>c.offset),[1.05,3.3]);
+  assert.equal(f.requests.length,1);
+  f.click('again');await settle();
+  assert.ok(f.tracks()[1].cancelled);
+  assert.equal(f.tracks()[2].offset,0);
+  assert.equal(f.tracks()[2].buffer.duration,13.8);
+  f.click('skipBtn');assert.ok(f.tracks().every(c=>c.cancelled));
+ });
+}
+
+test('A late decode cannot undo mute, skip, close or replay',async t=>{
+ for(const action of ['soundBtn','skipBtn','exitBtn','again']){
+  const pending=Promise.withResolvers();
+  const f=recordingFixture('Brutus',{decode:()=>pending.promise});t.after(()=>f.dom.window.close());
+  f.click('soundBtn');await settle();
+  f.clock(900);f.click(action);f.clock(1140);
+  pending.resolve({duration:15.18});await settle();
+  assert.deepEqual(f.tracks().map(c=>c.offset),action==='again'?[.24]:[],action);
+  assert.equal(f.oscillators.length,0);
+ }
+});
+
+test('Blocked or slow media falls back once and never layers two performances',async t=>{
+ const pending=Promise.withResolvers();
+ const f=recordingFixture('',{decode:()=>pending.promise});t.after(()=>f.dom.window.close());
+ f.click('soundBtn');await settle();
+ f.clock(1200);f.timers.find(timer=>timer.delay===1200).fn();await settle();
+ assert.equal(f.oscillators.filter(o=>o.type==='triangle').length,14);
+ pending.resolve({duration:13.8});await settle();
+ assert.equal(f.tracks().length,0);
+ f.click('again');await settle();
+ assert.equal(f.tracks().length,1);
+ assert.ok(f.oscillators.every(o=>o.cancelled));
+ const blocked=recordingFixture('Jo',{decode:async()=>{throw new Error('decode failed')}});t.after(()=>blocked.dom.window.close());
+ blocked.click('soundBtn');await settle();
+ assert.equal(blocked.oscillators.filter(o=>o.type==='triangle').length,16);
+ assert.equal(blocked.tracks().length,0);
+});
+
+test('Reduced motion and an already finished soundtrack never request audio',async t=>{
+ for(const reduced of [true,false]){
+  const f=recordingFixture('',{reduced});t.after(()=>f.dom.window.close());
+  if(!reduced)f.clock(14000);
+  f.click('soundBtn');await settle();
+  assert.equal(f.requests.length,0);
+  assert.equal(f.tracks().length,0);
+ }
 });

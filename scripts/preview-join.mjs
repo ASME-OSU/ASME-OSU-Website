@@ -5,8 +5,9 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.PORT || 4180);
 const LIVE = 'https://org.osu.edu/asme/join/';
 const PAGES = 'https://asme-osu.github.io/ASME-OSU-Website/';
@@ -14,9 +15,11 @@ const files = new Map([
   ['/celebration.js', 'celebration.js'],
   ['/assets/celebration/experience.js', 'assets/celebration/experience.js'],
   ['/assets/celebration/chapter-logo.webp', 'assets/celebration/chapter-logo.webp'],
+  ['/assets/celebration/join-full.mp3', 'assets/celebration/join-full.mp3'],
+  ['/assets/celebration/join-short.mp3', 'assets/celebration/join-short.mp3'],
   ['/data/calendar-events.json', 'data/calendar-events.json']
 ]);
-const types = { '.js': 'application/javascript', '.webp': 'image/webp', '.json': 'application/json' };
+const types = { '.js': 'application/javascript', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.json': 'application/json' };
 
 // Preview-only hooks: the panel's name font pickers and height slider set window.__pv, and these
 // replacements make the served copy of the script read it. The file on disk is not changed.
