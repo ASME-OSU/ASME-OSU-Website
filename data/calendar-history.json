@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T22:43:47.096Z",
-  "checkedAt": "2027-01-01T11:27:13.935Z",
+  "generatedAt": "2027-01-01T20:04:42.422Z",
+  "checkedAt": "2027-01-01T20:04:42.420Z",
   "windowStart": "2026-08-01T04:00:00.000Z",
-  "windowEnd": "2027-01-01T11:27:13.907Z",
+  "windowEnd": "2027-01-01T20:04:42.397Z",
   "calendarId": "c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba@group.calendar.google.com",
   "calendarName": "ASME Public",
   "timeZone": "America/New_York",
@@ -477,6 +477,16 @@
       "location": "",
       "url": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
       "updated": "2026-07-09T23:09:23.000Z"
+    },
+    {
+      "id": "27ammh97n9us8eb8cfi07rs47u@google.com::2027-01-01T12:00:00.000Z",
+      "title": "New Year's Day",
+      "start": "2027-01-01T12:00:00.000Z",
+      "end": "2027-01-02T12:00:00.000Z",
+      "allDay": true,
+      "location": "",
+      "url": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
+      "updated": "2026-07-09T23:11:38.000Z"
     }
   ]
 }
