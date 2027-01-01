@@ -1,24 +1,13 @@
 {
-  "generatedAt": "2026-12-28T02:57:04.128Z",
-  "checkedAt": "2026-12-31T21:57:54.355Z",
-  "windowStart": "2026-12-24T21:57:54.333Z",
+  "generatedAt": "2027-01-01T02:53:26.365Z",
+  "checkedAt": "2027-01-01T02:53:26.365Z",
+  "windowStart": "2026-12-25T02:53:26.334Z",
   "windowEnd": "2029-08-01T00:00:00.000Z",
   "calendarId": "c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba@group.calendar.google.com",
   "calendarName": "ASME Public",
   "timeZone": "America/New_York",
   "sourceUrl": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
   "events": [
-    {
-      "id": "69n260ucpg7egi1r48mgcppb38@google.com::2026-12-24T12:00:00.000Z",
-      "title": "President's Day Observed - offices closed",
-      "start": "2026-12-24T12:00:00.000Z",
-      "end": "2026-12-25T12:00:00.000Z",
-      "allDay": true,
-      "location": "",
-      "description": "",
-      "url": "https://calendar.google.com/calendar/embed?src=c93730cdacb567b0f010d1367080e3028ec5c7657d9713b675ac9e5c437b9fba%40group.calendar.google.com&ctz=America%2FNew_York",
-      "updated": "2026-07-09T23:08:27.000Z"
-    },
     {
       "id": "2ddh0v5kl4airldnge5gnipank@google.com::2026-12-25T12:00:00.000Z",
       "title": "Christmas - offices closed",
