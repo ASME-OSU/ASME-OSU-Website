@@ -145,3 +145,12 @@ test('if the sharp video fails, the smaller one plays instead', () => {
   video.dispatchEvent(new window.Event('error'));
   assert.equal(frame.querySelector('video'), null, 'the still picture stays');
 });
+
+test('full screen keeps the whole picture in its own shape', () => {
+  const css = fs.readFileSync('ASME Custom CSS.min.css', 'utf8');
+  for (const state of [':fullscreen', ':-webkit-full-screen']) {
+    const rule = css.match(new RegExp(`\\.ah-promo video${state}\\{([^}]*)\\}`));
+    assert.ok(rule, `${state} has its own rule`);
+    assert.match(rule[1], /object-fit:contain/);
+  }
+});
