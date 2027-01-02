@@ -19443,7 +19443,8 @@ html body #page .entry-content .asme-home .ah-btn-o {
 .asme-home .ah-about {
   flex-wrap: wrap;
   border: 1px solid var(--asme-c-border);
-  border-radius: 16px;
+  border-radius: var(--asme-radius-card);
+  box-shadow: var(--asme-shadow-card);
   min-height: 0;
 }
 
@@ -20545,7 +20546,7 @@ html body #page .entry-content .asme-home .ah-featured-button {
     background-attachment: initial;
     background-origin: initial;
     background-clip: initial;
-    background-color: #eef1f6;
+    background-color: var(--asme-c-surface);
   }
 
   .asme-home>div.ah-about>div.ah-about-text>p:not(:has(>.ah-about-link)),
